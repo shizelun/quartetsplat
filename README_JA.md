@@ -36,7 +36,7 @@ Windows と Apple Silicon 向けの macOS Alpha では、FFmpeg、FFprobe、COLM
 
 ### タスクの作成と管理
 
-![QuartetSplat のタスク作成とタスク一覧のワークスペース](assets/screenshots/task-workspace.png)
+![QuartetSplat のタスク作成とタスク一覧のワークスペース](assets/screenshots/task-workspace-1.0.0.png)
 
 ### Gaussian Splat のプレビューと調整
 

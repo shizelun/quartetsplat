@@ -36,7 +36,7 @@ Windows 和 Apple Silicon macOS Alpha 均随应用提供 FFmpeg、FFprobe、COLM
 
 ### 创建与管理任务
 
-![QuartetSplat 创建新任务与任务列表界面](assets/screenshots/task-workspace.png)
+![QuartetSplat 创建新任务与任务列表界面](assets/screenshots/task-workspace-1.0.0.png)
 
 ### 高斯泼溅预览与调整
 

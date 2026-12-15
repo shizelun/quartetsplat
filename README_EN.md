@@ -36,7 +36,7 @@ See the [QuartetSplat Roadmap](ROADMAP_EN.md) for planned work.
 
 ### Create and Manage Tasks
 
-![QuartetSplat create-task and task-list workspace](assets/screenshots/task-workspace.png)
+![QuartetSplat create-task and task-list workspace](assets/screenshots/task-workspace-1.0.0.png)
 
 ### Preview and Adjust Gaussian Splats
 
