@@ -15,10 +15,10 @@ test("an ordinary cloned repository needs no local configuration", () => {
 });
 
 test("only dev reads the ignored configuration and relative paths are checkout relative", () => {
-  const parent = { CARGO_HOME: "original", OOOSPLAT_BRUSH: "old-experiment" };
+  const parent = { CARGO_HOME: "original", QUARTETSPLAT_BRUSH: "old-experiment" };
   const config = { env: { CARGO_HOME: "../cache/cargo", CARGO_TARGET_DIR: "src-tauri/target", TMP: "../cache/tmp",
-    CARGO_PROFILE_DEV_DEBUG: "0", CARGO_BUILD_JOBS: "2", OOOSPLAT_BRUSH: "engines/brush/brush_app.exe",
-    OOOSPLAT_INFERENCE_RESOURCES: "engines/inference/bundle/resources.json" } };
+    CARGO_PROFILE_DEV_DEBUG: "0", CARGO_BUILD_JOBS: "2", QUARTETSPLAT_BRUSH: "engines/brush/brush_app.exe",
+    QUARTETSPLAT_INFERENCE_RESOURCES: "engines/inference/bundle/resources.json" } };
   const overrides = localDevOverrides(root, ["dev", "--no-watch"], parent, (filename, encoding) => {
     assert.equal(filename, path.join(root, localDevConfig));
     assert.equal(encoding, "utf8");
@@ -26,8 +26,8 @@ test("only dev reads the ignored configuration and relative paths are checkout r
   });
   assert.deepEqual(overrides, { CARGO_HOME: path.resolve(root, "../cache/cargo"), CARGO_TARGET_DIR: path.resolve(root, "src-tauri/target"),
     TMP: path.resolve(root, "../cache/tmp"), CARGO_PROFILE_DEV_DEBUG: "0", CARGO_BUILD_JOBS: "2",
-    OOOSPLAT_BRUSH: path.resolve(root, "engines/brush/brush_app.exe"), OOOSPLAT_INFERENCE_RESOURCES: path.resolve(root, "engines/inference/bundle/resources.json") });
-  assert.deepEqual(parent, { CARGO_HOME: "original", OOOSPLAT_BRUSH: "old-experiment" });
+    QUARTETSPLAT_BRUSH: path.resolve(root, "engines/brush/brush_app.exe"), QUARTETSPLAT_INFERENCE_RESOURCES: path.resolve(root, "engines/inference/bundle/resources.json") });
+  assert.deepEqual(parent, { CARGO_HOME: "original", QUARTETSPLAT_BRUSH: "old-experiment" });
 });
 
 test("build, CI, help and version never read the machine-local file", () => {

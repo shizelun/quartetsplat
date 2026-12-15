@@ -15,7 +15,7 @@ const metadata = (platform, version) => JSON.parse(fixtureText(platform, version
 const nvccOutput = version => `nvcc: NVIDIA (R) Cuda compiler driver\nCuda compilation tools, release 13.2, V${version}\n`;
 
 function toolkit(t, platform = hostPlatform, newline = "\n") {
-  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-cuda-test-"));
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-cuda-test-"));
   t.after(() => fs.rmSync(temporary, { recursive: true, force: true }));
   // macOS /var is a symlink to /private/var. Compare canonical paths, just as
   // the production verifier does, rather than treating aliases as toolkits.

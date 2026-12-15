@@ -11,7 +11,7 @@ use semver::Version;
 use serde::{Deserialize, Serialize};
 use tokio::{io::AsyncReadExt, sync::Mutex};
 
-const ENDPOINT: &str = "https://ooolab.cn/updates/latest.json";
+const ENDPOINT: &str = include_str!("../../config/update-endpoint.txt");
 const MAX_MANIFEST_BYTES: usize = 64 * 1024;
 const MAX_CACHE_BYTES: usize = MAX_MANIFEST_BYTES * 2;
 const CACHE_TTL: Duration = Duration::from_secs(24 * 60 * 60);
@@ -55,6 +55,7 @@ pub enum UpdateStatus {
     UpdateAvailable,
     UpToDate,
     PlatformUnavailable,
+    Disabled,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -110,12 +111,21 @@ pub struct UpdateService {
 
 impl Default for UpdateService {
     fn default() -> Self {
+        let endpoint = ENDPOINT.trim().to_owned();
+        let allowed_host = Url::parse(&endpoint)
+            .ok()
+            .and_then(|url| url.host_str().map(str::to_owned))
+            .unwrap_or_default();
         let client = reqwest::Client::builder()
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(10))
             .https_only(true)
-            .redirect(Policy::custom(|attempt| {
-                if !allowed_manifest_redirect(attempt.url(), attempt.previous().len()) {
+            .redirect(Policy::custom(move |attempt| {
+                if !allowed_manifest_redirect(
+                    attempt.url(),
+                    attempt.previous().len(),
+                    &allowed_host,
+                ) {
                     attempt.error("Update manifest redirect rejected")
                 } else {
                     attempt.follow()
@@ -125,7 +135,7 @@ impl Default for UpdateService {
             .ok();
         Self {
             client,
-            endpoint: ENDPOINT.into(),
+            endpoint,
             platform: platform_key(std::env::consts::OS, std::env::consts::ARCH),
             current_version: CURRENT_VERSION.into(),
             cache_path: crate::project::catalog::app_data_root()
@@ -149,13 +159,12 @@ fn safe_https_url(raw: &str) -> Option<Url> {
     .then_some(url)
 }
 
-fn allowed_manifest_url(url: &Url) -> bool {
-    safe_https_url(url.as_str()).is_some()
-        && matches!(url.host_str(), Some("ooolab.cn" | "www.ooolab.cn"))
+fn allowed_manifest_url(url: &Url, host: &str) -> bool {
+    !host.is_empty() && safe_https_url(url.as_str()).is_some() && url.host_str() == Some(host)
 }
 
-fn allowed_manifest_redirect(url: &Url, hops: usize) -> bool {
-    hops <= 3 && allowed_manifest_url(url)
+fn allowed_manifest_redirect(url: &Url, hops: usize, host: &str) -> bool {
+    hops <= 3 && allowed_manifest_url(url, host)
 }
 
 fn allowed_download_url(raw: &str, quark: bool) -> bool {
@@ -175,7 +184,7 @@ fn allowed_download_url(raw: &str, quark: bool) -> bool {
     } else {
         url.host_str() == Some("github.com")
             && segments.len() >= 5
-            && segments[..3] == ["ooolabdev", "ooosplat", "releases"]
+            && segments[2] == "releases"
             && matches!(segments[3], "tag" | "download")
     }
 }
@@ -250,6 +259,16 @@ impl UpdateService {
             return Ok(UpdateCheckResult {
                 current_version: CURRENT_VERSION.into(),
                 status: UpdateStatus::UpToDate,
+                release: None,
+                checked_at: Utc::now(),
+                from_cache: false,
+            });
+        }
+        // An unconfigured endpoint disables the feature without any network request.
+        if self.endpoint.is_empty() {
+            return Ok(UpdateCheckResult {
+                current_version: CURRENT_VERSION.into(),
+                status: UpdateStatus::Disabled,
                 release: None,
                 checked_at: Utc::now(),
                 from_cache: false,

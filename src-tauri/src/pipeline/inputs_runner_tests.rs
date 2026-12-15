@@ -2148,8 +2148,8 @@ fn frozen_v1_rgb_photo_work_orders_keep_their_original_mask_contract() {
 #[test]
 #[ignore = "requires the read-only room photo set and an isolated destination"]
 fn real_room_no_placeholder_masks() {
-    let src = PathBuf::from(std::env::var_os("OOOSPLAT_ROOM_PHOTOS").unwrap());
-    let dst = PathBuf::from(std::env::var_os("OOOSPLAT_ROOM_PREPARED").unwrap());
+    let src = PathBuf::from(std::env::var_os("QUARTETSPLAT_ROOM_PHOTOS").unwrap());
+    let dst = PathBuf::from(std::env::var_os("QUARTETSPLAT_ROOM_PREPARED").unwrap());
     std::fs::create_dir(&dst).unwrap();
     let (f, c, m) = (
         dst.join("frames"),

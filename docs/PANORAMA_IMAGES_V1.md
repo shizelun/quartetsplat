@@ -133,7 +133,7 @@ RTX 3060 Ti 8 GiB、Windows、本地固定 OOOBrush 1.0.0；94 张 Ballintoy 图
 缓存准备专项测试曾在完成投影后误调用 ERP 专用文件名读取器，已改为通用 COLMAP 读取器并复用已生成图片复验通过。专项测试校验原缓存三个模型文件的 SHA-256 均不变。可复现命令：
 
 ```powershell
-$env:OOOSPLAT_PANORAMA_DENSITY_PROJECT = '<已有图片项目目录>'
+$env:QUARTETSPLAT_PANORAMA_DENSITY_PROJECT = '<已有图片项目目录>'
 cargo test --manifest-path src-tauri/Cargo.toml --lib --offline native_resolution_density_diagnostic_cache -- --ignored --nocapture
 # 完成后读取 .cache/panorama-training-v1/native-cache.json 的 dataset。
 node scripts/verify-panorama-training.mjs --dataset '<原分辨率诊断缓存>' --quality high
@@ -177,11 +177,11 @@ The native-resolution High run then failed with an explicit wgpu Out of Memory e
 ### Reproduce
 
 ```powershell
-$env:OOOSPLAT_PANORAMA_IMAGES='E:\GaussianSplatting\test\Ballintoy\Input'
+$env:QUARTETSPLAT_PANORAMA_IMAGES='E:\GaussianSplatting\test\Ballintoy\Input'
 cargo test --manifest-path src-tauri/Cargo.toml --lib bundled_panorama_images_full_pipeline --offline -- --ignored --nocapture
 cargo test --manifest-path src-tauri/Cargo.toml --lib fast_folder_detection_cache_benchmark --offline -- --ignored --nocapture
-$env:OOOSPLAT_PANORAMA_TEST_PROJECT='<diagnostic-project>'
-$env:OOOSPLAT_PANORAMA_RESUME_REUSE_FACES='1'
+$env:QUARTETSPLAT_PANORAMA_TEST_PROJECT='<diagnostic-project>'
+$env:QUARTETSPLAT_PANORAMA_RESUME_REUSE_FACES='1'
 cargo test --manifest-path src-tauri/Cargo.toml --lib bundled_panorama_cancel_and_resume --offline -- --ignored --nocapture
 node scripts/verify-panorama-images-ui.mjs zh
 node scripts/verify-panorama-images-ui.mjs en

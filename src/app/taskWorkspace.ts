@@ -1,6 +1,6 @@
 import type { FramePlan, ImageSequenceInfo, InputType, Quality, ReshootInputInfo, ReshootSourceInfo, RuntimeEstimate, VideoInfo } from "../types/pipeline";
 
-export const TASK_WORKSPACE_STORAGE_KEY = "ooo-splat-task-workspace-v1";
+export const TASK_WORKSPACE_STORAGE_KEY = "quartet-splat-task-workspace-v1";
 
 export type TaskSelection = { kind: "draft" | "project" | "task"; id: string };
 

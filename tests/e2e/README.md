@@ -12,9 +12,9 @@ The ordinary suite also tests MoGe CPU/RGB fallback using a content-verified, te
 
 普通套件使用有固定内容身份的测试模型验证 MoGe CPU／普通生成回退。额外的 `moge-fallback.spec.ts` 安装包资源身份测试需要已准备并校验的本地推理包和 Brush 运行库，可通过 `npm run test:e2e -- moge-fallback.spec.ts` 明确运行。无引擎的 CI 会标记这些包专用用例未执行；明确指定该套件但缺少资源时会报出前置条件错误。两类用例均不启动真实推理或训练引擎。
 
-`preview-export.spec.ts` includes a real SOG worker/IPC regression without rendering, which runs in the ordinary no-GPU suite. Its three additional real-viewport acceptance cases (edited multi-format exports, higher-band SOG exports and automatic training-camera entry) require a working WebView2 rendering backend. They are opt-in: explicitly run `npm run test:e2e -- preview-export.spec.ts`. An explicitly requested viewport case must pass, not silently skip unsupported rendering. The higher-band case uses a valid 8,192-point SH3 fixture and records the actual encoder backend; set `OOOSPLAT_E2E_REQUIRE_SOG_WEBGPU=1` to require WebGPU acceleration instead of accepting the CPU compatibility route. No generation engines are launched.
+`preview-export.spec.ts` includes a real SOG worker/IPC regression without rendering, which runs in the ordinary no-GPU suite. Its three additional real-viewport acceptance cases (edited multi-format exports, higher-band SOG exports and automatic training-camera entry) require a working WebView2 rendering backend. They are opt-in: explicitly run `npm run test:e2e -- preview-export.spec.ts`. An explicitly requested viewport case must pass, not silently skip unsupported rendering. The higher-band case uses a valid 8,192-point SH3 fixture and records the actual encoder backend; set `QUARTETSPLAT_E2E_REQUIRE_SOG_WEBGPU=1` to require WebGPU acceleration instead of accepting the CPU compatibility route. No generation engines are launched.
 
-`preview-export.spec.ts` 的真实 SOG Worker/IPC 回归不渲染模型，默认套件仍无真实显卡要求。另三项真实预览验收（编辑后多格式导出、SH3 SOG 导出及自动定位初始视角）需要当前 WebView2 可用的渲染后端，仅在明确指定 `npm run test:e2e -- preview-export.spec.ts` 时启用；不得在明确请求后以跳过代替失败。高阶 SOG 用例使用 8192 点的合法 SH3 夹具，检查实际编码后端；设置 `OOOSPLAT_E2E_REQUIRE_SOG_WEBGPU=1` 可要求实际使用 WebGPU，不接受 CPU 兼容路线代替。不启动实际生成引擎。
+`preview-export.spec.ts` 的真实 SOG Worker/IPC 回归不渲染模型，默认套件仍无真实显卡要求。另三项真实预览验收（编辑后多格式导出、SH3 SOG 导出及自动定位初始视角）需要当前 WebView2 可用的渲染后端，仅在明确指定 `npm run test:e2e -- preview-export.spec.ts` 时启用；不得在明确请求后以跳过代替失败。高阶 SOG 用例使用 8192 点的合法 SH3 夹具，检查实际编码后端；设置 `QUARTETSPLAT_E2E_REQUIRE_SOG_WEBGPU=1` 可要求实际使用 WebGPU，不接受 CPU 兼容路线代替。不启动实际生成引擎。
 
 ```powershell
 npm run test:e2e
@@ -28,9 +28,9 @@ cargo test --manifest-path src-tauri/Cargo.toml --features e2e --lib testing::
 
 For case discovery without starting the Windows application, run `npx playwright test --list --reporter=list`. Run the selected cases with `npm run test:e2e -- --grep "case name"`.
 
-Use these scripts rather than opening `npx playwright test` directly: they build the debug-only application and own the isolated Vite process. `--list` lists tests without launching the application. One worker is intentional. Port 1429 must be free; CDP gets a separate available loopback port per application. The ordinary OOOSplat client may remain open.
+Use these scripts rather than opening `npx playwright test` directly: they build the debug-only application and own the isolated Vite process. `--list` lists tests without launching the application. One worker is intentional. Port 1429 must be free; CDP gets a separate available loopback port per application. The ordinary QuartetSplat client may remain open.
 
-Test binaries are `ooo-splat-e2e.exe` and `splatstudio-e2e.exe` in the existing Cargo target. They do not overwrite the ordinary development executables. The CLI test binary compiles the production CLI source directly, without a second lifecycle implementation.
+Test binaries are `quartet-splat-e2e.exe` and `quartetsplat-cli-e2e.exe` in the existing Cargo target. They do not overwrite the ordinary development executables. The CLI test binary compiles the production CLI source directly, without a second lifecycle implementation.
 
 请通过上述脚本启动，脚本负责测试构建与前端服务；不要直接启动 Playwright。首版串行执行，1429 端口须空闲。CDP 每个测试窗口使用独立的本机端口；正常客户端可保持打开。
 

@@ -1,5 +1,5 @@
 [package]
-name = "ooo-splat-inference"
+name = "quartet-splat-inference"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
@@ -37,6 +37,6 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 tempfile = "3"
 
 [[bin]]
-name = "ooo-splat-inference-webgpu"
+name = "quartet-splat-inference-webgpu"
 path = "src/main.rs"
 required-features = ["worker"]

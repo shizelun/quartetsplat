@@ -231,7 +231,7 @@ function effectRadialLimit(fullBounds: BoundingBox, effectBounds: BoundingBox) {
 }
 
 const PreviewCamera = memo(forwardRef<PcEntity>(function PreviewCamera(_props, ref) {
-  return <Entity ref={ref} name="OOOSplat Preview Camera" position={INITIAL_CAMERA_POSITION} rotation={IDENTITY_ROTATION} scale={IDENTITY_SCALE}>
+  return <Entity ref={ref} name="QuartetSplat Preview Camera" position={INITIAL_CAMERA_POSITION} rotation={IDENTITY_ROTATION} scale={IDENTITY_SCALE}>
     <Camera enabled={false} clearColor="#0e1117" fov={52} nearClip={0.01} farClip={10000} gammaCorrection={GAMMA_SRGB} toneMapping={TONEMAP_LINEAR} />
   </Entity>;
 }));
@@ -340,11 +340,11 @@ const LoadedSplatScene = forwardRef<SplatSceneApi, SplatSceneProps>(function Loa
   const preparedAsset = useMemo(() => {
     if (!asset?.resource) return null;
     const resource = asset.resource as GSplatResource;
-    if (!resource.format.extraStreams.some((stream) => stream.name === "ooosplatDeleted")) {
+    if (!resource.format.extraStreams.some((stream) => stream.name === "quartetsplatDeleted")) {
       resource.format.addExtraStreams([
-        { name: "ooosplatDeleted", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
-        { name: "ooosplatSelected", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
-        { name: "ooosplatScratch", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: "quartetsplatDeleted", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: "quartetsplatSelected", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: "quartetsplatScratch", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
       ]);
     }
     return asset;
@@ -829,7 +829,7 @@ const LoadedSplatScene = forwardRef<SplatSceneApi, SplatSceneProps>(function Loa
     outputCanvas.width = width;
     outputCanvas.height = height;
     const videoTexture = new Texture(graphicsDevice, {
-      name: "OOOSplat Video",
+      name: "QuartetSplat Video",
       width,
       height,
       format: PIXELFORMAT_RGBA8,
@@ -840,7 +840,7 @@ const LoadedSplatScene = forwardRef<SplatSceneApi, SplatSceneProps>(function Loa
       addressV: ADDRESS_CLAMP_TO_EDGE,
     });
     const videoRenderTarget = new RenderTarget({
-      name: "OOOSplat Video Target",
+      name: "QuartetSplat Video Target",
       colorBuffer: videoTexture,
       depth: true,
       samples: 1,
@@ -1843,7 +1843,7 @@ export function GaussianViewer({ previewSessionId, onExit, onDisposed, pipelineR
         </Application>
         {mode === "preview" && <div ref={captureGuideRef} className={`portrait-capture-guide orientation-${orientation}`} style={guideSize} aria-hidden="true">
           <div className="portrait-frame-label"><span>{gaussianVideoDimensions(orientation).width} × {gaussianVideoDimensions(orientation).height}</span><span>30 FPS</span></div>
-          <div className="preview-watermark"><img src={appLogo} alt="" /><strong>OOOSplat</strong></div>
+          <div className="preview-watermark"><img src={appLogo} alt="" /><strong>QuartetSplat</strong></div>
         </div>}
         {mode === "preview" && <div className="portrait-matte" style={guideSize} aria-hidden="true" />}
         {viewport.phase !== "ready" && viewport.phase !== "error" && <div className="viewport-overlay"><LoaderCircle className="spin" size={22} /><strong>{loadingLabel}</strong>{viewport.phase === "loading" && <span>{(viewport.progress * 100).toFixed(0)}%</span>}</div>}

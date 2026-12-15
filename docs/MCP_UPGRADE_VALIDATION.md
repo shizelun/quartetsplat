@@ -74,7 +74,7 @@ SPZ证据：`.cache/spz-adjustment-1793276026665/verification.json`。测试脚�
 
 ## 后续 Windows Actions 启动修复（2026-10-29）
 
-提交 `28dcaf8` 的 [Windows Actions #40894838513](https://github.com/ooolabdev/ooosplat/actions/runs/40894838513) 在 Rust 测试程序启动时返回 `0xC0000139 / STATUS_ENTRYPOINT_NOT_FOUND`，没有实际运行测试；前端、引擎安装和格式检查均已通过。这个问题并非仅限本地环境：Tauri 默认资源通过 `rustc-link-arg-bins` 只链接到程序目标，库测试 EXE 没有 Common Controls v6 清单，而新增应用级调用链使其引入了 `TaskDialogIndirect`。
+提交 `28dcaf8` 的 [Windows Actions #40894838513](https://github.com/shizelun/quartetsplat/actions/runs/40894838513) 在 Rust 测试程序启动时返回 `0xC0000139 / STATUS_ENTRYPOINT_NOT_FOUND`，没有实际运行测试；前端、引擎安装和格式检查均已通过。这个问题并非仅限本地环境：Tauri 默认资源通过 `rustc-link-arg-bins` 只链接到程序目标，库测试 EXE 没有 Common Controls v6 清单，而新增应用级调用链使其引入了 `TaskDialogIndirect`。
 
 永久修复在 `src-tauri/build.rs`：仅对 Windows MSVC 目标，由链接器统一内嵌原有 Common Controls v6 依赖，覆盖库测试、程序测试及应用映像；关闭 Tauri 重复的清单资源，保留图标、版本资源及原有无 UAC 片段的行为。macOS、Linux和非MSVC路径不变。参见 [Cargo构建参数](https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-link-arg) 和 [MSVC清单内嵌规则](https://learn.microsoft.com/en-us/cpp/build/reference/manifest-create-side-by-side-assembly-manifest?view=msvc-170)。未跳过测试、禁用对话框功能或添加外置清单的CI兜底。
 

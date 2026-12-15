@@ -4,7 +4,7 @@ use super::*;
 use crate::pipeline::brush_initialization::{self, GaussianIdentity, InitializationContract};
 use tokio_util::sync::CancellationToken;
 
-const RECEIPT: &str = ".ooosplat-initialization.json";
+const RECEIPT: &str = ".quartetsplat-initialization.json";
 
 #[cfg(test)]
 #[path = "training_initialization_tests.rs"]

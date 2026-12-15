@@ -16,7 +16,7 @@ use crate::{
     reconstruction::ply::{inspect_gaussian_ply, PlyInfo},
 };
 
-use ooo_splat_inference::geometry_core::{read_float, PlyLayout};
+use quartet_splat_inference::geometry_core::{read_float, PlyLayout};
 const ROWS_PER_CHUNK: usize = 4096;
 
 #[path = "splat_transform/geometry_culling.rs"]
@@ -318,7 +318,7 @@ fn engine_transform_to_ply(transform: GaussianTransform) -> (GaussianTransform, 
 
 fn unsupported(detail: impl Into<String>) -> SplatError {
     SplatError::Process(format!(
-        "第一阶段仅支持 OOOSplat/Brush binary_little_endian Gaussian PLY：{}",
+        "第一阶段仅支持 QuartetSplat/Brush binary_little_endian Gaussian PLY：{}",
         detail.into()
     ))
 }
@@ -328,9 +328,9 @@ fn parse_layout(reader: &mut impl BufRead) -> Result<PlyLayout> {
 }
 
 fn parse_layout_with_empty(reader: &mut impl BufRead, allow_empty: bool) -> Result<PlyLayout> {
-    ooo_splat_inference::geometry_core::parse_layout_with_empty(reader, allow_empty).map_err(
+    quartet_splat_inference::geometry_core::parse_layout_with_empty(reader, allow_empty).map_err(
         |error| match error {
-            ooo_splat_inference::geometry_core::Error::Invalid(detail) => unsupported(detail),
+            quartet_splat_inference::geometry_core::Error::Invalid(detail) => unsupported(detail),
             other => other.into(),
         },
     )

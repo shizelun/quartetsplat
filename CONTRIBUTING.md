@@ -1,4 +1,4 @@
-# Contributing to OOOSplat
+# Contributing to QuartetSplat
 
 [中文](#中文) · [English](#english)
 
@@ -6,13 +6,13 @@
 
 ## 中文
 
-OOOSplat 仍在持续开发中。我们欢迎各种形式的贡献，包括 Bug 修复、UI/UX 改进、文档、平台支持、性能优化和新功能。
+QuartetSplat 仍在持续开发中。我们欢迎各种形式的贡献，包括 Bug 修复、UI/UX 改进、文档、平台支持、性能优化和新功能。
 
 参与贡献并不要求你熟悉 Gaussian Splatting。桌面应用、开发体验、文档和测试方面的改进同样很有价值。
 
 ### 开始之前
 
-- 先搜索[现有 Issues](https://github.com/ooolabdev/ooosplat/issues)，确认是否已经有人处理相同问题。
+- 先搜索[现有 Issues](https://github.com/shizelun/quartetsplat/issues)，确认是否已经有人处理相同问题。
 - 小型 Bug 修复和文档修改可以直接提交 Pull Request。
 - 对于较大的改动，建议先创建 Issue，讨论方向和范围。
 
@@ -40,8 +40,8 @@ OOOSplat 仍在持续开发中。我们欢迎各种形式的贡献，包括 Bug 
 先在 GitHub 上 Fork 仓库，然后克隆你自己的 Fork：
 
 ```powershell
-git clone https://github.com/<your-github-username>/ooosplat.git
-cd ooosplat
+git clone https://github.com/<your-github-username>/quartetsplat.git
+cd quartetsplat
 ```
 
 安装 npm 依赖和锁定版本的原生引擎：
@@ -59,7 +59,7 @@ npm run setup:engines
 npm run tauri -- dev
 ```
 
-OOOSplat 当前使用 Tauri 2、React、TypeScript、Vite、Rust 和 Tokio。原生处理流水线使用 FFmpeg/FFprobe、CPU/no-CUDA COLMAP 和 Brush。
+QuartetSplat 当前使用 Tauri 2、React、TypeScript、Vite、Rust 和 Tokio。原生处理流水线使用 FFmpeg/FFprobe、CPU/no-CUDA COLMAP 和 Brush。
 
 ### 分支
 
@@ -136,7 +136,7 @@ Pull Request 在提交时不需要做到完美。我们欢迎较早提交或使�
 
 有效的 Bug 报告建议包含：
 
-- OOOSplat 版本或 commit
+- QuartetSplat 版本或 commit
 - 操作系统
 - CPU 和 GPU
 - 输入视频或图片信息
@@ -158,9 +158,9 @@ Pull Request 在提交时不需要做到完美。我们欢迎较早提交或使�
 
 ### 许可证
 
-OOOSplat 使用 [Apache License 2.0](LICENSE)。
+QuartetSplat 使用 [Apache License 2.0](LICENSE)。
 
-向 OOOSplat 提交贡献，即表示你同意该贡献采用与本项目相同的 Apache License 2.0。
+向 QuartetSplat 提交贡献，即表示你同意该贡献采用与本项目相同的 Apache License 2.0。
 
 ---
 
@@ -168,13 +168,13 @@ OOOSplat 使用 [Apache License 2.0](LICENSE)。
 
 ## English
 
-OOOSplat is still under active development. Contributions are welcome in many forms: bug fixes, UI/UX improvements, documentation, platform support, performance work, and new features.
+QuartetSplat is still under active development. Contributions are welcome in many forms: bug fixes, UI/UX improvements, documentation, platform support, performance work, and new features.
 
 You do not need to be familiar with Gaussian Splatting to contribute. Improvements to the desktop app, developer experience, documentation, and testing are all valuable.
 
 ### Before You Start
 
-- Search the [existing Issues](https://github.com/ooolabdev/ooosplat/issues) to see whether someone is already working on the same topic.
+- Search the [existing Issues](https://github.com/shizelun/quartetsplat/issues) to see whether someone is already working on the same topic.
 - Small bug fixes and documentation updates can go directly to a pull request.
 - For larger changes, please open an Issue first so the direction and scope can be discussed.
 
@@ -202,8 +202,8 @@ The currently supported development environment is Windows 10/11 x64. You will n
 Fork the repository on GitHub, then clone your fork:
 
 ```powershell
-git clone https://github.com/<your-github-username>/ooosplat.git
-cd ooosplat
+git clone https://github.com/<your-github-username>/quartetsplat.git
+cd quartetsplat
 ```
 
 Install the npm dependencies and the pinned native engines:
@@ -221,7 +221,7 @@ Start the Tauri development application:
 npm run tauri -- dev
 ```
 
-OOOSplat currently uses Tauri 2, React, TypeScript, Vite, Rust, and Tokio. Its native processing pipeline uses FFmpeg/FFprobe, CPU/no-CUDA COLMAP, and Brush.
+QuartetSplat currently uses Tauri 2, React, TypeScript, Vite, Rust, and Tokio. Its native processing pipeline uses FFmpeg/FFprobe, CPU/no-CUDA COLMAP, and Brush.
 
 ### Branches
 
@@ -298,7 +298,7 @@ Your PR does not need to be perfect before submission. Early or draft PRs are we
 
 A useful bug report includes:
 
-- OOOSplat version or commit
+- QuartetSplat version or commit
 - operating system
 - CPU and GPU
 - input video or image information
@@ -320,5 +320,5 @@ Clear use cases help the project discuss scope without requiring a complete tech
 
 ## License
 
-By submitting a contribution to OOOSplat, you agree that your contribution
+By submitting a contribution to QuartetSplat, you agree that your contribution
 will be licensed under the Apache License 2.0, the same license used by the project.

@@ -453,8 +453,8 @@ mod tests {
     #[test]
     #[ignore = "requires original ERP reconstruction, predicted depth maps and an isolated output directory"]
     fn real_erp_anchor_and_vote_replay() {
-        let source = PathBuf::from(std::env::var_os("OOOSPLAT_ERP_PROJECT").unwrap());
-        let dest = PathBuf::from(std::env::var_os("OOOSPLAT_ERP_EVIDENCE").unwrap());
+        let source = PathBuf::from(std::env::var_os("QUARTETSPLAT_ERP_PROJECT").unwrap());
+        let dest = PathBuf::from(std::env::var_os("QUARTETSPLAT_ERP_EVIDENCE").unwrap());
         std::fs::create_dir(&dest).unwrap();
         let dataset = source.join("work/brush/geometry/dataset");
         let derived = dataset.join("sparse/0");
@@ -486,14 +486,14 @@ mod tests {
             &cal,
         )
         .unwrap();
-        if let Some(raw) = std::env::var_os("OOOSPLAT_ERP_RAW") {
-            use ooo_splat_inference::{geometry_core as core, geometry_schedule as schedule};
+        if let Some(raw) = std::env::var_os("QUARTETSPLAT_ERP_RAW") {
+            use quartet_splat_inference::{geometry_core as core, geometry_schedule as schedule};
             // Replay the saved scheduler unless the acceptance run explicitly
             // requests the newer bounded policy for a separate comparison.
             let saved: serde_json::Value =
                 serde_json::from_reader(std::fs::File::open(source.join("state.json")).unwrap())
                     .unwrap();
-            let policy = if std::env::var_os("OOOSPLAT_ERP_BOUNDED").is_some() {
+            let policy = if std::env::var_os("QUARTETSPLAT_ERP_BOUNDED").is_some() {
                 Some(schedule::Policy::Bounded64V2)
             } else {
                 serde_json::from_value(saved["generationPolicy"]["geometryViewPolicy"].clone())

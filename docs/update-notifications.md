@@ -22,7 +22,7 @@ The version `0.6.1` below is illustrative, not an announcement of an existing re
         "en": ["Added new-version notifications.", "Fixed several preview issues."]
       },
       "downloads": {
-        "github": "https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1",
+        "github": "https://github.com/shizelun/quartetsplat/releases/tag/0.6.1",
         "quark": null,
         "quarkCode": null
       }
@@ -37,8 +37,8 @@ The version `0.6.1` below is illustrative, not an announcement of an existing re
 - `version` uses SemVer, such as `0.6.10`; an optional `v` prefix is accepted. Only newer stable releases trigger a notification; prereleases and downgrades do not.
 - `publishedAt` 为含时区的 ISO 8601 时间；中英文 `notes` 为纯文本数组，不支持 HTML。当前语言没有说明时使用另一语言，两个数组都为空时显示默认提示。
 - `publishedAt` is an ISO 8601 timestamp with a timezone. Both `notes` arrays contain plain text, not HTML. Empty notes fall back to the other language or a default message.
-- `github` 必填，仅接受 `https://github.com/ooolabdev/ooosplat/releases/tag/…` 或该仓库的 `releases/download/…` 链接。
-- `github` is required and must point to an HTTPS release page or release asset in `ooolabdev/ooosplat`.
+- `github` 必填，仅接受 `https://github.com/shizelun/quartetsplat/releases/tag/…` 或该仓库的 `releases/download/…` 链接。
+- `github` is required and must point to an HTTPS release page or release asset in `shizelun/quartetsplat`.
 - `quark` 和 `quarkCode` 可省略或为 `null`。启用夸克时填写真实安装包分享链接，例如 `https://pan.quark.cn/s/<分享ID>`；没有提取码就保留 `null`。**README 中的测试素材分享不是安装包链接，不可用于更新。**
 - `quark` and `quarkCode` may be omitted or null. Use a real installer share at `https://pan.quark.cn/s/<share-id>` and leave the code null if none is required. **The sample-media share in README is not an installer link.**
 

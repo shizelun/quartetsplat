@@ -24,7 +24,7 @@ describe("TransformPanel", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
-    window.localStorage.setItem("ooo-splat-language", "zh-CN");
+    window.localStorage.setItem("quartet-splat-language", "zh-CN");
   });
 
   afterEach(async () => {
@@ -55,7 +55,7 @@ describe("TransformPanel", () => {
     await act(async () => buttons()[1].click());
     await act(async () => buttons()[1].click());
     await act(async () => root.unmount());
-    window.localStorage.setItem("ooo-splat-language", "en"); root = createRoot(container);
+    window.localStorage.setItem("quartet-splat-language", "en"); root = createRoot(container);
     await act(async () => root.render(<Harness />));
     expect(buttons().map(button => button.textContent)).toEqual(["Move", "Rotate"]);
     expect(buttons().map(button => button.getAttribute("aria-pressed"))).toEqual(["false", "false"]);
@@ -107,7 +107,7 @@ describe("TransformPanel", () => {
   });
 
   it("reserves a wider label column for English scale controls", async () => {
-    window.localStorage.setItem("ooo-splat-language", "en");
+    window.localStorage.setItem("quartet-splat-language", "en");
     const transform: GaussianTransform = { position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 };
     await act(async () => root.render(<LanguageProvider><TransformPanel transform={transform} onBegin={() => {}} onChange={() => {}} onCommit={() => {}} /></LanguageProvider>));
 
@@ -117,7 +117,7 @@ describe("TransformPanel", () => {
   });
 
   it("allows a uniform scale of 10000 and rejects values above it", async () => {
-    window.localStorage.setItem("ooo-splat-language", "en");
+    window.localStorage.setItem("quartet-splat-language", "en");
     function Harness() {
       const [transform, setTransform] = useState<GaussianTransform>({ position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 });
       return <LanguageProvider><TransformPanel transform={transform} onBegin={() => {}} onChange={setTransform} onCommit={() => {}} /></LanguageProvider>;

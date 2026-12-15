@@ -11,7 +11,7 @@ let container: HTMLDivElement, root: Root;
 const video = { fps: 30, duration: 60, totalFrames: 1800 } as VideoInfo;
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); localStorage.clear(); });
@@ -101,7 +101,7 @@ it('does not lose a restored custom detent or shift indices while new metadata o
 });
 
 it('keeps 29.97 FPS defaults exact and uses the confirmed English without a hint row', async () => {
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const changed = vi.fn();
   await render('balanced', null, changed, { ...video, fps: 29.97 });
   expect(container.querySelector('label')?.textContent).toBe('Frame sampling');

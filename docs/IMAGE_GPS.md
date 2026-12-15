@@ -46,7 +46,7 @@ The visual reconstruction remains a separate fallback. Native pose priors use ro
 复现（PowerShell，临时目录位于项目缓存，不改写样例）：
 
 ```powershell
-$env:TEMP = 'E:\Project\OOOSplat\.cache\gps-v1'
+$env:TEMP = 'E:\Project\QuartetSplat\.cache\gps-v1'
 $env:TMP = $env:TEMP
 node --experimental-sqlite scripts/smoke-colmap-gps.mjs engines/colmap/bin/colmap.exe
 cargo +1.99.0 test --manifest-path src-tauri/Cargo.toml --offline --lib gps

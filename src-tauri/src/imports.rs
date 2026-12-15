@@ -939,21 +939,21 @@ pub async fn read_gaussian_import_chunk(
     state: tauri::State<'_, ImportController>,
     request: Request<'_>,
 ) -> Result<Response> {
-    let id = header_uuid(&request, "x-ooosplat-import-id")?;
+    let id = header_uuid(&request, "x-quartetsplat-import-id")?;
     let filename = request
         .headers()
-        .get("x-ooosplat-import-file")
+        .get("x-quartetsplat-import-file")
         .and_then(|value| value.to_str().ok())
         .unwrap_or("");
     let offset = request
         .headers()
-        .get("x-ooosplat-offset")
+        .get("x-quartetsplat-offset")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<u64>().ok())
         .unwrap_or(0);
     let length = request
         .headers()
-        .get("x-ooosplat-length")
+        .get("x-quartetsplat-length")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(MAX_CHUNK_BYTES)
@@ -1004,7 +1004,7 @@ pub async fn write_gaussian_import_chunk(
     state: tauri::State<'_, ImportController>,
     request: Request<'_>,
 ) -> Result<u64> {
-    let id = header_uuid(&request, "x-ooosplat-import-id")?;
+    let id = header_uuid(&request, "x-quartetsplat-import-id")?;
     let bytes = match request.body() {
         InvokeBody::Raw(bytes) if bytes.len() <= MAX_CHUNK_BYTES => bytes.as_slice(),
         _ => {
@@ -1023,7 +1023,7 @@ pub async fn write_gaussian_import_chunk(
     }
     let offset = request
         .headers()
-        .get("x-ooosplat-offset")
+        .get("x-quartetsplat-offset")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<u64>().ok())
         .ok_or_else(|| SplatError::Process("导入写入偏移无效".into()))?;

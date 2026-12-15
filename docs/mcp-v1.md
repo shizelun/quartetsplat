@@ -1,6 +1,6 @@
-# OOOSplat MCP v1
+# QuartetSplat MCP v1
 
-MCP v1 lets a **local** AI Agent operate the running OOOSplat desktop app. It uses the same Rust TaskService and artifact-driven processing flow as first generation, reshoot and Continue generation in the GUI. The work order stays in the existing project state file; there is no additional Ticket file. Submitted tasks belong to the backend; unsubmitted drafts remain in the frontend workspace. MCP does not create a separate training runner, automatic Agent retry, public listener, arbitrary file reader or shell tool. The existing diagnostic CLI is separate; independent CLI lifecycle commands are deferred.
+MCP v1 lets a **local** AI Agent operate the running QuartetSplat desktop app. It uses the same Rust TaskService and artifact-driven processing flow as first generation, reshoot and Continue generation in the GUI. The work order stays in the existing project state file; there is no additional Ticket file. Submitted tasks belong to the backend; unsubmitted drafts remain in the frontend workspace. MCP does not create a separate training runner, automatic Agent retry, public listener, arbitrary file reader or shell tool. The existing diagnostic CLI is separate; independent CLI lifecycle commands are deferred.
 
 ## Enable and connect
 
@@ -12,7 +12,7 @@ MCP v1 lets a **local** AI Agent operate the running OOOSplat desktop app. It us
 ```json
 {
   "mcpServers": {
-    "ooosplat": {
+    "quartetsplat": {
       "url": "http://127.0.0.1:39877/mcp"
     }
   }
@@ -28,17 +28,17 @@ No connection token is generated, displayed, stored or verified. Restarting or r
 For Codex, use **Copy Codex configuration** in settings, or add this to your local Codex configuration:
 
 ```toml
-[mcp_servers.ooosplat]
+[mcp_servers.quartetsplat]
 url = "http://127.0.0.1:39877/mcp"
 ```
 
-The equivalent CLI registration is `codex mcp add ooosplat --url http://127.0.0.1:39877/mcp`. Restart the client to load the configuration. Existing `http_headers`/Bearer settings can be removed. Cloud clients cannot reach this endpoint through their own localhost.
+The equivalent CLI registration is `codex mcp add quartetsplat --url http://127.0.0.1:39877/mcp`. Restart the client to load the configuration. Existing `http_headers`/Bearer settings can be removed. Cloud clients cannot reach this endpoint through their own localhost.
 
 Only `127.0.0.1` is bound. A cloud Agent cannot directly access the user's computer through its own `localhost`. This feature does not upload input media or models, or expand telemetry.
 
 ## Tools
 
-All tools have input/output JSON Schemas and structured results. MCP fields use snake_case (existing nested application requests retain camelCase). `quality` is `fast`, `balanced` or `high`. UUIDs are strings. Unknown progress, ETA, engine version and failure evidence are null. In `get_app_status.engines`, `cpu_only` is `true`, `false` or `null` (unknown/not applicable); the nullable output contract fixes [#95](https://github.com/ooolabdev/ooosplat/issues/95).
+All tools have input/output JSON Schemas and structured results. MCP fields use snake_case (existing nested application requests retain camelCase). `quality` is `fast`, `balanced` or `high`. UUIDs are strings. Unknown progress, ETA, engine version and failure evidence are null. In `get_app_status.engines`, `cpu_only` is `true`, `false` or `null` (unknown/not applicable); the nullable output contract fixes [#95](https://github.com/shizelun/quartetsplat/issues/95).
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ The optimization snapshot is restored into both async execution and the blocking
 Windows development checks:
 
 ```powershell
-$env:TEMP = 'E:\Project\OOOSplat\.tmp'
+$env:TEMP = 'E:\Project\QuartetSplat\.tmp'
 $env:TMP = $env:TEMP
 cargo test --manifest-path src-tauri/Cargo.toml --features local-colmap
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --features local-colmap -- -D warnings

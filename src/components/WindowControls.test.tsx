@@ -20,7 +20,7 @@ describe("WindowControls", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    localStorage.setItem("ooo-splat-language", "en");
+    localStorage.setItem("quartet-splat-language", "en");
     container = document.createElement("div"); document.body.appendChild(container);
     root = createRoot(container);
     maximized = false; resized = undefined;

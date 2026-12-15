@@ -19,7 +19,7 @@ async function capture() {
   app.assets.add(asset);
   await new Promise<void>((resolve,reject) => {asset.once("load",resolve);asset.once("error",reject);app.assets.load(asset);});
   const model = new Entity("model");
-  // Match the existing OOOSplat preview coordinate mapping.
+  // Match the existing QuartetSplat preview coordinate mapping.
   model.setLocalEulerAngles(0,0,180);
   model.addComponent("gsplat", {asset,unified:true});app.root.addChild(model);
   const manifest = await (await fetch("/manifest.json")).json();

@@ -31,7 +31,7 @@ fn identity() -> &'static VocabularyIdentity {
 
 fn resource_error(detail: impl std::fmt::Display) -> SplatError {
     SplatError::Process(format!(
-        "闭环检测所需的辅助文件缺失或损坏。请重新安装 OOOSplat，或关闭自动优化后重试。\n{detail}"
+        "闭环检测所需的辅助文件缺失或损坏。请重新安装 QuartetSplat，或关闭自动优化后重试。\n{detail}"
     ))
 }
 

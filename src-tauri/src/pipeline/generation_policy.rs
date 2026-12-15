@@ -121,7 +121,7 @@ pub struct GenerationPolicy {
     pub geometry_assistance_enabled: Option<bool>,
     /// New work orders only; absent on resume means exact all-view geometry.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub geometry_view_policy: Option<ooo_splat_inference::geometry_schedule::Policy>,
+    pub geometry_view_policy: Option<quartet_splat_inference::geometry_schedule::Policy>,
     /// None retains the exact tier FPS default, without UI rounding.
     pub frame_sampling_ratio: Option<f64>,
     /// Version 4 shared target. None retains the exact per-tier FPS default.
@@ -149,7 +149,7 @@ impl GenerationPolicy {
             .get_or_insert(DEFAULT_GEOMETRY_ASSISTANCE_ENABLED)
         {
             self.geometry_view_policy =
-                Some(ooo_splat_inference::geometry_schedule::Policy::Bounded64V2);
+                Some(quartet_splat_inference::geometry_schedule::Policy::Bounded64V2);
         } else {
             self.geometry_view_policy = None;
         }
@@ -1290,7 +1290,7 @@ mod tests {
 
     #[test]
     fn omitted_geometry_replays_only_the_same_saved_creation_intent() {
-        use ooo_splat_inference::geometry_schedule::Policy;
+        use quartet_splat_inference::geometry_schedule::Policy;
         for version in [7, 8, VERSION] {
             for (geometry, view) in [
                 (None, None),
@@ -1398,7 +1398,7 @@ mod tests {
             assert_eq!(explicit.geometry_assistance_enabled, Some(choice));
             assert_eq!(
                 explicit.geometry_view_policy,
-                choice.then_some(ooo_splat_inference::geometry_schedule::Policy::Bounded64V2)
+                choice.then_some(quartet_splat_inference::geometry_schedule::Policy::Bounded64V2)
             );
         }
     }

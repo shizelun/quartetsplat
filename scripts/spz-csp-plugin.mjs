@@ -48,7 +48,7 @@ var __emval_create_invoker=function(argCount,argTypesPtr,kind){
 }
 export function spzCspPlugin() {
   return {
-    name: "ooosplat-static-spz-bindings",
+    name: "quartetsplat-static-spz-bindings",
     enforce: "pre",
     transform(code, id) {
       if (/[\\/]@playcanvas[\\/]splat-transform[\\/]dist[\\/]spz-[^/\\]+\.js$/.test(id)) return { code: staticSpzBindings(code), map: null };

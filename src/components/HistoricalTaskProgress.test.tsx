@@ -10,7 +10,7 @@ import type { PipelineEvent, ProjectSummary, ProjectTaskDetail } from '../types/
 
 it('uses the same canonical event display for historical projects and labels legacy raw sources separately', async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'); document.body.append(container);
   const root = createRoot(container);
   const project = { id: 'project', status: 'completed' } as ProjectSummary;
@@ -34,7 +34,7 @@ it('uses the same canonical event display for historical projects and labels leg
 
 it('retries unavailable historical logs after 15 seconds, updates only logs and stops after success', async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('ooo-splat-language', 'en');
+  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'); document.body.append(container); const root = createRoot(container);
   const project = { id: 'project', status: 'completed' } as ProjectSummary;
   const detail = { stage: 'completed', progress: 100, logsUnavailable: true,
@@ -59,7 +59,7 @@ it('retries unavailable historical logs after 15 seconds, updates only logs and 
 
 it('disposes historical retry timers and ignores a delayed read after changing projects', async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('ooo-splat-language', 'en');
+  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'); document.body.append(container); const root = createRoot(container);
   const project = { id: 'old', status: 'completed' } as ProjectSummary;
   const detail = { stage: 'completed', progress: 100, logsUnavailable: true, logs: [] } as unknown as ProjectTaskDetail;
@@ -84,7 +84,7 @@ it('disposes historical retry timers and ignores a delayed read after changing p
 
 it('does not report or retry absent legacy journals, or journals without a complete persistence marker', async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('ooo-splat-language', 'en');
+  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'); document.body.append(container); const root = createRoot(container);
   const project = { id: 'legacy', status: 'completed' } as ProjectSummary;
   const detail = { stage: 'completed', progress: 100,
@@ -102,7 +102,7 @@ it('does not report or retry absent legacy journals, or journals without a compl
 
 it('keeps repaired logs across unrelated detail updates but respects a new failing log read with identical contents', async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('ooo-splat-language', 'en');
+  vi.useFakeTimers(); mocks.detail.mockReset(); localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'); document.body.append(container); const root = createRoot(container);
   const project = { id: 'project', status: 'completed' } as ProjectSummary;
   const detail = { stage: 'completed', progress: 100, logsUnavailable: true,

@@ -38,7 +38,7 @@ fn hash(path: &Path) -> Vec<u8> {
 #[tokio::test]
 #[ignore = "Requires explicit read-only native regression manifest and bundled COLMAP"]
 async fn native_invalid_initialization_recovers_without_reextracting_or_changing_masks() {
-    let manifest = std::env::var_os("OOOSPLAT_NATIVE_INITIALIZATION_CASE")
+    let manifest = std::env::var_os("QUARTETSPLAT_NATIVE_INITIALIZATION_CASE")
         .expect("Set the test-only native case manifest path");
     let case: NativeCase = serde_json::from_slice(&std::fs::read(manifest).unwrap()).unwrap();
     assert_eq!(
@@ -135,7 +135,7 @@ async fn native_invalid_initialization_recovers_without_reextracting_or_changing
 #[tokio::test]
 #[ignore = "Requires explicit prepared RGB/grayscale-Mask native regression manifest"]
 async fn native_071_matching_and_mapper_keep_premultiplied_rgb_and_grayscale_masks() {
-    let manifest = std::env::var_os("OOOSPLAT_NATIVE_INITIALIZATION_CASE")
+    let manifest = std::env::var_os("QUARTETSPLAT_NATIVE_INITIALIZATION_CASE")
         .expect("Set the test-only native case manifest path");
     let case: NativeCase = serde_json::from_slice(&std::fs::read(manifest).unwrap()).unwrap();
     let engine_digest = hash(&case.executable)

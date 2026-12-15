@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{BrushDensificationPreset, BrushTrainingProfile, Quality};
 
-pub const PIPELINE_CONFIG_ENV: &str = "OOOSPLAT_PIPELINE_CONFIG";
+pub const PIPELINE_CONFIG_ENV: &str = "QUARTETSPLAT_PIPELINE_CONFIG";
 const EMBEDDED_CONFIG: &str = include_str!("../../../config/pipeline-optimization.json");
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -245,7 +245,7 @@ pub fn pipeline_optimization_config() -> Arc<PipelineOptimizationConfig> {
             Ok(config) => config,
             Err(error) => {
                 eprintln!(
-                    "OOOSplat ignored invalid {PIPELINE_CONFIG_ENV} override '{}': {error}; using embedded defaults",
+                    "QuartetSplat ignored invalid {PIPELINE_CONFIG_ENV} override '{}': {error}; using embedded defaults",
                     std::path::Path::new(&path).display()
                 );
                 embedded_config()

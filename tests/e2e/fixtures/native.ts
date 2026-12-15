@@ -63,7 +63,7 @@ const operations = [
 const workspace = path.resolve('.');
 // Launch the binaries built by this invocation, including when Cargo uses a
 // shared target directory. A stale executable can otherwise pass recipe tests.
-export const e2eExecutable = (name: 'ooo-splat-e2e' | 'splatstudio-e2e') =>
+export const e2eExecutable = (name: 'quartet-splat-e2e' | 'quartetsplat-cli-e2e') =>
   path.resolve(workspace, process.env.CARGO_TARGET_DIR || 'src-tauri/target', 'debug', `${name}.exe`);
 async function freePort() {
   const server = net.createServer();
@@ -83,10 +83,10 @@ export class NativeApp {
   constructor(public root: string, private token: string, private playwright: typeof import('@playwright/test').chromium, private geometryAvailable = false) {}
   async start(waitForAssistance = true) {
     const port = await freePort();
-    this.process = spawn(e2eExecutable('ooo-splat-e2e'), [], {
+    this.process = spawn(e2eExecutable('quartet-splat-e2e'), [], {
       cwd: workspace, windowsHide: true, env: {
-        ...process.env, OOOSPLAT_E2E_ROOT: this.root, OOOSPLAT_E2E_TOKEN: this.token,
-        OOOSPLAT_E2E_CDP_PORT: String(port),
+        ...process.env, QUARTETSPLAT_E2E_ROOT: this.root, QUARTETSPLAT_E2E_TOKEN: this.token,
+        QUARTETSPLAT_E2E_CDP_PORT: String(port),
         TEMP: path.join(this.root, 'temp'), TMP: path.join(this.root, 'temp'),
         WEBVIEW2_USER_DATA_FOLDER: path.join(this.root, 'webview'),
         WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port} --remote-debugging-address=127.0.0.1 --disable-background-networking`,

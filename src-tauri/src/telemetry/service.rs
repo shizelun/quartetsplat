@@ -21,7 +21,7 @@ use super::event::{validate_privacy, TelemetryEvent, TelemetryPayload};
 
 /// The production endpoint is compiled from `config/telemetry-endpoint.txt` by `build.rs`.
 /// Invalid or non-HTTPS configuration fails closed and disables network delivery.
-pub const TELEMETRY_ENDPOINT: Option<&str> = option_env!("OOOSPLAT_TELEMETRY_ENDPOINT");
+pub const TELEMETRY_ENDPOINT: Option<&str> = option_env!("QUARTETSPLAT_TELEMETRY_ENDPOINT");
 const TELEMETRY_TIMEOUT: Duration = Duration::from_secs(4);
 const TELEMETRY_SCHEMA_VERSION: u32 = 3;
 const CURRENT_APP_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -62,7 +62,7 @@ impl Default for TelemetryConfig {
         Self {
             schema_version: TELEMETRY_SCHEMA_VERSION,
             install_id: Uuid::new_v4(),
-            analytics_enabled: true,
+            analytics_enabled: false,
             consent_decided: true,
             last_heartbeat_date: None,
             last_heartbeat_app_version: None,
@@ -112,7 +112,7 @@ impl Delivery {
         if crate::testing::enabled() {
             return Self::Disabled;
         }
-        if std::env::var("OOOSPLAT_TELEMETRY_DEBUG").as_deref() == Ok("1") {
+        if std::env::var("QUARTETSPLAT_TELEMETRY_DEBUG").as_deref() == Ok("1") {
             return Self::Debug;
         }
         let Some(raw_endpoint) = TELEMETRY_ENDPOINT else {
@@ -127,7 +127,7 @@ impl Delivery {
         let Ok(client) = reqwest::Client::builder()
             .connect_timeout(TELEMETRY_TIMEOUT)
             .timeout(TELEMETRY_TIMEOUT)
-            .user_agent(concat!("OOOSplat/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("QuartetSplat/", env!("CARGO_PKG_VERSION")))
             .build()
         else {
             return Self::Disabled;
@@ -150,7 +150,7 @@ impl Delivery {
             Self::Disabled => false,
             Self::Debug => {
                 eprintln!(
-                    "OOOSPLAT_TELEMETRY_DEBUG {}",
+                    "QUARTETSPLAT_TELEMETRY_DEBUG {}",
                     serde_json::to_string(&payload).unwrap_or_else(|_| "{}".into())
                 );
                 true
@@ -518,7 +518,7 @@ mod tests {
         second.preferences().await.unwrap();
         let second_config = second.state.lock().await.config.clone().unwrap();
         assert_eq!(first_config.install_id, second_config.install_id);
-        assert!(second_config.analytics_enabled);
+        assert!(!second_config.analytics_enabled);
         assert!(second_config.consent_decided);
     }
 

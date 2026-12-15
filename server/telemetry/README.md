@@ -6,13 +6,13 @@ client that contains this event.
 
 Backend integration order:
 
-1. Apply `db/migrations/20260928_create_ooosplat_planner_evaluations.sql` if
+1. Apply `db/migrations/20260928_create_quartetsplat_planner_evaluations.sql` if
    the base table is not already installed, then
    `db/migrations/20261208_add_planner_geometry_assistance.sql`.
 2. Add `plannerEvaluationEnvelopeSchema` to the endpoint's existing Zod
    `discriminatedUnion("event", ...)`.
 3. For this event only, call `toPlannerEvaluationRow` and insert the returned
-   fixed-column row into `ooosplat_planner_evaluations` with
+   fixed-column row into `quartetsplat_planner_evaluations` with
    `ON CONFLICT (run_hash) DO NOTHING`.
 4. Keep all other event variants on the existing validation and table path;
    extend their existing input-type and error-code vocabularies with `mixed`,

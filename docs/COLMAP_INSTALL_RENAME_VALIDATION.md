@@ -3,7 +3,7 @@
 ## Failure observed
 
 - Main commit: `2db1f6fa38c0eabd89a9950e79edc836f5319de0`.
-- [Windows Actions run 40276323664](https://github.com/ooolabdev/ooosplat/actions/runs/40276323664), job `121419734430`, failed in **Install and verify pinned engines**.
+- [Windows Actions run 40276323664](https://github.com/shizelun/quartetsplat/actions/runs/40276323664), job `121419734430`, failed in **Install and verify pinned engines**.
 - `setup-colmap-runtime.mjs` reported `EPERM` when renaming the verified staging directory into `engines/colmap`. Frontend checks had already passed; Rust checks and installer packaging were not reached.
 - The log identifies the failed filesystem operation, not the process holding a handle. Antivirus interference is possible but not established by that log.
 

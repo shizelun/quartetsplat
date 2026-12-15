@@ -171,7 +171,7 @@ pub async fn detect(
     detection.source_identity = identity;
     if preview && (detection.requires_choice || detection.confirmed_erp) {
         let output = std::env::temp_dir().join(format!(
-            "ooosplat-panorama-preview-{}.jpg",
+            "quartetsplat-panorama-preview-{}.jpg",
             uuid::Uuid::new_v4()
         ));
         let result = manager
@@ -1325,7 +1325,7 @@ mod tests {
     fn native_resolution_density_diagnostic_cache() {
         use image::ImageEncoder;
         let project = PathBuf::from(
-            std::env::var_os("OOOSPLAT_PANORAMA_DENSITY_PROJECT")
+            std::env::var_os("QUARTETSPLAT_PANORAMA_DENSITY_PROJECT")
                 .expect("Set completed image project"),
         );
         let workspace = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -1345,7 +1345,7 @@ mod tests {
             .all(|source| source.orientation == 1));
         let cache_root = workspace.join(".cache/panorama-training-v1");
         fs::create_dir_all(&cache_root).unwrap();
-        let root = if let Some(existing) = std::env::var_os("OOOSPLAT_PANORAMA_DENSITY_CACHE") {
+        let root = if let Some(existing) = std::env::var_os("QUARTETSPLAT_PANORAMA_DENSITY_CACHE") {
             let existing = fs::canonicalize(existing).unwrap();
             assert_eq!(
                 existing.parent().unwrap(),

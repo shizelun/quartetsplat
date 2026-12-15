@@ -1,9 +1,9 @@
-# OOOSplat local inference worker
+# QuartetSplat local inference worker
 
 This crate separates the model-independent resource lock, typed job protocol,
 ONNX Runtime session/provider creation, and model-specific preprocessing from the
 desktop generation process. The host depends only on the protocol library; the
-`worker` feature builds the independent `ooo-splat-inference-webgpu` executable. It
+`worker` feature builds the independent `quartet-splat-inference-webgpu` executable. It
 dynamically loads the explicitly supplied ONNX Runtime 1.24 library. Building
 the ordinary application does not load ORT or download a model at runtime.
 
@@ -36,12 +36,12 @@ silently substituted for incomplete saved inference.
 Build the worker with the root project's pinned Rust toolchain:
 
 ```powershell
-cargo build --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker --locked
-node scripts/geometry-dev.mjs --worker src-tauri/target/debug/ooo-splat-inference-webgpu.exe --brush <local-brush-cli.exe> --runtime <onnxruntime.dll> --runtime-version <verified-1.24-version> --model <moge2-vitb-normal.onnx>
+cargo build --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker --locked
+node scripts/geometry-dev.mjs --worker src-tauri/target/debug/quartet-splat-inference-webgpu.exe --brush <local-brush-cli.exe> --runtime <onnxruntime.dll> --runtime-version <verified-1.24-version> --model <moge2-vitb-normal.onnx>
 ```
 
-The script prints the explicit `OOOSPLAT_INFERENCE_RESOURCES` and
-`OOOSPLAT_BRUSH` environment settings. Set both for the existing local Tauri
+The script prints the explicit `QUARTETSPLAT_INFERENCE_RESOURCES` and
+`QUARTETSPLAT_BRUSH` environment settings. Set both for the existing local Tauri
 development command. The manifest records SHA-256 and platform/architecture;
 the app also checks the new Brush CLI options using its real `--help` output.
 Add `--sample-dataset <COLMAP-training-dataset>` and
@@ -60,7 +60,7 @@ not a CUDA ordinal or a Brush adapter index.
 
 ```powershell
 $pack = python scripts/geometry-webgpu-resources.py | ConvertFrom-Json
-node scripts/geometry-dev.mjs --worker src-tauri/target/debug/ooo-splat-inference-webgpu.exe `
+node scripts/geometry-dev.mjs --worker src-tauri/target/debug/quartet-splat-inference-webgpu.exe `
   --runtime $pack.runtime --runtime-version 1.24.4 --webgpu-plugin $pack.plugin --libraries $pack.libraries `
   --brush <geometry-brush> --model <model.onnx> --device 0 --adapter-name '<selected GPU name>' `
   --sample-dataset <training-dataset> --sample-name <registered-image-name>
@@ -73,7 +73,7 @@ must independently pass the same real-image test in a fresh process.
 The probe freezes a copy of the worker. It issues a usable manifest only after
 successful process exit, a completed image and evidence that the chosen physical
 GPU executed major neural-network operators. Select the printed environment
-settings before starting OOOSplat. At runtime the host matches the task's
+settings before starting QuartetSplat. At runtime the host matches the task's
 selected GPU against qualified names, and the worker independently checks
 Dawn's chosen index, process-local adapter allocations and first-image ORT
 profiling. Identical model names alone cannot prove device identity. Shape or

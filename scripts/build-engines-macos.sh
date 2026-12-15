@@ -15,9 +15,9 @@ manifest="$workspace/engines/manifest.macos.json"
 cache="$workspace/.cache/macos-engine-build"
 sources="$cache/sources"
 build="$cache/build"
-stage="$cache/stage/ooosplat-engines-macos-arm64"
+stage="$cache/stage/quartetsplat-engines-macos-arm64"
 output="$workspace/dist-engines"
-jobs="${OOOSPLAT_BUILD_JOBS:-$(sysctl -n hw.logicalcpu)}"
+jobs="${QUARTETSPLAT_BUILD_JOBS:-$(sysctl -n hw.logicalcpu)}"
 deployment_target="15.0"
 
 read_manifest() {
@@ -107,13 +107,13 @@ fs.writeFileSync(path.join(process.argv[2],"BUILD-INFO.json"),JSON.stringify(out
 archive_name="$(read_manifest distribution.archiveName)"
 archive="$output/$archive_name"
 rm -f -- "$archive" "$archive.sha256"
-tar -cJf "$archive" -C "$cache/stage" ooosplat-engines-macos-arm64
+tar -cJf "$archive" -C "$cache/stage" quartetsplat-engines-macos-arm64
 (
   cd "$output"
   shasum -a 256 "$archive_name" > "$archive_name.sha256"
 )
 
-OOOSPLAT_ENGINE_BUILD_VERIFY=1 OOOSPLAT_MACOS_ENGINE_ARCHIVE="$archive" bash "$workspace/scripts/setup-engines-macos.sh"
+QUARTETSPLAT_ENGINE_BUILD_VERIFY=1 QUARTETSPLAT_MACOS_ENGINE_ARCHIVE="$archive" bash "$workspace/scripts/setup-engines-macos.sh"
 node "$workspace/scripts/smoke-colmap-image-io.mjs" "$workspace/engines/macos/arm64/colmap/bin/colmap"
 node "$workspace/scripts/engine-archive-info.mjs" macos "$archive" "$stage"
 echo "Created $archive"

@@ -65,13 +65,13 @@ describe("PreviewAnimation", () => {
 
   it("keeps reveal opacity deterministic while particle centers drift", () => {
     const colorModifier = PREVIEW_ANIMATION_GLSL.split("void modifySplatColor")[1];
-    expect(colorModifier).not.toContain("ooosplatParticleHash(center");
+    expect(colorModifier).not.toContain("quartetsplatParticleHash(center");
     expect(colorModifier).toContain("float originalAlpha = color.a");
-    expect(colorModifier).toContain("float stagedAlpha = originalAlpha * ooosplatReveal(center)");
+    expect(colorModifier).toContain("float stagedAlpha = originalAlpha * quartetsplatReveal(center)");
     expect(colorModifier).not.toContain("originalAlpha * 0.22");
   });
 
-  it("uses the OOOSplat theme blue for the shockwave transition", () => {
+  it("uses the QuartetSplat theme blue for the shockwave transition", () => {
     expect(PREVIEW_ANIMATION_GLSL).toContain("vec3(0.117647, 0.360784, 1.0)");
     expect(PREVIEW_ANIMATION_WGSL).toContain("vec3f(0.117647, 0.360784, 1.0)");
     expect(PREVIEW_ANIMATION_GLSL).not.toContain("vec3(1.0, 0.68, 0.24)");

@@ -27,7 +27,7 @@ export class McpClient {
     return value.result;
   }
   async initialize() {
-    await this.request('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'ooosplat-e2e', version: '1' } });
+    await this.request('initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'quartetsplat-e2e', version: '1' } });
     await this.request('notifications/initialized', {}, true);
   }
   async call(name: string, args: unknown) {

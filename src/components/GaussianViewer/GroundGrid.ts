@@ -86,7 +86,7 @@ export class GroundGrid {
     mesh.update(PRIMITIVE_LINES);
 
     const material = new StandardMaterial();
-    material.name = "OOOSplat Ground Grid";
+    material.name = "QuartetSplat Ground Grid";
     material.useLighting = false;
     material.useTonemap = false;
     material.useFog = false;
@@ -99,7 +99,7 @@ export class GroundGrid {
     material.update();
     this.material = material;
 
-    const node = new GraphNode("OOOSplat Ground Grid");
+    const node = new GraphNode("QuartetSplat Ground Grid");
     this.node = node;
     const meshInstance = new MeshInstance(mesh, material, node);
     meshInstance.castShadow = false;

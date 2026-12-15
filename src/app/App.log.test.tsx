@@ -99,7 +99,7 @@ describe("App live log", () => {
 
   beforeEach(async () => {
     (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-    window.localStorage.setItem("ooo-splat-language", "zh-CN");
+    window.localStorage.setItem("quartet-splat-language", "zh-CN");
     useAppStore.setState({
       inputPath: null, inputType: "video", projectsRoot: "E:\\Projects", plannerEnabled: true, projects: [], quality: "balanced", colmapAcceleration: null, taskColmapAcceleration: null,
       video: null, imageSequence: null, plan: null, estimate: null, engines: [], phase: "running", progress: 0, progressMessage: "",
@@ -599,9 +599,9 @@ describe("App live log", () => {
       for (let revision = 2; revision <= 20; revision++) {
         await act(async () => callback({ task: { ...task, revision, elapsed_ms: revision * 250 }, events: [], dropped_event_count: 0 }));
       }
-      expect(writes.mock.calls.filter(([key]) => key === "ooo-splat-task-workspace-v1")).toHaveLength(0);
+      expect(writes.mock.calls.filter(([key]) => key === "quartet-splat-task-workspace-v1")).toHaveLength(0);
       await act(async () => container.querySelector<HTMLButtonElement>('.group-add-action')!.click());
-      expect(writes.mock.calls.some(([key]) => key === "ooo-splat-task-workspace-v1")).toBe(true);
+      expect(writes.mock.calls.some(([key]) => key === "quartet-splat-task-workspace-v1")).toBe(true);
     } finally { writes.mockRestore(); }
   });
 

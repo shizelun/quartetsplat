@@ -18,7 +18,7 @@ src-tauri/gen/
 .cache/
 
 # Machine-local development settings are not shared or disposable build output.
-/.ooosplat-dev.local.json
+/.quartetsplat-dev.local.json
 
 # Local documentation and analysis reports.
 /docs/

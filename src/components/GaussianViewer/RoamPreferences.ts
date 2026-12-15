@@ -1,4 +1,4 @@
-const KEY = "ooo-splat-roam-speed-v1";
+const KEY = "quartet-splat-roam-speed-v1";
 export const DEFAULT_ROAM_SPEED = 1;
 export const MIN_ROAM_SPEED = 0.1;
 export const MAX_ROAM_SPEED = 5;

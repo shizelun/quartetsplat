@@ -59,7 +59,7 @@ fn graph() -> Vec<u8> {
     bytes(&mut node, 4, b"MatMul");
     let mut graph = Vec::new();
     bytes(&mut graph, 1, &node);
-    bytes(&mut graph, 2, b"ooosplat_adapter_probe");
+    bytes(&mut graph, 2, b"quartetsplat_adapter_probe");
     bytes(&mut graph, 5, &weights);
     bytes(&mut graph, 11, &tensor_info(b"A"));
     bytes(&mut graph, 12, &tensor_info(b"Y"));
@@ -67,7 +67,7 @@ fn graph() -> Vec<u8> {
     number(&mut opset, 2, 14);
     let mut model = Vec::new();
     number(&mut model, 1, 8); // ModelProto.ir_version
-    bytes(&mut model, 2, b"OOOSplat");
+    bytes(&mut model, 2, b"QuartetSplat");
     bytes(&mut model, 7, &graph);
     bytes(&mut model, 8, &opset);
     model

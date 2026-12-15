@@ -32,11 +32,11 @@ export function artifactSummary(platform, report, artifactUrl) {
 ### Local placement (no installer or hash verification)
 
 1. Extract the downloaded Artifact ZIP.
-2. Extract the inner runtime archive, then copy **the contents** of its top-level directory into \`${placement.destination}/\` in your OOOSplat checkout.
+2. Extract the inner runtime archive, then copy **the contents** of its top-level directory into \`${placement.destination}/\` in your QuartetSplat checkout.
 3. The executable must be \`${placement.destination}/${placement.binary}\`, with its adjacent libraries, licenses and metadata. Do not add another wrapper directory.
 4. Keep your existing FFmpeg. Run \`npm run dev:local\` or \`npm run build:local\` on the matching platform; these commands prepare pinned OOOBrush automatically.
 
-The workflow builds no Brush, FFmpeg or OOOSplat installer. Local commands do not download or verify COLMAP packages; only OOOBrush is prepared and cached. Normal release checks and application runtime health checks are unchanged.
+The workflow builds no Brush, FFmpeg or QuartetSplat installer. Local commands do not download or verify COLMAP packages; only OOOBrush is prepared and cached. Normal release checks and application runtime health checks are unchanged.
 `;
 }
 

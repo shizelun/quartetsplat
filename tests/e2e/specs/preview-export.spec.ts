@@ -80,7 +80,7 @@ test.describe('native model codec without viewport rendering', () => {
 });
 
 test.describe('native model export', () => {
-  test.skip(process.env.OOOSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
+  test.skip(process.env.QUARTETSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
   test.use({ scenario: { name: 'native-sog-export', inputs: [{ name: 'photos', kind: 'images', count: 30 }] } });
   test('publishes readable SOG through the real worker and desktop IPC', async ({ app }) => {
     test.setTimeout(90_000);
@@ -116,7 +116,7 @@ test.describe('native model export', () => {
 });
 
 test.describe('native higher-band SOG encoding', () => {
-  test.skip(process.env.OOOSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
+  test.skip(process.env.QUARTETSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
   // Thirty 144×96 registered views with the fixture's original mean track of
   // 30 give the Fast recipe a 9,289-splat budget, above the fixed 8,192-point SH3 model.
   test.use({ scenario: { name: 'native-sog-sh3-export', inputs: [{ name: 'photos', kind: 'images', count: 30, width: 144, height: 96 }], sogSh3Fixture: true } });
@@ -149,13 +149,13 @@ test.describe('native higher-band SOG encoding', () => {
     const observed: string[] = await app.page.evaluate(() => (window as any).__sogEncodingBackends);
     expect(observed).toHaveLength(1);
     expect(['webgpu', 'cpu']).toContain(observed[0]);
-    if (process.env.OOOSPLAT_E2E_REQUIRE_SOG_WEBGPU === '1') expect(observed).toEqual(['webgpu']);
+    if (process.env.QUARTETSPLAT_E2E_REQUIRE_SOG_WEBGPU === '1') expect(observed).toEqual(['webgpu']);
     expect(digest(await readFile(path.join(project.path, 'final.ply')))).toBe(original);
   });
 });
 
 test.describe('native default training camera', () => {
-  test.skip(process.env.OOOSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
+  test.skip(process.env.QUARTETSPLAT_E2E_REQUIRE_PREVIEW !== '1', 'Opt-in real viewport acceptance: explicitly run preview-export.spec.ts.');
   test.use({ scenario: { name: 'native-opening-camera', inputs: [{ name: 'photos', kind: 'images', count: 30 }] } });
   test('reopens at the actual training pose rather than the previously saved manual view', async ({ app }) => {
     test.setTimeout(90_000);
@@ -168,7 +168,7 @@ test.describe('native default training camera', () => {
     }, task.project_id);
     expect(descriptor.referenceView).toBeTruthy();
     expect(descriptor.transform).toEqual({ position: [0, 0, 0], rotation: [0, 0, 0], scale: 1 });
-    const key = `ooo-splat-preview-view-v1:${task.project_id}`;
+    const key = `quartet-splat-preview-view-v1:${task.project_id}`;
     const previous: ViewerCameraState = { target: [20, 30, 40], yaw: 90, pitch: 0, distance: 10,
       horizontalFrameOffset: 0, projection: PROJECTION_ORTHOGRAPHIC, orthoHeight: 5, orthographicView: 'side' };
     await app.page.evaluate(({ key, previous }) => localStorage.setItem(key, JSON.stringify({ version: 1, state: previous })), { key, previous });

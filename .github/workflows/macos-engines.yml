@@ -42,7 +42,7 @@ jobs:
       - name: Upload engine archive
         uses: actions/upload-artifact@v7
         with:
-          name: ooosplat-engines-macos-arm64
+          name: quartetsplat-engines-macos-arm64
           path: |
             dist-engines/*.tar.xz
             dist-engines/*.sha256
@@ -58,5 +58,5 @@ jobs:
           test "${GITHUB_REF_NAME}" = "$(node -e 'console.log(require("./engines/manifest.macos.json").distribution.tag)')"
           gh release create "$GITHUB_REF_NAME" \
             dist-engines/*.tar.xz dist-engines/*.sha256 dist-engines/*.build-report.json \
-            --title "OOOSplat macOS arm64 engines ${GITHUB_REF_NAME}" \
-            --notes "Pinned Apple Silicon non-COLMAP runtime for OOOSplat. Contains LGPL shared FFmpeg/FFprobe, Brush, build metadata, dependency inventory, and SHA-256 checksums. OOOSplat consumes COLMAP separately from ooolabdev/ooosplat-colmap."
+            --title "QuartetSplat macOS arm64 engines ${GITHUB_REF_NAME}" \
+            --notes "Pinned Apple Silicon non-COLMAP runtime for QuartetSplat. Contains LGPL shared FFmpeg/FFprobe, Brush, build metadata, dependency inventory, and SHA-256 checksums. QuartetSplat consumes COLMAP separately from ooolabdev/ooosplat-colmap."

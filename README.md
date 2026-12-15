@@ -1,54 +1,46 @@
 <p align="center">
-  <img src="assets/readme-logo.svg" alt="OOOSplat Logo" width="180">
+  <img src="assets/readme-logo.svg" alt="QuartetSplat Logo" width="180">
 </p>
 
-<h1 align="center">OOOSplat</h1>
+<h1 align="center">QuartetSplat</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat" alt="License: Apache-2.0"></a>
-  <a href="https://github.com/ooolabdev/ooosplat/tree/main"><img src="https://img.shields.io/badge/version-v0.9.1-blue?style=flat" alt="Version: v0.9.1"></a>
+  <a href="https://github.com/shizelun/quartetsplat/tree/main"><img src="https://img.shields.io/badge/version-v1.0.0-blue?style=flat" alt="Version: v1.0.0"></a>
   <a href="#系统要求"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=flat" alt="Platforms: Windows, Linux, macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ooolabdev/ooosplat/releases/latest"><strong>下载</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
+  <a href="https://github.com/shizelun/quartetsplat/releases/latest"><strong>下载</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/177239?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177239" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177239" alt="ooolabdev%2Fooosplat | Trendshift" width="250" height="55"/></a>
-</p>
-
-OOOSplat 是一款将普通或全景视频、图片序列一键转换为 3D Gaussian Splatting 的本地桌面应用。选择素材、项目目录和质量档位，即可自动完成生成，并直接预览、编辑和导出结果。
+QuartetSplat 是一款将普通或全景视频、图片序列一键转换为 3D Gaussian Splatting 的本地桌面应用。选择素材、项目目录和质量档位，即可自动完成生成，并直接预览、编辑和导出结果。
 
 Windows 和 Apple Silicon macOS Alpha 均随应用提供 FFmpeg、FFprobe、COLMAP 和 Brush；Linux 支持目前仅作为 Ubuntu 24.04 LTS x86_64 Alpha 提供。整个生成流程使用本机 CPU 和 GPU，输入素材、工程文件、模型与日志无需上传到云端重建或训练服务。
 
-查看 [OOOSplat Roadmap](ROADMAP.md) 了解后续规划。
+查看 [QuartetSplat Roadmap](ROADMAP.md) 了解后续规划。
 
-> **0.9.1** 改进生成稳定性与操作体验，支持独立的背景、前景遮罩，优化显卡选择、深度与法线辅助、重建失败提示和预览导出。
+> **1.0.0** 是 QuartetSplat 的首个版本，基于 OOOSplat 0.9.1 源码：生成稳定性与操作体验完整保留，包括独立的背景、前景遮罩，显卡选择，深度与法线辅助，重建失败提示和预览导出。
 >
-> 本页说明 `main` 的 0.9.1 源码；已发布安装包及平台支持范围以 [Release](https://github.com/ooolabdev/ooosplat/releases) 为准。
+> 本页说明 `main` 的 1.0.0 源码；已发布安装包及平台支持范围以 [Release](https://github.com/shizelun/quartetsplat/releases) 为准。
 
 ## 核心优势
 
 - **一键生成高斯泼溅**：只需选择输入视频或图片序列、项目目录和质量档位，即可自动完成画面准备、COLMAP 相机重建、Brush 训练和 `final.ply` 发布，无需手动拼接命令或配置引擎。
-- **简单易上手**：无需了解高斯泼溅专业参数；OOOSplat 会依据设备能力、素材类型和分辨率自动设置适用的抽帧、重建与训练参数，按照界面提示选择素材、项目目录和质量档位即可开始生成。
+- **简单易上手**：无需了解高斯泼溅专业参数；QuartetSplat 会依据设备能力、素材类型和分辨率自动设置适用的抽帧、重建与训练参数，按照界面提示选择素材、项目目录和质量档位即可开始生成。
 - **面向 AI Agent 设计**：支持AI Agent调用，Agent 可直接分析素材、收集用户确认、启动或继续生成、查询进度并导出已保存的模型，与桌面界面共享同一套生成流程，无需模拟界面操作。
 - **跨平台支持**：支持 Windows，并提供 Apple Silicon macOS Alpha 和 Ubuntu 24.04 x86_64 Alpha；具体系统与处理器要求请参阅下方兼容性说明。
 - **完全本地化算力**：重建与训练均在用户自己的电脑上运行，不调用远程计算服务。满足要求时 COLMAP 自动使用本机 NVIDIA GPU 加速，否则回退 CPU，过程和数据始终由用户掌控。
-
-## 展示视频
-
-https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## 界面预览
 
 ### 创建与管理任务
 
-![OOOSplat 创建新任务与任务列表界面](assets/screenshots/task-workspace.png)
+![QuartetSplat 创建新任务与任务列表界面](assets/screenshots/task-workspace.png)
 
 ### 高斯泼溅预览与调整
 
-![OOOSplat 高斯泼溅预览与 Transform 调整界面](assets/screenshots/gaussian-preview.png)
+![QuartetSplat 高斯泼溅预览与 Transform 调整界面](assets/screenshots/gaussian-preview.png)
 
 ## 主要功能
 
@@ -84,7 +76,7 @@ https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## 架构概览
 
-![OOOSplat 架构概览：统一任务服务与公共生成流水线](assets/screenshots/architecture-zh.svg)
+![QuartetSplat 架构概览：统一任务服务与公共生成流水线](assets/screenshots/architecture-zh.svg)
 
 ## 处理流程
 
@@ -142,10 +134,10 @@ sudo apt install -y \
 
 请为显卡安装可用的 Vulkan 驱动（例如 NVIDIA 专有驱动，或 AMD/Intel 的 Mesa 驱动）。内置 COLMAP 在兼容 NVIDIA 设备上使用 CUDA/Caspar，否则使用 CPU/Ceres；Brush 独立选择图形后端。完全 CPU-only 的软件 Vulkan 后端尚未完成端到端验证。
 
-从 main 分支 GitHub Actions 下载 `OOOSplat-0.9.1-x64-linux` Artifact 后，可执行：
+从 main 分支 GitHub Actions 下载 `QuartetSplat-1.0.0-x64-linux` Artifact 后，可执行：
 
 ```bash
-sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
+sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb
 ```
 
 `.deb` 仅通过 Ubuntu 包管理器安装 FFmpeg/FFprobe；锁定的 COLMAP 和 Brush 已包含在安装包中。
@@ -154,8 +146,8 @@ sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
 
 测试素材：[夸克网盘下载](https://pan.quark.cn/s/1dde892a1324)，可用于测试或体验生成流程。
 
-1. 0.9.1 安装包发布后：Windows 运行 `OOOSplat-0.9.1-x64-windows.exe`；Apple Silicon Mac 打开 `OOOSplat-0.9.1-arm64-macos.dmg` 并将 OOOSplat 拖入“应用程序”；Ubuntu 24.04 使用 `sudo apt install ./OOOSplat-0.9.1-x64-linux.deb`。
-2. 启动 OOOSplat，确认顶栏中的内置引擎状态正常；可使用右上角的 `EN / 中文` 按钮即时切换界面语言。
+1. 1.0.0 安装包发布后：Windows 运行 `QuartetSplat-1.0.0-x64-windows.exe`；Apple Silicon Mac 打开 `QuartetSplat-1.0.0-arm64-macos.dmg` 并将 QuartetSplat 拖入“应用程序”；Ubuntu 24.04 使用 `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb`。
+2. 启动 QuartetSplat，确认顶栏中的内置引擎状态正常；可使用右上角的 `EN / 中文` 按钮即时切换界面语言。
 3. 在右侧“任务列表 → 新任务”中选择草稿或点击“新增”，通过“添加文件”“添加文件夹”或拖放加入素材。等待逐项检测完成；无法确定时，在对应素材内选择普通或全景类型。 如需遮罩，选中素材后在详情中指定背景或前景遮罩。
 4. 选择项目根目录；程序会记住上次使用的位置。
 5. 选择“快速”“均衡”或“精细”档位。视频默认保留6／8／12 FPS；展开“更多设置”可分别调整每段视频的保留帧率。
@@ -228,24 +220,24 @@ sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
 应用设置和项目索引保存在：
 
 ```text
-%LOCALAPPDATA%\SplatStudio\settings.json
-%LOCALAPPDATA%\SplatStudio\project-index.json
-%LOCALAPPDATA%\SplatStudio\tasks.json
-%LOCALAPPDATA%\SplatStudio\telemetry.json
+%LOCALAPPDATA%\QuartetSplat\settings.json
+%LOCALAPPDATA%\QuartetSplat\project-index.json
+%LOCALAPPDATA%\QuartetSplat\tasks.json
+%LOCALAPPDATA%\QuartetSplat\telemetry.json
 ```
 
 以上为 Windows 路径。macOS 和 Linux 使用各自的本地应用数据目录。未启动的草稿、界面偏好和预览视角保存在本机 WebView 存储中，不随项目文件迁移。
 
 ## 匿名使用统计
 
-OOOSplat 默认开启匿名使用统计，用于了解稳定性和各阶段耗时。可在右上角 **设置 → 隐私** 中随时关闭，关闭后不再发送匿名统计请求。
+QuartetSplat 本构建未配置统计接收端点：无论设置中的匿名统计是否开启，都不会发送任何统计请求。下面的字段说明仅描述该协议在配置了自有端点时的内容；需要启用时，填写 `config/telemetry-endpoint.txt` 并重新构建。
 
 会发送的内容：
 
 | 字段 | 说明 |
 | --- | --- |
 | 安装 ID | 首次启动生成的随机 UUID，不读取硬件序列号、MAC 地址或设备指纹 |
-| 应用版本、操作系统、CPU 架构 | 例如 `0.9.1` / `windows` / `x86_64` |
+| 应用版本、操作系统、CPU 架构 | 例如 `1.0.0` / `windows` / `x86_64` |
 | 事件名 | `daily_active`、`generation_started`、`generation_completed`、`generation_failed`、`pipeline_stage_completed`、`planner_evaluation`。`daily_active` 每天最多一次，应用升级后当天会再报一次 |
 | 质量档位与输入类型 | 枚举值，例如 `balanced` / `video`；图片输入报 `images`，图片与视频混合输入报 `mixed` |
 | 阶段耗时与总耗时 | 毫秒 |
@@ -302,7 +294,7 @@ Windows 和 Ubuntu 使用 `npm run setup:engines` 下载并校验 COLMAP 和 Bru
 
 若需在源码开发中测试深度与法线辅助，请在对应平台的引擎准备完成后安装 Python 3.11，并在启动前运行 `npm run prepare:inference`。普通生成和界面开发可跳过此步骤；资源首次准备或推理运行时更新时重新执行即可，日常启动仍使用 `npm run tauri -- dev`。
 
-本机需要自定义编译缓存位置时，可选用 Git 忽略的 `.ooosplat-dev.local.json`（例如 `{"env":{"CARGO_HOME":"../cargo-cache"}}`），仅本地 `npm run tauri -- dev` 读取；常规 Fork、CI 和打包无需配置此文件。
+本机需要自定义编译缓存位置时，可选用 Git 忽略的 `.quartetsplat-dev.local.json`（例如 `{"env":{"CARGO_HOME":"../cargo-cache"}}`），仅本地 `npm run tauri -- dev` 读取；常规 Fork、CI 和打包无需配置此文件。
 
 ### Windows 开发环境
 
@@ -386,14 +378,14 @@ npm run package:windows
 NSIS 安装包输出到：
 
 ```text
-dist-artifacts\OOOSplat-0.9.1-x64-windows.exe
+dist-artifacts\QuartetSplat-1.0.0-x64-windows.exe
 ```
 
 首次构建前运行 `npm run setup:engines`，并准备 Python 3.11（仅构建时使用）。正式打包自动下载并校验锁定的 MoGe-2 与原生推理库，随后复用本地缓存；用户安装后无需 Python 或模型下载。完整模型单文件约 419 MB。
 
 ## CLI
 
-仓库同时提供 `splatstudio` 诊断 CLI：
+仓库同时提供 `quartetsplat-cli` 诊断 CLI：
 
 CLI 的 `generate` 每次创建新任务，暂不提供独立的查询、取消或继续命令；已有任务的“继续生成”通过桌面或 MCP 操作。
 
@@ -401,27 +393,27 @@ CLI 的 `generate` 每次创建新任务，暂不提供独立的查询、取消�
 
 ```powershell
 # 检查所有内置引擎
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- health
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- health
 
 # 读取视频信息
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- probe "D:\Videos\orbit.mp4"
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- probe "D:\Videos\orbit.mp4"
 
 # 查看抽帧计划但不写出画面
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- plan "D:\Videos\orbit.mp4" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- plan "D:\Videos\orbit.mp4" --quality balanced
 
 # 单独抽帧
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
 
 # 运行完整流水线（自动检测并选择 COLMAP GPU 或 CPU）
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
 
 # 图片序列使用同一命令，传入文件夹即可
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
 ```
 
-开发或诊断时可以通过全局参数 `--engine-dir <路径>`，或环境变量 `OOOSPLAT_ENGINE_DIR`，覆盖默认引擎目录。
+开发或诊断时可以通过全局参数 `--engine-dir <路径>`，或环境变量 `QUARTETSPLAT_ENGINE_DIR`，覆盖默认引擎目录。
 
-Linux 的 FFmpeg/FFprobe 保留各自的环境变量与 PATH 发现方式；Brush 默认只使用托管目录 `linux/brush/brush_app`，显式 `OOOSPLAT_BRUSH` 诊断覆盖也必须支持新 CLI，不再自动回退 PATH。COLMAP 只使用托管目录 `linux/colmap/bin/colmap`，不接受单独的 `OOOSPLAT_COLMAP` 或 PATH 回退。
+Linux 的 FFmpeg/FFprobe 保留各自的环境变量与 PATH 发现方式；Brush 默认只使用托管目录 `linux/brush/brush_app`，显式 `QUARTETSPLAT_BRUSH` 诊断覆盖也必须支持新 CLI，不再自动回退 PATH。COLMAP 只使用托管目录 `linux/colmap/bin/colmap`，不接受单独的 `QUARTETSPLAT_COLMAP` 或 PATH 回退。
 
 ## MCP（可选）
 
@@ -456,7 +448,7 @@ COLMAP 和 Brush 是两个独立阶段。默认推荐符合条件的 NVIDIA GPU�
 
 上述强制选卡和 AMD 隐式层规避只通过环境变量传给单次 `brush_app.exe` 子进程，不会修改系统环境、驱动设置或其他应用，也不会将 Brush 切换到 D3D12。AMD-only 设备不会应用 AMD 隐式层规避。
 
-如果 Brush 日志显示 `Device Lost`，OOOSplat 会将其与显存不足区分并给出提示，不按 OOM 自动重试。建议接通电源、关闭其他 GPU 高负载程序，并在 Windows“设置 → 系统 → 显示 → 图形”中将 `brush_app.exe` 设为“高性能”。只有明确 GPU OOM、开启自动重试且满足可信点数等条件时，才按上方规则降低点数上限重试一次。
+如果 Brush 日志显示 `Device Lost`，QuartetSplat 会将其与显存不足区分并给出提示，不按 OOM 自动重试。建议接通电源、关闭其他 GPU 高负载程序，并在 Windows“设置 → 系统 → 显示 → 图形”中将 `brush_app.exe` 设为“高性能”。只有明确 GPU OOM、开启自动重试且满足可信点数等条件时，才按上方规则降低点数上限重试一次。
 
 M 系列芯片的 CPU 与 GPU 共享统一内存；新策略不会因此将精细档降为 Low 配置。原始高分辨率训练仍可能超出可用资源，macOS 与 Linux 的新策略端到端硬件验证范围见相关验证记录。
 
@@ -507,16 +499,16 @@ SOG、SPZ 通常更小，实际体积取决于模型，压缩可能影响细节�
 
 ### 代码许可
 
-OOOSplat 的第一方代码及随附文档以 [Apache License 2.0](LICENSE) 发布。版权声明见 [NOTICE](NOTICE)。
+QuartetSplat 的第一方代码及随附文档以 [Apache License 2.0](LICENSE) 发布。版权声明见 [NOTICE](NOTICE)。
 
 ### 第三方组件
 
-FFmpeg / FFprobe、COLMAP、Brush、PlayCanvas 和 Mediabunny 分别适用其自身许可证，不因与 OOOSplat 一同分发而改用 Apache-2.0。直接组件的版本、来源、许可证和许可证正文入口见 [第三方通知](licenses/THIRD_PARTY_NOTICES.txt) 与 [引擎清单](engines/manifest.json)。该清单不表示已经完成 Qt、Boost、Ceres 等传递依赖的完整许可审计。
+FFmpeg / FFprobe、COLMAP、Brush、PlayCanvas 和 Mediabunny 分别适用其自身许可证，不因与 QuartetSplat 一同分发而改用 Apache-2.0。直接组件的版本、来源、许可证和许可证正文入口见 [第三方通知](licenses/THIRD_PARTY_NOTICES.txt) 与 [引擎清单](engines/manifest.json)。该清单不表示已经完成 Qt、Boost、Ceres 等传递依赖的完整许可审计。
 
 ### 品牌
 
-Apache-2.0 不授予 “OOOSplat” 名称、Logo、图标或其他视觉标识的商标使用权。真实引用、教程、截图、官方未修改版本分发及修改版命名规则见 [OOOSplat Trademark Policy](TRADEMARK_POLICY.md)。
+Apache-2.0 不授予 “QuartetSplat” 名称、Logo、图标或其他视觉标识的商标使用权。真实引用、教程、截图、官方未修改版本分发及修改版命名规则见 [QuartetSplat Trademark Policy](TRADEMARK_POLICY.md)。
 
 ### 生成模型
 
-`final.ply` 等生成结果不会仅因使用 OOOSplat 而自动适用 Apache、GPL、LGPL 或其他随附软件许可证。该说明不判断模型著作权归属，也不授予输入素材或第三方内容的权利；完整边界见 [Generated Outputs](GENERATED_OUTPUTS.md)。
+`final.ply` 等生成结果不会仅因使用 QuartetSplat 而自动适用 Apache、GPL、LGPL 或其他随附软件许可证。该说明不判断模型著作权归属，也不授予输入素材或第三方内容的权利；完整边界见 [Generated Outputs](GENERATED_OUTPUTS.md)。

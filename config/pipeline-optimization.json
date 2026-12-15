@@ -1,7 +1,7 @@
 {
   "_comment": {
-    "zh-CN": "OOOSplat 自动优化运行参数。保持 schemaVersion 为 1；修改后需重启应用。",
-    "en": "OOOSplat automatic-optimization runtime parameters. Keep schemaVersion at 1 and restart the app after changes."
+    "zh-CN": "QuartetSplat 自动优化运行参数。保持 schemaVersion 为 1；修改后需重启应用。",
+    "en": "QuartetSplat automatic-optimization runtime parameters. Keep schemaVersion at 1 and restart the app after changes."
   },
   "schemaVersion": 1,
   "geometry": {

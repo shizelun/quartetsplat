@@ -231,8 +231,8 @@ describe("interface language", () => {
     expect(localizePipelineMessage("en", "COLMAP 正在进行 GPU 顺序匹配（已开启闭环检测）")).toBe("COLMAP is running sequential matching with GPU (loop detection enabled)");
     expect(localizePipelineMessage("en", "顺序匹配（已开启闭环检测）完成")).toBe("Sequential matching (loop detection enabled) completed");
     expect(localizePipelineMessage("en", "COLMAP 正在进行 CPU 穷举匹配")).toBe("COLMAP is running exhaustive matching with CPU");
-    expect(localizePipelineMessage("en", "闭环检测所需的辅助文件缺失或损坏。请重新安装 OOOSplat，或关闭自动优化后重试。\nSHA256 mismatch")).toContain("Reinstall OOOSplat, or turn off Auto Optimize");
-    expect(localizePipelineMessage("en", "外部进程执行失败：闭环检测所需的辅助文件缺失或损坏。请重新安装 OOOSplat，或关闭自动优化后重试。\nSHA256 mismatch")).toContain("Reinstall OOOSplat, or turn off Auto Optimize");
+    expect(localizePipelineMessage("en", "闭环检测所需的辅助文件缺失或损坏。请重新安装 QuartetSplat，或关闭自动优化后重试。\nSHA256 mismatch")).toContain("Reinstall QuartetSplat, or turn off Auto Optimize");
+    expect(localizePipelineMessage("en", "外部进程执行失败：闭环检测所需的辅助文件缺失或损坏。请重新安装 QuartetSplat，或关闭自动优化后重试。\nSHA256 mismatch")).toContain("Reinstall QuartetSplat, or turn off Auto Optimize");
     expect(localizePipelineMessage("zh-CN", "COLMAP 正在进行 GPU 顺序匹配（已开启闭环检测）")).toContain("已开启闭环检测");
   });
   let container: HTMLDivElement;
@@ -260,9 +260,9 @@ describe("interface language", () => {
   });
 
   it("uses a valid saved choice and ignores invalid storage", () => {
-    window.localStorage.setItem("ooo-splat-language", "en");
+    window.localStorage.setItem("quartet-splat-language", "en");
     expect(readInitialLocale()).toBe("en");
-    window.localStorage.setItem("ooo-splat-language", "broken");
+    window.localStorage.setItem("quartet-splat-language", "broken");
     expect(["zh-CN", "en"]).toContain(readInitialLocale());
   });
 
@@ -289,7 +289,7 @@ describe("interface language", () => {
   });
 
   it("switches immediately, localizes formatting, and persists the explicit choice", async () => {
-    window.localStorage.setItem("ooo-splat-language", "zh-CN");
+    window.localStorage.setItem("quartet-splat-language", "zh-CN");
     await act(async () => root.render(<LanguageProvider><Harness /></LanguageProvider>));
     expect(container.textContent).toContain("创建新任务");
     expect(container.textContent).toContain("1 分 2 秒");
@@ -299,7 +299,7 @@ describe("interface language", () => {
 
     expect(container.textContent).toContain("Create New Task");
     expect(container.textContent).toContain("1m 2s");
-    expect(window.localStorage.getItem("ooo-splat-language")).toBe("en");
+    expect(window.localStorage.getItem("quartet-splat-language")).toBe("en");
     expect(document.documentElement.lang).toBe("en");
   });
 });

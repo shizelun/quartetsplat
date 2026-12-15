@@ -455,7 +455,7 @@ async fn run_mapper_with_ceres_fallback_once(
     append_explanation(
         &log_path,
         &format!(
-            "[OOOSplat] Global Caspar mapper failed; resetting mapper output and retrying once with local/global Ceres: {caspar_error}\n"
+            "[QuartetSplat] Global Caspar mapper failed; resetting mapper output and retrying once with local/global Ceres: {caspar_error}\n"
         ),
     )
     .await;
@@ -496,7 +496,7 @@ async fn run_mapper_with_ceres_fallback_once(
         Ok(invocation) => {
             append_explanation(
                 &log_path,
-                "[OOOSplat] Ceres fallback completed successfully; Caspar is disabled for this engine/GPU for the remainder of the application process.\n",
+                "[QuartetSplat] Ceres fallback completed successfully; Caspar is disabled for this engine/GPU for the remainder of the application process.\n",
             )
             .await;
             Ok(invocation)
@@ -624,7 +624,7 @@ async fn recover_mapper_initialization(
         append_explanation(
             &log_path,
             &format!(
-                "[OOOSplat] The first unconstrained Mapper attempt ended with an explicit geometric no-model result; checking at most {} deterministic first-image initializations. Original images, masks, matches, camera parameters and geometric thresholds are unchanged.\n[OOOSplat] initialization_rejection=no_sparse_model\n",
+                "[QuartetSplat] The first unconstrained Mapper attempt ended with an explicit geometric no-model result; checking at most {} deterministic first-image initializations. Original images, masks, matches, camera parameters and geometric thresholds are unchanged.\n[QuartetSplat] initialization_rejection=no_sparse_model\n",
                 seeds.seeds.len(),
             ),
         )
@@ -633,7 +633,7 @@ async fn recover_mapper_initialization(
         append_explanation(
             &log_path,
             &format!(
-                "[OOOSplat] Invalid cold Mapper intrinsics with {}/{} registered images; checking at most {} deterministic first-image initializations. Original images, masks, matches and geometric thresholds are unchanged.\n[OOOSplat] initialization_rejection=invalid_intrinsics\n{}\n",
+                "[QuartetSplat] Invalid cold Mapper intrinsics with {}/{} registered images; checking at most {} deterministic first-image initializations. Original images, masks, matches and geometric thresholds are unchanged.\n[QuartetSplat] initialization_rejection=invalid_intrinsics\n{}\n",
                 existing.registered_images, seeds.input_images, seeds.seeds.len(), existing.invalid_camera_parameters.join("\n")
             ),
         )
@@ -663,7 +663,7 @@ async fn recover_mapper_initialization(
         append_explanation(
             &log_path,
             &format!(
-                "[OOOSplat] Initialization check {}/{}: first image ID {}. BA remains parallel; no fixed second image or relaxed geometric threshold.\n",
+                "[QuartetSplat] Initialization check {}/{}: first image ID {}. BA remains parallel; no fixed second image or relaxed geometric threshold.\n",
                 index + 1, initialization::MAX_RECOVERY_SEEDS, seed
             ),
         )
@@ -696,7 +696,7 @@ async fn recover_mapper_initialization(
                 append_explanation(
                     &log_path,
                     &format!(
-                        "[OOOSplat] Initialization check {}/{} rejected geometrically; {} and checking the remaining frozen seeds.\n{error}\n",
+                        "[QuartetSplat] Initialization check {}/{} rejected geometrically; {} and checking the remaining frozen seeds.\n{error}\n",
                         index + 1,
                         initialization::MAX_RECOVERY_SEEDS,
                         if best.as_ref().is_some_and(|candidate| candidate.valid_intrinsics) {
@@ -736,7 +736,7 @@ async fn recover_mapper_initialization(
             if !candidate.valid_intrinsics {
                 connections.push(Box::pin(mapper_connection::capture_invocation(invocation)).await);
                 append_explanation(&log_path, &format!(
-                    "[OOOSplat] Initialization check {}: initialization_rejection=invalid_intrinsics\n{}\n",
+                    "[QuartetSplat] Initialization check {}: initialization_rejection=invalid_intrinsics\n{}\n",
                     index + 1, candidate.invalid_camera_parameters.join("\n"),
                 )).await;
             }
@@ -763,7 +763,7 @@ async fn recover_mapper_initialization(
                 append_explanation(
                     &log_path,
                     &format!(
-                        "[OOOSplat] Valid initialization adopted: {}/{} registered images. Previous model outputs are preserved.\n",
+                        "[QuartetSplat] Valid initialization adopted: {}/{} registered images. Previous model outputs are preserved.\n",
                         adopted.registered_images, seeds.input_images
                     ),
                 )
@@ -1732,7 +1732,7 @@ async fn select_mapper_args(
     } else {
         super::colmap_ba::append_explicit_ceres_options(&mut args);
     }
-    append_explanation(log, &format!("[OOOSplat] {}\n", selection.detail)).await;
+    append_explanation(log, &format!("[QuartetSplat] {}\n", selection.detail)).await;
     tracing::info!("{}", selection.detail);
     Ok((args, selection))
 }
@@ -1870,7 +1870,7 @@ pub async fn extract_reshoot_group(
     if let Err(error) = validation {
         // The engine log is diagnostic evidence only. A log-write failure
         // must never replace the actual extraction/validation failure.
-        let _ = append_log(&log, &format!("[OOOSplat] {error}\n")).await;
+        let _ = append_log(&log, &format!("[QuartetSplat] {error}\n")).await;
         return Err(error);
     }
     Ok(())
@@ -2234,7 +2234,7 @@ async fn retrieve_restricted_pairs(
         append_explanation(
             &log,
             &format!(
-                "[OOOSplat] retrieval index {action}; indexed source images={}\n",
+                "[QuartetSplat] retrieval index {action}; indexed source images={}\n",
                 old_names.len()
             ),
         )
@@ -2712,7 +2712,7 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "Bundled CPU ERP extraction; synthetic or OOOSPLAT_FEATURE_REGRESSION_IMAGES read-only input, no matching, Mapper or Brush"]
+    #[ignore = "Bundled CPU ERP extraction; synthetic or QUARTETSPLAT_FEATURE_REGRESSION_IMAGES read-only input, no matching, Mapper or Brush"]
     async fn native_erp_features_without_masks_and_skipped_images_postcheck() {
         use sha2::{Digest, Sha256};
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
@@ -2724,7 +2724,7 @@ mod tests {
         // This override exists only in the ignored regression test. Even when
         // supplied, source images are never copied over, linked or rewritten.
         let (images, names) =
-            if let Some(directory) = std::env::var_os("OOOSPLAT_FEATURE_REGRESSION_IMAGES") {
+            if let Some(directory) = std::env::var_os("QUARTETSPLAT_FEATURE_REGRESSION_IMAGES") {
                 let images = PathBuf::from(directory);
                 let names = crate::video::list_images(&images)
                     .unwrap()
@@ -3149,7 +3149,7 @@ mod tests {
         let root = tempfile::tempdir().unwrap();
         let blocked = root.path().join("blocked-explanation.log");
         std::fs::create_dir(&blocked).unwrap();
-        append_explanation(&blocked, "[OOOSplat] BA selection\n").await;
+        append_explanation(&blocked, "[QuartetSplat] BA selection\n").await;
 
         let (executable, prefix) = fallback_script(root.path(), 0);
         let output = root.path().join("native");

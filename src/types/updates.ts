@@ -7,7 +7,7 @@ export interface UpdateRelease {
 
 export interface UpdateCheckResult {
   currentVersion: string;
-  status: "updateAvailable" | "upToDate" | "platformUnavailable";
+  status: "updateAvailable" | "upToDate" | "platformUnavailable" | "disabled";
   release: UpdateRelease | null;
   checkedAt: string;
   fromCache: boolean;

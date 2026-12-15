@@ -37,11 +37,9 @@ fn main() {
         })
         .trim()
         .to_owned();
-    assert!(
-        !endpoint.is_empty(),
-        "telemetry endpoint configuration must not be empty"
-    );
-    println!("cargo:rustc-env=OOOSPLAT_TELEMETRY_ENDPOINT={endpoint}");
+    // An empty configuration is valid: the service then fails closed and never
+    // opens a network connection.
+    println!("cargo:rustc-env=QUARTETSPLAT_TELEMETRY_ENDPOINT={endpoint}");
 
     let mut attributes = tauri_build::Attributes::new();
     if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")

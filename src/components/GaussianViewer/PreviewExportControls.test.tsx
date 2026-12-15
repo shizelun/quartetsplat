@@ -11,7 +11,7 @@ describe("preview export controls", () => {
         (globalThis as typeof globalThis & {
             IS_REACT_ACT_ENVIRONMENT: boolean;
         }).IS_REACT_ACT_ENVIRONMENT = true;
-        localStorage.setItem("ooo-splat-language", "zh-CN");
+        localStorage.setItem("quartet-splat-language", "zh-CN");
         container = document.createElement("div");
         document.body.append(container);
         root = createRoot(container);
@@ -69,7 +69,7 @@ describe("preview export controls", () => {
         expect(button("竖屏").disabled).toBe(true);
     });
     it("uses the English labels", async () => {
-        localStorage.setItem("ooo-splat-language", "en");
+        localStorage.setItem("quartet-splat-language", "en");
         await act(async () => root.render(<LanguageProvider><PreviewExportMenu mode="preview" disabled={false} videoSupported videoReason={null} onVideo={vi.fn()} onHtml={vi.fn()} onModel={vi.fn()}/></LanguageProvider>));
         await click("Export");
         expect(button("Export video")).toBeDefined();

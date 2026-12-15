@@ -301,7 +301,7 @@ test("Windows installation survives a real temporary file handle lock", { skip: 
   const { destination, staged } = commitFixture(t, false);
   const child = spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", `
     $ErrorActionPreference = 'Stop'
-    $stream = [System.IO.File]::Open($env:OOOSPLAT_TEST_LOCK_FILE, 'Open', 'Read', 'Read')
+    $stream = [System.IO.File]::Open($env:QUARTETSPLAT_TEST_LOCK_FILE, 'Open', 'Read', 'Read')
     try {
       [Console]::WriteLine('locked')
       [Console]::Out.Flush()
@@ -310,7 +310,7 @@ test("Windows installation survives a real temporary file handle lock", { skip: 
     } finally { $stream.Dispose() }
   `], {
     windowsHide: true, timeout: 15_000,
-    env: { ...process.env, OOOSPLAT_TEST_LOCK_FILE: path.join(staged, "identity") },
+    env: { ...process.env, QUARTETSPLAT_TEST_LOCK_FILE: path.join(staged, "identity") },
     stdio: ["pipe", "pipe", "pipe"],
   });
   t.after(() => { if (child.exitCode === null) child.kill(); });

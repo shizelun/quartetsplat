@@ -8,7 +8,7 @@ import { TaskProgress } from '../components/TaskProgress';
 import type { PipelineEvent } from '../types/pipeline';
 it('keeps face counts separate from Brush iterations and hides preparation ETA', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   const container = document.createElement('div'), root = createRoot(container);
   const face = { stage: 'trainingSplats', substage: 'panoramaTrainingPreparation', engine: 'system', current: 72, total: 228, unit: 'panoramaFaces' } as PipelineEvent;
   const training = { ...face, substage: 'training', engine: 'brush', current: 1200, total: 8000, unit: 'iterations' } as PipelineEvent;
@@ -38,7 +38,7 @@ it.each([
   ['extractingFrames', 'videoTimestamps', null, null, null, '正在读取视频帧时间信息…'],
 ] as const)('uses the requested %s/%s caption without changing counter semantics', async (stage, substage, current, total, unit, expected) => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   const container = document.createElement('div'), root = createRoot(container);
   const event = { kind: 'progress', stage, substage, current, total, unit } as PipelineEvent;
   function Caption() { return <p>{useProgressMessage('running', stage, [event], null)}</p>; }
@@ -51,7 +51,7 @@ it.each([
 
 it.each(['zh-CN', 'en'] as const)('does not present repeated Mapper submodel initializations as whole-stage image progress (%s)', async locale => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   const container = document.createElement('div'), root = createRoot(container);
   // Sanitized replay from a real 90-photo Mapper process: every new initial
   // pair resets its local registration count, not the stage's observed estimate.
@@ -84,7 +84,7 @@ it.each(['zh-CN', 'en'] as const)('does not present repeated Mapper submodel ini
 
 it.each(['zh-CN', 'en'] as const)('suppresses only ordinary Bridge Mapper counters under validation, preserving real validation and panorama counters (%s)', async locale => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   const container = document.createElement('div'), root = createRoot(container);
   function Caption({ current, unit, substage }: { current: number; unit: string; substage?: string }) {
     const event = { kind: 'progress', stage: 'validatingReconstruction', current, total: 90, unit, substage } as PipelineEvent;
@@ -106,7 +106,7 @@ it.each(['zh-CN', 'en'] as const)('suppresses only ordinary Bridge Mapper counte
 
 it('keeps ordinary preparation in the Splat node and never borrows stale Brush iterations', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'), root = createRoot(container);
   const oldTraining = { phase: 'training', processId: 999, training: { iteration: 8000, total: 8000 } } as import('../types/pipeline').RuntimeSnapshot;
   function Caption({ substage }: { substage: string }) {
@@ -132,7 +132,7 @@ it('keeps ordinary preparation in the Splat node and never borrows stale Brush i
 
 it('does not reuse face counts or cleared counters when displaying the common training caption', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'), root = createRoot(container);
   const event = { kind: 'progress', stage: 'trainingSplats', substage: 'panoramaTrainingPreparation', current: 72, total: 228, unit: 'panoramaFaces' } as PipelineEvent;
   function Caption() { return <p>{useProgressMessage('running', 'trainingSplats', [event], null, { current: null, total: null, substage: 'training', unit: 'steps' })}</p>; }

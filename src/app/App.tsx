@@ -78,7 +78,7 @@ const PREVIEW_CLOSE_TIMEOUT_MS = 8_000;
 const NATIVE_ACTION_TIMEOUT_MS = 8_000;
 const DRAFT_DRAG_START_DISTANCE = 4;
 const DRAFT_DRAG_HOLD_MS = 200;
-const TASK_GROUPS_STORAGE_KEY = "ooo-splat-task-groups-v1";
+const TASK_GROUPS_STORAGE_KEY = "quartet-splat-task-groups-v1";
 type TaskGroupKey = "new" | "completed" | "unfinished";
 type TaskGroupVisibility = Record<TaskGroupKey, boolean>;
 const DEFAULT_TASK_GROUP_VISIBILITY: TaskGroupVisibility = { new: true, completed: true, unfinished: true };
@@ -152,7 +152,7 @@ const inferFailureDialog = (error: unknown, fallbackProjectId?: string): Failure
   const rawMessage = structured?.message ?? pipelineErrorMessage(error) ?? "";
   const kind = failureGuidanceKind(error);
   if (kind == null) return null;
-  return { kind, classificationVersion: structured?.classificationVersion, projectId: structured?.projectId ?? fallbackProjectId ?? null, taskId: structured?.taskId ?? null, runId: structured?.runId ?? null, rawMessage, failureId: structured?.failureId ?? null, engine: structured?.engine ?? "OOOSplat" };
+  return { kind, classificationVersion: structured?.classificationVersion, projectId: structured?.projectId ?? fallbackProjectId ?? null, taskId: structured?.taskId ?? null, runId: structured?.runId ?? null, rawMessage, failureId: structured?.failureId ?? null, engine: structured?.engine ?? "QuartetSplat" };
 };
 
 function FailureGuidanceDialog({ failure, action, onClose, onOpenLogs }: {
@@ -347,8 +347,8 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
   const [elapsedAnchorRevision, setElapsedAnchorRevision] = useState(0);
   const [isCancellationRequested, setIsCancellationRequested] = useState(false);
   const [showCancellationOverlay, setShowCancellationOverlay] = useState(false);
-  const [leftPanePercent, setLeftPanePercent] = useState(() => Math.min(68, Math.max(32, readSavedNumber("ooo-splat-left-pane", 44))));
-  const [uiScale, setUiScale] = useState(() => Math.min(140, Math.max(80, readSavedNumber("ooo-splat-ui-scale", 100))));
+  const [leftPanePercent, setLeftPanePercent] = useState(() => Math.min(68, Math.max(32, readSavedNumber("quartet-splat-left-pane", 44))));
+  const [uiScale, setUiScale] = useState(() => Math.min(140, Math.max(80, readSavedNumber("quartet-splat-ui-scale", 100))));
   const [isResizing, setIsResizing] = useState(false);
   const [viewMode, setViewMode] = useState<"tasks" | "preview">("tasks");
   const [openingPreviewProjectId, setOpeningPreviewProjectId] = useState<string | null>(null);
@@ -1296,11 +1296,11 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
   }, []);
 
   useEffect(() => {
-    try { window.localStorage.setItem("ooo-splat-left-pane", leftPanePercent.toFixed(1)); } catch { /* optional preference */ }
+    try { window.localStorage.setItem("quartet-splat-left-pane", leftPanePercent.toFixed(1)); } catch { /* optional preference */ }
   }, [leftPanePercent]);
 
   useEffect(() => {
-    try { window.localStorage.setItem("ooo-splat-ui-scale", String(uiScale)); } catch { /* optional preference */ }
+    try { window.localStorage.setItem("quartet-splat-ui-scale", String(uiScale)); } catch { /* optional preference */ }
   }, [uiScale]);
 
   useEffect(() => {
@@ -2650,7 +2650,7 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
   return <main className={isResizing ? "app-shell resizing" : "app-shell"}>
     <div className="interface-frame" style={{ "--ui-scale": uiScale / 100, "--ui-size": `${10000 / uiScale}%` } as CSSProperties}>
     <header className={`topbar${windowChromeClass(chrome)}`} data-tauri-drag-region="">
-      <div className="brand-lockup" data-tauri-drag-region="deep"><span className="brand-name">OOO<span>Splat</span></span><span className="version-tag">{packageMetadata.version}</span></div>
+      <div className="brand-lockup" data-tauri-drag-region="deep"><svg className="brand-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="7" fill="#155EEF" /><g fill="#FFFFFF"><rect x="4.4" y="4.4" width="6.2" height="6.2" rx="2" /><rect x="13.4" y="4.4" width="6.2" height="6.2" rx="2" opacity="0.62" /><rect x="4.4" y="13.4" width="6.2" height="6.2" rx="2" opacity="0.62" /><rect x="13.4" y="13.4" width="6.2" height="6.2" rx="2" /></g></svg><span className="brand-name">Quartet<span>Splat</span></span><span className="version-tag">{packageMetadata.version}</span></div>
       <div className="titlebar-drag-space" data-tauri-drag-region="" aria-hidden="true" />
       <div className="topbar-actions" data-tauri-drag-region="false">
         <button className="settings-action language-action" type="button" title={t("language.switchTo")} aria-label={t("language.switchTo")} onClick={toggleLocale}><Languages size={15} />{t("language.target")}</button>
@@ -2678,7 +2678,7 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
         <div className="form-section">
           <label className="field-label">{t("project.root")}</label>
           <button className="path-picker compact" type="button" disabled={selectedDraft.running} onClick={() => void chooseRoot()}>
-            <FolderOpen size={18} /><span><strong>{store.projectsRoot ? basename(store.projectsRoot) : t("project.readingRoot")}</strong><small>{store.projectsRoot ? displayPath(store.projectsRoot) : "Documents / SplatStudio / Projects"}</small></span><ChevronRight size={16} />
+            <FolderOpen size={18} /><span><strong>{store.projectsRoot ? basename(store.projectsRoot) : t("project.readingRoot")}</strong><small>{store.projectsRoot ? displayPath(store.projectsRoot) : "Documents / QuartetSplat / Projects"}</small></span><ChevronRight size={16} />
           </button>
           <p className="field-note">{t("project.rootHint")}</p>
         </div>
@@ -2717,7 +2717,7 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
           <div className="form-section">
             <label className="field-label">{t("project.root")}</label>
             <button className="path-picker compact" type="button" disabled={selectedDraft.running} onClick={() => void chooseRoot()}>
-              <FolderOpen size={18} /><span><strong>{store.projectsRoot ? basename(store.projectsRoot) : t("project.readingRoot")}</strong><small>{store.projectsRoot ? displayPath(store.projectsRoot) : "Documents / SplatStudio / Projects"}</small></span><ChevronRight size={16} />
+              <FolderOpen size={18} /><span><strong>{store.projectsRoot ? basename(store.projectsRoot) : t("project.readingRoot")}</strong><small>{store.projectsRoot ? displayPath(store.projectsRoot) : "Documents / QuartetSplat / Projects"}</small></span><ChevronRight size={16} />
             </button>
             <p className="field-note">{t("project.rootHint")}</p>
           </div>
@@ -2846,7 +2846,7 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
       ? <FailureGuidanceDialog failure={failureDialog} action={failureDialogAction} onClose={closeFailureDialog} onOpenLogs={() => void openFailureLogs()} />
       : <FailureGuidanceLoading />)}
     {telemetryPreferences && !telemetryPreferences.consentDecided && <TelemetryPreferences mode="consent" preferences={telemetryPreferences} busy={telemetryBusy} onChange={(enabled) => void changeTelemetryConsent(enabled)} />}
-    {settingsOpen && <SettingsDialog appearance={appearance} preferences={telemetryPreferences} telemetryBusy={telemetryBusy} showRuntimePanel={uiPreferences.showRuntimePanel} onTelemetryChange={(enabled) => void changeTelemetryConsent(enabled)} onRuntimePanelChange={changeRuntimePanelPreference} onClose={closeSettings} updatePanel={<UpdateSettingsRow result={updates.result} busy={updates.busy} failed={updates.failed} cooldownSeconds={updates.cooldownSeconds} onCheck={() => void checkUpdatesManually()} />} onHardwareSaved={hardware.adoptHardware} />}
+    {settingsOpen && <SettingsDialog appearance={appearance} preferences={telemetryPreferences} telemetryBusy={telemetryBusy} showRuntimePanel={uiPreferences.showRuntimePanel} onTelemetryChange={(enabled) => void changeTelemetryConsent(enabled)} onRuntimePanelChange={changeRuntimePanelPreference} onClose={closeSettings} updatePanel={updates.result?.status === "disabled" ? undefined : <UpdateSettingsRow result={updates.result} busy={updates.busy} failed={updates.failed} cooldownSeconds={updates.cooldownSeconds} onCheck={() => void checkUpdatesManually()} />} onHardwareSaved={hardware.adoptHardware} />}
     {unsupportedInput && !settingsOpen && !failurePresentation && !showCancellationOverlay && !gaussianImportSelectionId && !(telemetryPreferences && !telemetryPreferences.consentDecided) && <UnsupportedInputDialog reason={unsupportedInput} onClose={() => setUnsupportedInput(null)} />}
     {preflight && !unsupportedInput && !settingsOpen && !failurePresentation && !showCancellationOverlay && !gaussianImportSelectionId && !(telemetryPreferences && !telemetryPreferences.consentDecided) && <GenerationPreflightDialog key={preflight.questions.map(item => item.snapshot).join('|')} session={preflight} onFinish={finishPreflight} />}
     {updates.dialogRequested && updates.release && !unsupportedInput && !gaussianImportSelectionId && !preflight && !queueChecking && !settingsOpen && !failurePresentation && !showCancellationOverlay && !(telemetryPreferences && !telemetryPreferences.consentDecided) && <UpdateNoticeDialog currentVersion={updates.result!.currentVersion} release={updates.release} onClose={updates.dismiss} />}

@@ -322,7 +322,7 @@ async fn reserve(
         source,
         transform: transform.validate()?,
         revision: edit_revision,
-        output: root.join(format!(".ooosplat-model-{id}.encoded.tmp")),
+        output: root.join(format!(".quartetsplat-model-{id}.encoded.tmp")),
         format,
         destination,
         publishing: AtomicBool::new(false),
@@ -493,7 +493,7 @@ pub async fn start_gaussian_model_encoding(
 fn header_id(request: &Request<'_>) -> Result<Uuid> {
     request
         .headers()
-        .get("x-ooosplat-export-id")
+        .get("x-quartetsplat-export-id")
         .and_then(|v| v.to_str().ok())
         .and_then(|v| Uuid::parse_str(v).ok())
         .ok_or_else(|| error("无效的模型导出令牌"))
@@ -501,7 +501,7 @@ fn header_id(request: &Request<'_>) -> Result<Uuid> {
 fn offset(request: &Request<'_>) -> Result<u64> {
     request
         .headers()
-        .get("x-ooosplat-offset")
+        .get("x-quartetsplat-offset")
         .and_then(|v| v.to_str().ok())
         .and_then(|v| v.parse().ok())
         .ok_or_else(|| error("无效的模型导出偏移"))
@@ -514,7 +514,7 @@ pub async fn read_gaussian_model_export_chunk(
     let s = session(&state, header_id(&request)?).await?;
     let output = match request
         .headers()
-        .get("x-ooosplat-export-file")
+        .get("x-quartetsplat-export-file")
         .and_then(|v| v.to_str().ok())
     {
         Some("source") => false,
@@ -524,7 +524,7 @@ pub async fn read_gaussian_model_export_chunk(
     let position = offset(&request)?;
     let length = request
         .headers()
-        .get("x-ooosplat-length")
+        .get("x-quartetsplat-length")
         .and_then(|v| v.to_str().ok())
         .and_then(|v| v.parse::<usize>().ok())
         .filter(|n| *n > 0 && *n <= CHUNK)
@@ -892,10 +892,10 @@ mod tests {
         assert!(view.check_source().is_err());
     }
     #[tokio::test]
-    #[ignore = "Manual browser + Rust edited-view smoke; set OOOSPLAT_EXPORT_SMOKE_INPUT to a small real PLY"]
+    #[ignore = "Manual browser + Rust edited-view smoke; set QUARTETSPLAT_EXPORT_SMOKE_INPUT to a small real PLY"]
     async fn virtual_view_browser_smoke() {
         let input = PathBuf::from(
-            std::env::var("OOOSPLAT_EXPORT_SMOKE_INPUT").expect("Set OOOSPLAT_EXPORT_SMOKE_INPUT"),
+            std::env::var("QUARTETSPLAT_EXPORT_SMOKE_INPUT").expect("Set QUARTETSPLAT_EXPORT_SMOKE_INPUT"),
         );
         run_virtual_view_browser_smoke(input).await;
     }

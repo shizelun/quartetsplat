@@ -38,7 +38,7 @@ pub(super) fn initialize(
     let Some(expected) = resources.expected_adapter(request)? else {
         trace.call(NativeStage::Provider, || {
             ort::init_from(core)?
-                .with_name("OOOSplat inference")
+                .with_name("QuartetSplat inference")
                 .commit();
             Ok(())
         })?;
@@ -55,7 +55,7 @@ pub(super) fn initialize(
     let (env, registration) = trace.call(NativeStage::Provider, || {
         let capture = Arc::clone(&evidence);
         let init = ort::init_from(core)?
-            .with_name("OOOSplat inference")
+            .with_name("QuartetSplat inference")
             .with_logger(Arc::new(move |level, _, _, location, message| {
                 let lower = message.to_ascii_lowercase();
                 if location.to_ascii_lowercase().contains("webgpu")

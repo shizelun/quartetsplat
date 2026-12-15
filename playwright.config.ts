@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-const reportRun = process.env.OOOSPLAT_E2E_REPORT_RUN;
+const reportRun = process.env.QUARTETSPLAT_E2E_REPORT_RUN;
 if (reportRun && !/^[a-zA-Z0-9-]+$/.test(reportRun)) throw new Error('Invalid E2E report identity');
 const output = reportRun ? `.cache/e2e/artifacts/${reportRun}` : '.cache/e2e';
 

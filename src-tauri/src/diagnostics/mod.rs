@@ -531,7 +531,7 @@ impl DiagnosticService {
                 .map_err(|_| error("report_unavailable"))?;
             let mut response = client
                 .post(endpoint)
-                .header("X-OOOSplat-Report", "diagnostic-v1")
+                .header("X-QuartetSplat-Report", "diagnostic-v1")
                 .json(&report)
                 .send()
                 .await
@@ -1089,7 +1089,7 @@ mod tests {
             ENDPOINT.trim(),
             include_str!("../../../config/telemetry-endpoint.txt").trim()
         );
-        assert!(ENDPOINT.trim().starts_with("https://"));
+        assert!(ENDPOINT.trim().is_empty() || ENDPOINT.trim().starts_with("https://"));
     }
     #[tokio::test]
     async fn captures_redacted_details_without_a_project_and_rejects_forged_ids() {

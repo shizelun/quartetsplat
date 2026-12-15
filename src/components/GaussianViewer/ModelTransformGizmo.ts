@@ -22,7 +22,7 @@ interface GizmoCallbacks {
  * position/Euler/uniform scale. Scene resources cannot leak across sessions.
  */
 export class ModelTransformGizmo {
-  private readonly proxy = new Entity("OOOSplat Model Pivot");
+  private readonly proxy = new Entity("QuartetSplat Model Pivot");
   private readonly layer: Layer;
   private gizmo: TranslateGizmo | RotateGizmo | null = null;
   private mode: GizmoMode = "off";
@@ -38,7 +38,7 @@ export class ModelTransformGizmo {
     readonly pivot: ModelPivot,
     private readonly callbacks: GizmoCallbacks,
   ) {
-    this.layer = Gizmo.createLayer(app, "OOOSplat Transform Axes");
+    this.layer = Gizmo.createLayer(app, "QuartetSplat Transform Axes");
     app.root.addChild(this.proxy);
     const canvas = app.graphicsDevice.canvas;
     canvas.addEventListener("pointerdown", this.beforePointerDown, true);

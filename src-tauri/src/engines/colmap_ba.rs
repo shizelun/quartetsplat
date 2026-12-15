@@ -487,7 +487,7 @@ async fn probe(executable: &Path, index: u32) -> BaSelection {
         }
         validate_mapper_help(&mapper_text)?;
         let directory = ProbeDirectory(
-            std::env::temp_dir().join(format!("ooosplat-caspar-{}", uuid::Uuid::new_v4())),
+            std::env::temp_dir().join(format!("quartetsplat-caspar-{}", uuid::Uuid::new_v4())),
         );
         let input = directory.0.join("input");
         let output = directory.0.join("output");

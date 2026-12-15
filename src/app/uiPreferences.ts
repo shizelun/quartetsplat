@@ -1,4 +1,4 @@
-export const UI_PREFERENCES_STORAGE_KEY = "ooo-splat-ui-preferences-v1";
+export const UI_PREFERENCES_STORAGE_KEY = "quartet-splat-ui-preferences-v1";
 
 export interface UiPreferences {
   showRuntimePanel: boolean;

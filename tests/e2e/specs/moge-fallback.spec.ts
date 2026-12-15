@@ -10,7 +10,7 @@ import ts from 'typescript';
 // installed package identities. A clean no-engine CI checkout has no pack.
 // An explicitly requested package suite must not succeed by skipping it.
 const hasPack = existsSync(path.resolve('engines/inference/bundle/resources.json'));
-if (process.env.OOOSPLAT_E2E_REQUIRE_BUNDLE === '1' && !hasPack) {
+if (process.env.QUARTETSPLAT_E2E_REQUIRE_BUNDLE === '1' && !hasPack) {
   throw new Error('MoGe packaged-resource E2E requires a prepared and verified local inference bundle.');
 }
 test.skip(!hasPack, 'Optional packaged-resource E2E: the no-engine checkout has no inference bundle.');

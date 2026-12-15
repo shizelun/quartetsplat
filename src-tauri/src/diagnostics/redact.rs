@@ -182,10 +182,10 @@ pub(super) fn report_text(text: &str, private: &[String]) -> String {
             }
             Some("probeNative" | "mogeNative") => {
                 let event = json.as_ref().unwrap();
-                let stage = serde_json::from_value::<ooo_splat_inference::NativeStage>(
+                let stage = serde_json::from_value::<quartet_splat_inference::NativeStage>(
                     event["stage"].clone(),
                 );
-                let phase = serde_json::from_value::<ooo_splat_inference::NativePhase>(
+                let phase = serde_json::from_value::<quartet_splat_inference::NativePhase>(
                     event["phase"].clone(),
                 );
                 match (stage, phase) {

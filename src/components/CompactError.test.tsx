@@ -13,7 +13,7 @@ const anchor = () => container.querySelector<HTMLElement>(".compact-error")!;
 function Toggle() { const { toggleLocale } = useI18n(); return <button onClick={toggleLocale}>switch</button>; }
 beforeEach(async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  localStorage.setItem("ooo-splat-language", "zh-CN");
+  localStorage.setItem("quartet-splat-language", "zh-CN");
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
   await act(async () => root.render(<LanguageProvider><Toggle /><CompactError message={detail} /></LanguageProvider>));
 });

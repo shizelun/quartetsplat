@@ -10776,7 +10776,7 @@ mod tests {
     #[ignore = "Requires real ERP photos and bundled engines; isolated cache only"]
     async fn bundled_panorama_images_full_pipeline() {
         let input = PathBuf::from(
-            std::env::var_os("OOOSPLAT_PANORAMA_IMAGES").expect("Set ERP photo directory"),
+            std::env::var_os("QUARTETSPLAT_PANORAMA_IMAGES").expect("Set ERP photo directory"),
         );
         let workspace = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .parent()
@@ -10842,10 +10842,10 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "Requires OOOSPLAT_PANORAMA_VIDEO and bundled COLMAP/Brush; full real pipeline in isolated cache"]
+    #[ignore = "Requires QUARTETSPLAT_PANORAMA_VIDEO and bundled COLMAP/Brush; full real pipeline in isolated cache"]
     async fn bundled_panorama_progress_full_pipeline() {
         let input = PathBuf::from(
-            std::env::var_os("OOOSPLAT_PANORAMA_VIDEO").expect("Set a real stitched ERP video"),
+            std::env::var_os("QUARTETSPLAT_PANORAMA_VIDEO").expect("Set a real stitched ERP video"),
         );
         let workspace = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .parent()
@@ -10933,10 +10933,10 @@ mod tests {
     /// Real engines, no telemetry/catalog writes. The fixture must be a completed
     /// diagnostic project; only isolated copies/derived outputs are modified.
     #[tokio::test]
-    #[ignore = "Requires OOOSPLAT_PANORAMA_TEST_PROJECT and the bundled GPU runtime"]
+    #[ignore = "Requires QUARTETSPLAT_PANORAMA_TEST_PROJECT and the bundled GPU runtime"]
     async fn bundled_panorama_cancel_and_resume() {
         let source = PathBuf::from(
-            std::env::var_os("OOOSPLAT_PANORAMA_TEST_PROJECT")
+            std::env::var_os("QUARTETSPLAT_PANORAMA_TEST_PROJECT")
                 .expect("Set a completed diagnostic project path"),
         );
         let workspace = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -10945,7 +10945,7 @@ mod tests {
             .to_path_buf();
         let temporary = tempfile::tempdir_in(workspace.join(".cache/panorama-v1")).unwrap();
         let project = temporary.path().join("resume-project");
-        let reuse_faces = std::env::var_os("OOOSPLAT_PANORAMA_RESUME_REUSE_FACES").is_some();
+        let reuse_faces = std::env::var_os("QUARTETSPLAT_PANORAMA_RESUME_REUSE_FACES").is_some();
         let original_face_batches = if reuse_faces {
             std::fs::read_dir(source.join("work/panorama-training/images"))
                 .unwrap()
@@ -11931,12 +11931,12 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "Set OOOSPLAT_LEGACY_RESHOOT_PROJECT to a completed pre-colmap_frames project; source is read-only"]
+    #[ignore = "Set QUARTETSPLAT_LEGACY_RESHOOT_PROJECT to a completed pre-colmap_frames project; source is read-only"]
     async fn native_legacy_shared_frames_create_a_current_derived_snapshot_without_source_changes()
     {
         let source = PathBuf::from(
-            std::env::var_os("OOOSPLAT_LEGACY_RESHOOT_PROJECT")
-                .expect("OOOSPLAT_LEGACY_RESHOOT_PROJECT is required"),
+            std::env::var_os("QUARTETSPLAT_LEGACY_RESHOOT_PROJECT")
+                .expect("QUARTETSPLAT_LEGACY_RESHOOT_PROJECT is required"),
         );
         let metadata: ProjectMetadata =
             serde_json::from_slice(&std::fs::read(source.join("project.json")).unwrap()).unwrap();
@@ -13078,9 +13078,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Requires OOOSPLAT_MATCHING_LOG, an existing real COLMAP matching log"]
+    #[ignore = "Requires QUARTETSPLAT_MATCHING_LOG, an existing real COLMAP matching log"]
     fn replay_real_matching_log_keeps_index_counts_and_unknown_stage_percentage() {
-        let path = std::env::var_os("OOOSPLAT_MATCHING_LOG").expect("Set a real COLMAP log");
+        let path = std::env::var_os("QUARTETSPLAT_MATCHING_LOG").expect("Set a real COLMAP log");
         let source = std::fs::read_to_string(path).unwrap();
         let captured = Arc::new(std::sync::Mutex::new(Vec::<PipelineEvent>::new()));
         let out = captured.clone();
@@ -13134,7 +13134,7 @@ mod tests {
             indices.last().unwrap().current,
             indices.last().unwrap().total
         );
-        if let Some(path) = std::env::var_os("OOOSPLAT_MATCHING_EVENTS") {
+        if let Some(path) = std::env::var_os("QUARTETSPLAT_MATCHING_EVENTS") {
             std::fs::write(path, serde_json::to_vec(&*captured).unwrap()).unwrap();
         }
     }

@@ -26,7 +26,7 @@ done
 
 (cd "$runtime" && shasum -a 256 -c SHA256SUMS)
 integrity_pin="$(node -p 'require(process.argv[1]).distribution.integritySha256' "$manifest")"
-if [[ "${OOOSPLAT_ENGINE_BUILD_VERIFY:-}" == "1" && -n "${OOOSPLAT_MACOS_ENGINE_ARCHIVE:-}" ]]; then
+if [[ "${QUARTETSPLAT_ENGINE_BUILD_VERIFY:-}" == "1" && -n "${QUARTETSPLAT_MACOS_ENGINE_ARCHIVE:-}" ]]; then
   integrity_pin="$(shasum -a 256 "$runtime/SHA256SUMS" | awk '{print $1}')"
 fi
 colmap_pin="$(node -p 'require(process.argv[1]).platforms.macos.integritySha256' "$workspace/engines/colmap-runtime.json")"

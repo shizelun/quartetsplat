@@ -81,7 +81,7 @@ export function drawOoosplatWatermark(
   const margin = 48;
   const logoSize = 35;
   const gap = 9;
-  const label = "OOOSplat";
+  const label = "QuartetSplat";
   context.save();
   context.font = '700 20px Arial, "Segoe UI", sans-serif';
   context.textBaseline = "middle";

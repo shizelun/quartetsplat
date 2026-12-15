@@ -215,8 +215,8 @@ mod tests {
     #[ignore = "requires the historical 349-frame project, real locked COLMAP and a fresh output directory"]
     async fn sfm_speed_native_349() {
         let env_path = |s| PathBuf::from(std::env::var_os(s).unwrap());
-        let project = env_path("OOOSPLAT_SFM_349");
-        let out = env_path("OOOSPLAT_SFM_OUT").join("retrieval-349");
+        let project = env_path("QUARTETSPLAT_SFM_349");
+        let out = env_path("QUARTETSPLAT_SFM_OUT").join("retrieval-349");
         fs::create_dir(&out).unwrap();
         let original = project.join("work/colmap/database.db");
         for suffix in ["-wal", "-journal"] {
@@ -239,7 +239,7 @@ mod tests {
         let cross_queries = group(1);
         assert_eq!((bank.len(), cross_queries.len()), (203, 146));
         let manager = crate::process::ProcessManager::new();
-        let exe = env_path("OOOSPLAT_SFM_COLMAP");
+        let exe = env_path("QUARTETSPLAT_SFM_COLMAP");
         let mut reference = Vec::new();
         let mut runs = Vec::new();
         for cache in [false, true] {

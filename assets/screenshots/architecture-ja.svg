@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="title desc" font-family="Segoe UI, Yu Gothic UI, Noto Sans CJK JP, sans-serif">
-  <title id="title">OOOSplat のアーキテクチャ</title>
+  <title id="title">QuartetSplat のアーキテクチャ</title>
   <desc id="desc">デスクトップ UI、ローカル MCP、CLI は Rust の共通タスクサービスを利用します。生成または再利用したレシピに基づいて必要な処理を実行し、素材の準備、COLMAP の再構成、オプションの MoGe-2 補助、OOOBrush の学習を経て、ローカルのプロジェクトとモデルを出力します。</desc>
   <style>
     @media (prefers-color-scheme: dark) {

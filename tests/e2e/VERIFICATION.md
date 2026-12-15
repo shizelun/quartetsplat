@@ -123,7 +123,7 @@ E 盘空间恢复后，使用相同 B1 实现与用例补跑之前受阻的检�
 | 六个定向原生 E2E | 6 passed、0 failed、0 skipped、0 flaky；单 worker、retries=0；59.909 秒，含构建及启动约 94.5 秒 |
 | E2E TypeScript／格式／文档／差异 | 均 Passed；`e2e-types.log`、`fmt.log`、`docs.log`、`diff-whitespace.log` |
 
-Rust 唯一既有忽略项为 `tasks::tests::real_activity_journal_count_redaction_read_only_regression`，需要 `OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY` 指向用户已有任务记录；本次没有启用。其余 TaskService 测试包括新增的六种策略状态与旧运行配置隔离均通过。Clippy 保留既有 Cargo manifest 的 redundant_homepage 提示，没有修改清单压制它。
+Rust 唯一既有忽略项为 `tasks::tests::real_activity_journal_count_redaction_read_only_regression`，需要 `QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY` 指向用户已有任务记录；本次没有启用。其余 TaskService 测试包括新增的六种策略状态与旧运行配置隔离均通过。Clippy 保留既有 Cargo manifest 的 redundant_homepage 提示，没有修改清单压制它。
 
 原生 runId 为 `20261118013132010-c8b7f281-308b-47b1-8fdf-a10ddae41cc7`，HTML 报告位于 `.cache/e2e/artifacts/20261118013132010-c8b7f281-308b-47b1-8fdf-a10ddae41cc7/report/index.html`。代码摘要 `1c2cd4cafae7b8480d1a42703a33489d04a62d042a2b51bfb99c4c7e8d0a5106`，测试 GUI 摘要 `d62ec05619fc054d5b65aaf29c257753af594792cf3c284821d634c409a0b77a`；补测期间实现与案例未改变。
 
@@ -296,7 +296,7 @@ Afterwards, a targeted run of crash classification, reshoot geometry, ordinary f
 
 The video/ERP/Bridge/29.97 targeted re-run passed **10/10**. After tightening the explicit command whitelist (including COLMAP help), a three-case run passed Alpha and fast video, while the ordinary base generation in `reshoot appearance` again failed with real `replace_state` OS5 (**2/3**). No assertion or retry was relaxed in response.
 
-Dedicated test executables (`ooo-splat-e2e.exe`, `splatstudio-e2e.exe`) then passed real GUI/MCP/CLI startup and recipe checks **3/3**. Ordinary debug executables were rebuilt without the feature after the earlier prototype builds; neither contains the tested E2E control/error markers. Future test runs build only the dedicated test executables.
+Dedicated test executables (`quartet-splat-e2e.exe`, `quartetsplat-cli-e2e.exe`) then passed real GUI/MCP/CLI startup and recipe checks **3/3**. Ordinary debug executables were rebuilt without the feature after the earlier prototype builds; neither contains the tested E2E control/error markers. Future test runs build only the dedicated test executables.
 
 Final publication-count contrast check passed **4/4** (JPEG, Prepared recovery, Commit recovery, ordinary fast): simulated progress reports **128** Splats while the actual validated PLY contains **64**; persisted publication remains **64**. The final negative-control check also passed **1/1**, including missing and duplicate command arguments.
 
@@ -334,7 +334,7 @@ Native CPU/GPU differential fixtures exercise both exhaustive and bounded polici
 
 After the other tests finished, a back-to-back 32-view replay of the previous and final worker produced identical outputs: capped-resolution maps **1.203 → 0.984 s**, native-resolution maps **10.610 → 10.250 s**, and votes **0.829 → 0.891 s** wall time. These are individual timings, not a general speedup claim. The final 1,804-view synthetic vote replay took **25.14 s** wall.
 
-**Manual one-vote preview (2026-11-29).** A read-only Rust replay of the published 226,389-splat project above removed 12,307 splats at its original default (strength 29, two votes) and 15,342 at the new strength 30 (one vote). All 30 original settings produced bit-identical masks, and the published `final.ply` retained its recorded SHA-256. To rerun, set `OOOSPLAT_CULLING_REFERENCE_PROJECT` to the matching project and run the ignored `real_published_one_vote_preview_replay` test.
+**Manual one-vote preview (2026-11-29).** A read-only Rust replay of the published 226,389-splat project above removed 12,307 splats at its original default (strength 29, two votes) and 15,342 at the new strength 30 (one vote). All 30 original settings produced bit-identical masks, and the published `final.ply` retained its recorded SHA-256. To rerun, set `QUARTETSPLAT_CULLING_REFERENCE_PROJECT` to the matching project and run the ignored `real_published_one_vote_preview_replay` test.
 
 The Windows/WebView2 `manual one-vote preview` scenario used 70 fixture views, moved its own depth directory offline after publication, then read the default/strong/off masks, saved one manual deletion at the strongest level, reopened, and exported. The exported count matched the union of both masks; no extra engine call occurred. All three targeted native scenarios passed, including ordinary Fast publication and normal-only Alpha. The frontend suite (1,007 tests), diagnostics (7), frontend build, E2E typecheck, routine Rust workspace tests (1,200 passed; opt-in tests excluded), rustfmt and Clippy passed. This checks edit behavior, not the visual quality of the more aggressive setting.
 
@@ -345,8 +345,8 @@ Local checks: 1,176 application Rust unit tests plus one CLI test, 15 worker uni
 本机开发版启动方法（从仓库根目录执行，未启动客户端）。此清单使用已经验证的 RTX 3060 Ti 和原有 fused Brush；旧清单不声明新的计算能力。已存在的任务继续使用保存的策略，需要对照新的限额时请新建任务。
 
 ```powershell
-$env:OOOSPLAT_INFERENCE_RESOURCES = (Resolve-Path '.cache\geometry-dev\resources-1795918622701-1388\resources.json').Path
-$env:OOOSPLAT_BRUSH = 'E:\Project\OOOBrush-fused-render\target\release\brush-cli.exe'
+$env:QUARTETSPLAT_INFERENCE_RESOURCES = (Resolve-Path '.cache\geometry-dev\resources-1795918622701-1388\resources.json').Path
+$env:QUARTETSPLAT_BRUSH = 'E:\Project\OOOBrush-fused-render\target\release\brush-cli.exe'
 npm run tauri -- dev
 ```
 

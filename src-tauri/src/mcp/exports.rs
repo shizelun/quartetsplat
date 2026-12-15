@@ -256,7 +256,7 @@ impl ExportController {
             job.progress = None;
             if let Ok((root, _)) = catalog::load_registered_project(job.project_id).await {
                 let temporary =
-                    root.join(format!(".ooosplat-model-{}.encoded.tmp", job.session_id));
+                    root.join(format!(".quartetsplat-model-{}.encoded.tmp", job.session_id));
                 let _ = tokio::fs::remove_file(temporary).await;
             }
         }

@@ -83,12 +83,12 @@ Assert-True ((Get-NormalizedSha256 $apacheText) -eq $expectedApacheSha256) "LICE
 $package = (Read-Utf8Text "package.json") | ConvertFrom-Json
 Assert-True ($package.license -eq "Apache-2.0") "package.json must declare Apache-2.0."
 Assert-True ($package.author -eq "ooolabdev") "package.json must identify ooolabdev as author."
-Assert-True ($package.repository.url -eq "git+https://github.com/ooolabdev/ooosplat.git") "package.json repository URL is incorrect."
+Assert-True ($package.repository.url -eq "git+https://github.com/shizelun/quartetsplat.git") "package.json repository URL is incorrect."
 
 $cargo = Read-Utf8Text "src-tauri/Cargo.toml"
 Assert-True ([regex]::IsMatch($cargo, '(?m)^license\s*=\s*"Apache-2\.0"\s*$')) "Cargo.toml must declare Apache-2.0."
 Assert-True ([regex]::IsMatch($cargo, '(?m)^authors\s*=\s*\["ooolabdev"\]\s*$')) "Cargo.toml must identify ooolabdev as author."
-Assert-True ([regex]::IsMatch($cargo, '(?m)^repository\s*=\s*"https://github\.com/ooolabdev/ooosplat"\s*$')) "Cargo.toml repository URL is incorrect."
+Assert-True ([regex]::IsMatch($cargo, '(?m)^repository\s*=\s*"https://github\.com/shizelun/quartetsplat"\s*$')) "Cargo.toml repository URL is incorrect."
 
 $tauri = (Read-Utf8Text "src-tauri/tauri.conf.json") | ConvertFrom-Json
 Assert-True ($tauri.bundle.license -eq "Apache-2.0") "Tauri bundle license must be Apache-2.0."
@@ -147,7 +147,7 @@ Assert-True ($inferenceLock.model.originalWeights.license -eq "MIT") "MoGe-2 ori
 foreach ($marker in "MoGe-2", "ONNX Runtime 1.24.4", "WebGPU EP 0.6.0", "engines/inference-runtime.json", "engines/inference/bundle/licenses/") {
     Assert-Contains $thirdParty $marker "THIRD_PARTY_NOTICES.txt"
 }
-Assert-True (-not $thirdParty.Contains("OOOSplat 0.2.0")) "Third-party notices still contain the obsolete 0.2.0 heading."
+Assert-True (-not $thirdParty.Contains("QuartetSplat 0.2.0")) "Third-party notices still contain the obsolete 0.2.0 heading."
 Assert-True (-not (Test-Path -LiteralPath (Resolve-WorkspacePath "licenses/FFmpeg-LICENSE.txt"))) "The obsolete LGPLv3 FFmpeg-LICENSE.txt file must not exist."
 
 foreach ($engine in $manifest.engines) {
@@ -256,12 +256,12 @@ Assert-Contains $notice "licenses/THIRD_PARTY_NOTICES.txt" "NOTICE"
 Assert-Contains $notice "TRADEMARK_POLICY.md" "NOTICE"
 
 $trademark = Read-Utf8Text "TRADEMARK_POLICY.md"
-Assert-Contains $trademark "does not grant a license to use the OOOSplat Marks" "Trademark policy"
-Assert-Contains $trademark "https://github.com/ooolabdev/ooosplat/issues" "Trademark policy"
+Assert-Contains $trademark "does not grant a license to use the QuartetSplat Marks" "Trademark policy"
+Assert-Contains $trademark "https://github.com/shizelun/quartetsplat/issues" "Trademark policy"
 
 $outputs = Read-Utf8Text "GENERATED_OUTPUTS.md"
 foreach ($term in "final.ply", "Apache License 2.0", "General Public License (GPL)", "Lesser General Public License (LGPL)", "does not assign copyright ownership") {
     Assert-Contains $outputs $term "Generated outputs policy"
 }
 
-Write-Host "Verified OOOSplat license metadata, Windows/Linux/macOS engine notices, PlayCanvas preview notices, and Mediabunny video export notices."
+Write-Host "Verified QuartetSplat license metadata, Windows/Linux/macOS engine notices, PlayCanvas preview notices, and Mediabunny video export notices."

@@ -33,7 +33,7 @@ describe("SettingsDialog", () => {
   const mounted: Array<{ root: ReturnType<typeof createRoot>; container: HTMLDivElement }> = [];
   beforeEach(() => {
     (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-    window.localStorage.setItem("ooo-splat-language", "zh-CN");
+    window.localStorage.setItem("quartet-splat-language", "zh-CN");
   });
   afterEach(async () => {
     for (const item of mounted.splice(0)) {
@@ -126,7 +126,7 @@ describe("SettingsDialog", () => {
   });
 
   it("defaults to light for legacy preferences and follows changes only in system mode", async () => {
-    localStorage.setItem("ooo-splat-ui-preferences-v1", JSON.stringify({ showRuntimePanel: true }));
+    localStorage.setItem("quartet-splat-ui-preferences-v1", JSON.stringify({ showRuntimePanel: true }));
     expect(await loadAppearance()).toEqual({ mode: "light" });
 
     const media = Object.assign(new EventTarget(), { matches: true });
@@ -153,13 +153,13 @@ describe("SettingsDialog", () => {
     await act(async () => { media.dispatchEvent(new Event("change")); });
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(await loadAppearance()).toEqual({ mode: "dark" });
-    expect(localStorage.getItem("ooo-splat-ui-preferences-v1")).toBe('{"showRuntimePanel":true}');
-    localStorage.setItem("ooo-splat-appearance", "unknown");
+    expect(localStorage.getItem("quartet-splat-ui-preferences-v1")).toBe('{"showRuntimePanel":true}');
+    localStorage.setItem("quartet-splat-appearance", "unknown");
     expect(await loadAppearance()).toEqual({ mode: "light" });
   });
 
   it("retains the last saved theme and shows a localized error when a change cannot be saved", async () => {
-    localStorage.setItem("ooo-splat-appearance", "dark");
+    localStorage.setItem("quartet-splat-appearance", "dark");
     const initial = await loadAppearance();
     const container = document.createElement("div");
     document.body.appendChild(container);

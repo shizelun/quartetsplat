@@ -484,7 +484,7 @@ fn load(root: &Path) -> Result<TrainingReferenceView> {
             .ok_or_else(invalid)?;
         read_view(&dataset, Some(&first.image_name))
     } else {
-        // OOOSplat passes no frame subsampling/eval split overrides to Brush. The pinned
+        // QuartetSplat passes no frame subsampling/eval split overrides to Brush. The pinned
         // loader sorts registered image names lexicographically and skips missing images.
         read_view(&root.join("work/brush/dataset"), None)
     }
@@ -694,15 +694,15 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Requires OOOSPLAT_REFERENCE_PROJECT containing a real Brush training dataset"]
+    #[ignore = "Requires QUARTETSPLAT_REFERENCE_PROJECT containing a real Brush training dataset"]
     fn actual_training_reference_view() {
         let root =
-            std::env::var_os("OOOSPLAT_REFERENCE_PROJECT").expect("Set a real completed project");
+            std::env::var_os("QUARTETSPLAT_REFERENCE_PROJECT").expect("Set a real completed project");
         let (view, reason) = training_reference_view(Path::new(&root), false);
         let view = view.unwrap_or_else(|| panic!("No reference: {reason:?}"));
         let json = serde_json::to_string(&view).unwrap();
         println!("TRAINING_REFERENCE_JSON={json}");
-        if let Some(artifact) = std::env::var_os("OOOSPLAT_REFERENCE_ARTIFACT") {
+        if let Some(artifact) = std::env::var_os("QUARTETSPLAT_REFERENCE_ARTIFACT") {
             std::fs::write(artifact, json).unwrap();
         }
     }

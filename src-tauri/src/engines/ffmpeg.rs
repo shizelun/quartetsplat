@@ -1021,7 +1021,7 @@ async fn append_frame_mapping_log(path: Option<&Path>, summary: &str) {
         .await
     {
         let _ = file
-            .write_all(format!("\n[OOOSplat] {summary}\n").as_bytes())
+            .write_all(format!("\n[QuartetSplat] {summary}\n").as_bytes())
             .await;
     }
 }
@@ -1962,8 +1962,8 @@ mod tests {
     #[ignore = "requires bundled FFmpeg"]
     async fn duplicate_pts_selected_frames_are_not_dropped() {
         let executable = PathBuf::from(
-            std::env::var("OOOSPLAT_VALIDATION_FFMPEG")
-                .expect("OOOSPLAT_VALIDATION_FFMPEG is required"),
+            std::env::var("QUARTETSPLAT_VALIDATION_FFMPEG")
+                .expect("QUARTETSPLAT_VALIDATION_FFMPEG is required"),
         );
         let temporary = tempfile::tempdir().unwrap();
         let input = temporary.path().join("duplicate-pts.mkv");
@@ -2126,16 +2126,16 @@ mod tests {
     #[ignore = "requires bundled FFmpeg and an external alpha video"]
     async fn selected_and_bridge_alpha_integration() {
         let executable = PathBuf::from(
-            std::env::var("OOOSPLAT_VALIDATION_FFMPEG")
-                .expect("OOOSPLAT_VALIDATION_FFMPEG is required"),
+            std::env::var("QUARTETSPLAT_VALIDATION_FFMPEG")
+                .expect("QUARTETSPLAT_VALIDATION_FFMPEG is required"),
         );
         let input = PathBuf::from(
-            std::env::var("OOOSPLAT_VALIDATION_VIDEO")
-                .expect("OOOSPLAT_VALIDATION_VIDEO is required"),
+            std::env::var("QUARTETSPLAT_VALIDATION_VIDEO")
+                .expect("QUARTETSPLAT_VALIDATION_VIDEO is required"),
         );
         let output_parent = PathBuf::from(
-            std::env::var("OOOSPLAT_VALIDATION_OUTPUT")
-                .expect("OOOSPLAT_VALIDATION_OUTPUT is required"),
+            std::env::var("QUARTETSPLAT_VALIDATION_OUTPUT")
+                .expect("QUARTETSPLAT_VALIDATION_OUTPUT is required"),
         );
         let root = output_parent.join(format!("selected-bridge-{}", uuid::Uuid::new_v4()));
         let frames = root.join("frames");

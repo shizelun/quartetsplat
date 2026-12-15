@@ -24,7 +24,7 @@ export function applyOpeningPreviewView(
   }
 }
 
-const keyFor = (projectId: string) => `ooo-splat-preview-view-v1:${projectId}`;
+const keyFor = (projectId: string) => `quartet-splat-preview-view-v1:${projectId}`;
 
 function validState(value: unknown): value is ViewerCameraState {
   if (!value || typeof value !== "object") return false;

@@ -10,7 +10,7 @@ use crate::{
     project::ProjectOutput,
     reconstruction::geometry::{self, GeometryConfig},
 };
-use ooo_splat_inference as inference;
+use quartet_splat_inference as inference;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::BTreeMap,
@@ -139,7 +139,7 @@ fn bundled_manifest_path(brush: &Path) -> Option<PathBuf> {
 
 fn development_manifest() -> Option<PathBuf> {
     if cfg!(debug_assertions) {
-        std::env::var_os("OOOSPLAT_INFERENCE_RESOURCES").map(PathBuf::from)
+        std::env::var_os("QUARTETSPLAT_INFERENCE_RESOURCES").map(PathBuf::from)
     } else {
         None
     }
@@ -2432,7 +2432,7 @@ mod tests {
             .canonicalize()
             .unwrap();
         let resources = inference::Resources::read(&manifest).unwrap();
-        let name = std::env::var("OOOSPLAT_TEST_INFERENCE_GPU").unwrap();
+        let name = std::env::var("QUARTETSPLAT_TEST_INFERENCE_GPU").unwrap();
         let logs = tempfile::tempdir().unwrap();
         let result = qualify_bundled_adapter(
             &manifest,
@@ -2449,7 +2449,7 @@ mod tests {
     #[tokio::test]
     #[ignore = "requires the explicitly configured local model and Brush resources"]
     async fn verified_local_model_health_is_ready() {
-        let brush = PathBuf::from(std::env::var_os("OOOSPLAT_BRUSH").unwrap());
+        let brush = PathBuf::from(std::env::var_os("QUARTETSPLAT_BRUSH").unwrap());
         let health = check_model_health(&brush).await;
         assert_eq!(health.state, GeometryModelState::Ready, "{}", health.detail);
         assert!(health.path.unwrap().is_file());

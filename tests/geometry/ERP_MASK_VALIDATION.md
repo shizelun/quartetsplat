@@ -52,7 +52,7 @@ Rust regression tests cover parent tracks, projection, mixed ordinary views,
 overlap, cache identity and mask-group boundaries. Opt-in real-data tests are
 `real_room_no_placeholder_masks` and `real_erp_anchor_and_vote_replay`. For
 the native comparison use `prepare_native_geometry_benchmark` with
-`OOOSPLAT_GEOMETRY_BENCHMARK_ERP_VOTES_ONLY=1` and `native_project_parity`.
+`QUARTETSPLAT_GEOMETRY_BENCHMARK_ERP_VOTES_ONLY=1` and `native_project_parity`.
 Desktop recipe tests use mock generation engines and do not measure quality.
 No claim is made about PSNR, visual false positives or native GPU parity on
 macOS/Linux from these runs.

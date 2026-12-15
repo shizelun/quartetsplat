@@ -230,7 +230,7 @@ describe("App preview workspace", () => {
     // jsdom does not implement scrollIntoView, and starting a run renders the live log,
     // whose auto-scroll effect then calls it.
     Element.prototype.scrollIntoView = vi.fn();
-    window.localStorage.setItem("ooo-splat-language", "zh-CN");
+    window.localStorage.setItem("quartet-splat-language", "zh-CN");
     if (!window.requestAnimationFrame) {
       window.requestAnimationFrame = (callback) => window.setTimeout(() => callback(performance.now()), 0);
       window.cancelAnimationFrame = (handle) => window.clearTimeout(handle);
@@ -448,7 +448,7 @@ describe("App preview workspace", () => {
   });
 
   it("shows the current package version and a start action without a trailing arrow", () => {
-    expect(container.querySelector(".brand-name")?.textContent).toBe("OOOSplat");
+    expect(container.querySelector(".brand-name")?.textContent).toBe("QuartetSplat");
     expect(container.querySelector(".version-tag")?.textContent).toBe(packageMetadata.version);
     const startButton = container.querySelector(".primary-action");
     expect(startButton?.textContent?.trim()).toBe("开始生成");
@@ -514,7 +514,7 @@ describe("App preview workspace", () => {
     expect(container.querySelector(".settings-dialog")).not.toBeNull();
     expect(container.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toContain("界面");
     await act(async () => container.querySelector<HTMLButtonElement>(".settings-switch")!.click());
-    expect(window.localStorage.getItem("ooo-splat-ui-preferences-v1")).toContain('"showRuntimePanel":true');
+    expect(window.localStorage.getItem("quartet-splat-ui-preferences-v1")).toContain('"showRuntimePanel":true');
   });
 
   it('requires inline choices for all drafts before enabling the queue without starting any task', async () => {
@@ -547,7 +547,7 @@ describe("App preview workspace", () => {
     await act(async () => container.querySelector<HTMLButtonElement>('.queue-toggle')!.click()); await flush();
     expect(container.querySelector('.queue-toggle')?.getAttribute('aria-checked')).toBe('true');
     expect(mocks.startPipeline).not.toHaveBeenCalled();
-    const saved = JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!);
+    const saved = JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!);
     expect(saved.drafts.flatMap((d: {inputs?:{items?:Array<{projection:string}>}})=>d.inputs?.items?.map(i=>i.projection)??[])).toEqual(['equirectangular', 'perspective']);
   });
 
@@ -621,7 +621,7 @@ describe("App preview workspace", () => {
     await act(async()=>root.unmount());
     const draft={...createGenerationDraft(1),inputPath:'E:/legacy.mp4',frameSamplingRatio:ratio,projectionAnswer:{identity:'old-id',projection:'equirectangular' as const}};
     saveTaskWorkspace([draft],{kind:'draft',id:draft.id},2);
-    const legacy=JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!);delete legacy.drafts[0].generationPolicyVersion;localStorage.setItem('ooo-splat-task-workspace-v1',JSON.stringify(legacy));
+    const legacy=JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!);delete legacy.drafts[0].generationPolicyVersion;localStorage.setItem('quartet-splat-task-workspace-v1',JSON.stringify(legacy));
     const legacyFrames=Math.max(30,1800*ratio);
     mocks.probeAndPlan.mockResolvedValue({inputType:'video',video:{duration:60,width:200,height:100,fps:30,totalFrames:1800},imageSequence:null,plan:{estimatedFrames:legacyFrames,samplingFps:legacyFrames/60,retentionRatio:legacyFrames/1800},projectionDetection:{sourceIdentity:'old-id',confirmedErp:false,requiresChoice:true,supportedErp:true,reason:'',previewJpeg:[]}});
     root=createRoot(container);
@@ -631,7 +631,7 @@ describe("App preview workspace", () => {
     expect(container.querySelector<HTMLButtonElement>('.more-settings-button')?.textContent).toBe('更少设置');
     expect(container.querySelector('.frame-sampling-control output')?.textContent).toBe(ratio===.5?'50.0%':'0.1%');
     expect(container.querySelector<HTMLSelectElement>('.video-type-select')?.value).toBe('equirectangular');
-    const stored=JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!).drafts[0];
+    const stored=JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!).drafts[0];
     expect(stored.inputs.items[0]).toMatchObject({identity:'old-id',projection:'equirectangular'});
     expect(mocks.inspectMaterialInputs.mock.calls.at(-1)?.[2]).toMatchObject(ratio===.001?{version:4,frameSamplingRatio:ratio,frameSamplingFps:null}:{version:4,frameSamplingRatio:null,frameSamplingFps:15});
     await act(async()=>container.querySelector<HTMLButtonElement>('.frame-sampling-control button')!.click());await flush();
@@ -690,11 +690,11 @@ describe("App preview workspace", () => {
     await act(async () => container.querySelectorAll<HTMLButtonElement>('.quality-option')[2].click());
     await flush();
     expect(control().getAttribute('aria-checked')).toBe('true');
-    const saved = JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!);
+    const saved = JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!);
     expect(saved.drafts.find((draft: { id: string }) => draft.id === saved.selected.id)).toMatchObject({ geometryAssistanceEnabled: true, autoRetryEnabled: false, quality: 'high' });
     await act(async () => control().click()); await flush();
     expect(control().getAttribute('aria-checked')).toBe('false');
-    const off = JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!);
+    const off = JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!);
     expect(off.drafts.find((draft: { id: string }) => draft.id === off.selected.id)).toMatchObject({ geometryAssistanceEnabled: false, autoRetryEnabled: false, quality: 'high' });
   });
 
@@ -1028,7 +1028,7 @@ describe("App preview workspace", () => {
     expect(toggle.getAttribute("aria-checked")).toBe("false");
     await act(async () => toggle.click());
     expect(toggle.getAttribute("aria-checked")).toBe("true");
-    expect(window.localStorage.getItem("ooo-splat-task-workspace-v1")).not.toContain("autoRunNext");
+    expect(window.localStorage.getItem("quartet-splat-task-workspace-v1")).not.toContain("autoRunNext");
 
     await act(async () => container.querySelector<HTMLButtonElement>(".group-add-action")?.click());
     const before = Array.from(container.querySelectorAll(".draft-row strong"), (node) => node.textContent);
@@ -1040,7 +1040,7 @@ describe("App preview workspace", () => {
     const after = Array.from(container.querySelectorAll(".draft-row strong"), (node) => node.textContent);
     expect(after).toEqual([before[1], before[0]]);
     await flush();
-    const persisted = JSON.parse(window.localStorage.getItem("ooo-splat-task-workspace-v1") ?? "{}");
+    const persisted = JSON.parse(window.localStorage.getItem("quartet-splat-task-workspace-v1") ?? "{}");
     expect(persisted.drafts.map((draft: { ordinal: number }) => draft.ordinal)).toEqual([2, 1]);
   });
 
@@ -1420,7 +1420,7 @@ describe("App preview workspace", () => {
 
     expect(newTasksToggle.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector<HTMLElement>("#new-task-group-content")?.hidden).toBe(true);
-    expect(JSON.parse(window.localStorage.getItem("ooo-splat-task-groups-v1") ?? "{}").new).toBe(false);
+    expect(JSON.parse(window.localStorage.getItem("quartet-splat-task-groups-v1") ?? "{}").new).toBe(false);
 
     await act(async () => container.querySelector<HTMLButtonElement>(".group-add-action")?.click());
     expect(newTasksToggle.getAttribute("aria-expanded")).toBe("true");
@@ -1624,7 +1624,7 @@ describe("App preview workspace", () => {
     const viewer = container.querySelector(".preview-workspace");
     await act(async () => resolve({ currentVersion: "0.6.0", status: "updateAvailable", checkedAt: "2026-10-11T08:00:00Z", fromCache: true,
       release: { version: "0.6.1", publishedAt: "2026-10-11T08:00:00Z", notes: { "zh-CN": ["更新"], en: ["Update"] },
-        downloads: { github: "https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1", quark: null, quarkCode: null } } }));
+        downloads: { github: "https://github.com/shizelun/quartetsplat/releases/tag/0.6.1", quark: null, quarkCode: null } } }));
     expect(container.querySelector(".preview-workspace")).toBe(viewer);
     expect(container.querySelector(".update-notice-dialog")).toBeNull();
     const back = Array.from(container.querySelectorAll<HTMLButtonElement>("button")).find(button => button.textContent === "返回任务")!;
@@ -1654,7 +1654,7 @@ describe("App preview workspace", () => {
     expect(container.textContent).toContain("Checking engines");
     expect(languageButton?.textContent).toContain("中文");
     expect(languageButton?.title).toBe("中英文切换 / Switch language");
-    expect(window.localStorage.getItem("ooo-splat-language")).toBe("en");
+    expect(window.localStorage.getItem("quartet-splat-language")).toBe("en");
   });
 
   it("shows only the selected video's Alpha channel result inside the input box", async () => {
@@ -2609,7 +2609,7 @@ describe("App preview workspace", () => {
     expect(container.querySelector('.material-members')?.textContent).toContain('F:/2.png');
     expect(container.querySelector('.source-metrics')).toBeNull(); // never borrow the first clip's dimensions
     expect(container.querySelector<HTMLButtonElement>('.material-input-menu button:last-child')?.disabled).toBe(false);
-    const saved=JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!);expect(saved.drafts[0].inputs.items.map((i:any)=>i.id)).toEqual(['clip','loose']);
+    const saved=JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!);expect(saved.drafts[0].inputs.items.map((i:any)=>i.id)).toEqual(['clip','loose']);
   });
 
   it('ignores an older path-classification response after a newer selection completes', async () => {
@@ -2674,7 +2674,7 @@ describe("App preview workspace", () => {
   it('rejects a mixed unsupported addition atomically and retains the existing source and answers', async () => {
     mocks.selectVideo.mockResolvedValueOnce('E:/original.mov');
     await act(async()=>container.querySelector<HTMLButtonElement>('.material-input-menu button:first-child')!.click());await flush();
-    const before=localStorage.getItem('ooo-splat-task-workspace-v1');
+    const before=localStorage.getItem('quartet-splat-task-workspace-v1');
     const calls=mocks.inspectMaterialInputs.mock.calls.length;
     mocks.selectMaterialPaths.mockResolvedValueOnce(['E:/another.mov','E:/unknown.zip']);
     mocks.classifyGenerationPaths.mockRejectedValueOnce({code:'UNSUPPORTED_INPUT',reason:'unsupported_input'});
@@ -2682,7 +2682,7 @@ describe("App preview workspace", () => {
     expect(container.querySelector('[role="alertdialog"]')?.textContent).toContain('不支持所选文件或文件夹，请选择当前入口支持的文件类型。');
     expect(container.querySelectorAll('.material-item')).toHaveLength(1);
     expect(container.querySelector('.material-item')?.textContent).toContain('original.mov');
-    expect(localStorage.getItem('ooo-splat-task-workspace-v1')).toBe(before);
+    expect(localStorage.getItem('quartet-splat-task-workspace-v1')).toBe(before);
     expect(mocks.inspectMaterialInputs).toHaveBeenCalledTimes(calls);
   });
 
@@ -3387,7 +3387,7 @@ describe("App preview workspace", () => {
     root = createRoot(container);
     await act(async () => root.render(<LanguageProvider><App/></LanguageProvider>));
     await flush();
-    expect(JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!).selected).toEqual({kind:'draft', id:standby.id});
+    expect(JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!).selected).toEqual({kind:'draft', id:standby.id});
     expect(container.querySelector('.control-pane h1')?.textContent).toBe('创建新任务');
     expect(container.querySelector('.geometry-assistance-switch')?.getAttribute('aria-checked')).toBe('false');
     expect(mocks.checkGeometryCapabilities).toHaveBeenCalledTimes(1);
@@ -3398,7 +3398,7 @@ describe("App preview workspace", () => {
       resolveOverview({projectsRoot:'E:/Projects',plannerEnabled:true,projects:[{...project, workspaceTaskId:task.task_id, status:'interrupted', finalPly:null}]});
     });
     await flush();
-    expect(JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!).selected).toEqual({kind:'draft', id:standby.id});
+    expect(JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!).selected).toEqual({kind:'draft', id:standby.id});
     expect(mocks.getProjectOverview).toHaveBeenCalledTimes(1);
     expect(mocks.checkGeometryCapabilities).toHaveBeenCalledTimes(1);
     await act(async () => container.querySelector<HTMLElement>(`.project-row[data-task-id="${task.task_id}"]`)!.click());
@@ -3427,7 +3427,7 @@ describe("App preview workspace", () => {
     await act(async()=>resolveSnapshot([older,newest]));
     await flush();
     expect(container.querySelector('#new-task-group-content .project-row:first-child')?.getAttribute('data-task-id')).toBe(newest.task_id);
-    expect(JSON.parse(localStorage.getItem('ooo-splat-task-workspace-v1')!).selected).toEqual(manual?{kind:'draft',id:second.id}:{kind:'task',id:newest.task_id});
+    expect(JSON.parse(localStorage.getItem('quartet-splat-task-workspace-v1')!).selected).toEqual(manual?{kind:'draft',id:second.id}:{kind:'task',id:newest.task_id});
   });
 
   it('changes the unified material GPS hint from the actual run summary, not from unrelated log text', async () => {

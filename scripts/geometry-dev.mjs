@@ -133,4 +133,4 @@ if (options.has("--sample-dataset")) {
   for (const index of indices) await probeDevice(index, indices.length === 1 ? "" : `-adapter-${index}`);
 }
 if (plugin) await writeFile(finalPath, JSON.stringify(manifest, null, 2), {flag: "wx"});
-console.log(`OOOSPLAT_INFERENCE_RESOURCES=${finalPath}\nOOOSPLAT_BRUSH=${brush.path}`);
+console.log(`QUARTETSPLAT_INFERENCE_RESOURCES=${finalPath}\nQUARTETSPLAT_BRUSH=${brush.path}`);

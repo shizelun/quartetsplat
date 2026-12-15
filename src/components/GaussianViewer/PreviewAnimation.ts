@@ -104,7 +104,7 @@ uniform float uOoosplatCropRadius;
 uniform float uOoosplatCropInverted;
 uniform float uOoosplatShowSelection;
 
-bool ooosplatCropContains(vec3 center) {
+bool quartetsplatCropContains(vec3 center) {
     if (uOoosplatCropKind < 0.5) return true;
     bool inside = uOoosplatCropKind < 1.5
         ? distance(center, uOoosplatCropCenter) <= uOoosplatCropRadius
@@ -112,16 +112,16 @@ bool ooosplatCropContains(vec3 center) {
     return uOoosplatCropInverted > 0.5 ? !inside : inside;
 }
 
-bool ooosplatIsDeletedOrCropped(vec3 center) {
+bool quartetsplatIsDeletedOrCropped(vec3 center) {
     // Unified GSplat passes work-buffer centers in world space.
-    return loadOoosplatDeleted().r > 0.5 || !ooosplatCropContains(center);
+    return loadOoosplatDeleted().r > 0.5 || !quartetsplatCropContains(center);
 }
 
-vec3 ooosplatParticleHash(vec3 p) {
+vec3 quartetsplatParticleHash(vec3 p) {
     return fract(sin(p * 123.456) * 123.456);
 }
 
-vec3 ooosplatParticleFloat(vec3 pos, float t, vec3 seed) {
+vec3 quartetsplatParticleFloat(vec3 pos, float t, vec3 seed) {
     float sceneRadius = max(max(uOoosplatEffectExtent.x, uOoosplatEffectExtent.y), uOoosplatEffectExtent.z);
     float radius = sceneRadius * mix(0.012, 0.03, seed.z);
     vec3 drift = vec3(
@@ -132,7 +132,7 @@ vec3 ooosplatParticleFloat(vec3 pos, float t, vec3 seed) {
     return pos + drift * radius;
 }
 
-float ooosplatRadialDistance(vec3 center) {
+float quartetsplatRadialDistance(vec3 center) {
     vec3 normalized = (center - uOoosplatEffectCenter) / max(uOoosplatEffectExtent, vec3(0.0001));
     float rawDistance = length(normalized) / 1.7320508;
     float maximumDistance = max(uOoosplatEffectRadialLimit, 1.0001);
@@ -142,28 +142,28 @@ float ooosplatRadialDistance(vec3 center) {
     return rawDistance <= 1.0 ? rawDistance * 0.82 : 0.82 + outerProgress * 0.18;
 }
 
-float ooosplatReveal(vec3 center) {
+float quartetsplatReveal(vec3 center) {
     float progress = clamp(uOoosplatAnimationTime / 5.0, 0.0, 1.0);
     float front = progress * 1.04;
-    return 1.0 - smoothstep(front - 0.03, front, ooosplatRadialDistance(center));
+    return 1.0 - smoothstep(front - 0.03, front, quartetsplatRadialDistance(center));
 }
 
-float ooosplatRefreshed(vec3 center) {
+float quartetsplatRefreshed(vec3 center) {
     float progress = clamp((uOoosplatAnimationTime - 5.0) / 8.0, 0.0, 1.0);
     float front = progress * 1.20;
-    return smoothstep(0.0, 0.18, front - ooosplatRadialDistance(center));
+    return smoothstep(0.0, 0.18, front - quartetsplatRadialDistance(center));
 }
 
 void modifySplatCenter(inout vec3 center) {
     if (uOoosplatAnimationEnabled < 0.5 || uOoosplatAnimationTime >= 13.0) return;
     vec3 original = center;
-    vec3 seed = ooosplatParticleHash(original + vec3(17.23, 3.31, 41.7));
+    vec3 seed = quartetsplatParticleHash(original + vec3(17.23, 3.31, 41.7));
     float keep = step(seed.x, 0.16);
-    vec3 floating = ooosplatParticleFloat(original, uOoosplatAnimationTime, seed);
+    vec3 floating = quartetsplatParticleFloat(original, uOoosplatAnimationTime, seed);
     if (uOoosplatAnimationTime < 5.0) {
         center = mix(original, floating, keep);
     } else {
-        center = mix(mix(original, floating, keep), original, ooosplatRefreshed(original));
+        center = mix(mix(original, floating, keep), original, quartetsplatRefreshed(original));
     }
 }
 
@@ -173,12 +173,12 @@ void modifySplatRotationScale(
     inout vec4 rotation,
     inout vec3 scale
 ) {
-    if (ooosplatIsDeletedOrCropped(originalCenter)) {
+    if (quartetsplatIsDeletedOrCropped(originalCenter)) {
         scale = vec3(0.0);
         return;
     }
     if (uOoosplatAnimationEnabled < 0.5 || uOoosplatAnimationTime >= 13.0) return;
-    vec3 seed = ooosplatParticleHash(originalCenter + vec3(17.23, 3.31, 41.7));
+    vec3 seed = quartetsplatParticleHash(originalCenter + vec3(17.23, 3.31, 41.7));
     float keep = step(seed.x, 0.16);
     float sceneRadius = max(max(uOoosplatEffectExtent.x, uOoosplatEffectExtent.y), uOoosplatEffectExtent.z);
     float size = sceneRadius * mix(0.0018, 0.0045, seed.y);
@@ -186,7 +186,7 @@ void modifySplatRotationScale(
     if (uOoosplatAnimationTime < 5.0) {
         scale = particleScale;
     } else {
-        scale = mix(particleScale, scale, ooosplatRefreshed(originalCenter));
+        scale = mix(particleScale, scale, quartetsplatRefreshed(originalCenter));
     }
 }
 
@@ -206,18 +206,18 @@ void modifySplatColor(vec3 center, inout vec4 color) {
     // original center is available; alpha only applies a smooth temporal/radial envelope here.
     float originalAlpha = color.a;
     if (uOoosplatAnimationTime < 5.0) {
-        color.a = originalAlpha * ooosplatReveal(center);
+        color.a = originalAlpha * quartetsplatReveal(center);
         return;
     }
     float progress = clamp((uOoosplatAnimationTime - 5.0) / 8.0, 0.0, 1.0);
     float front = progress * 1.20;
-    float distance = ooosplatRadialDistance(center);
+    float distance = quartetsplatRadialDistance(center);
     float refreshed = smoothstep(0.0, 0.18, front - distance);
     float band = 1.0 - smoothstep(0.0, 0.07, abs(distance - front));
     float strength = band * smoothstep(0.0, 0.03, progress);
-    float stagedAlpha = originalAlpha * ooosplatReveal(center);
+    float stagedAlpha = originalAlpha * quartetsplatReveal(center);
     color.a = mix(stagedAlpha, originalAlpha, refreshed);
-    // OOOSplat theme blue (#1e5cff), normalized for the shader color space.
+    // QuartetSplat theme blue (#1e5cff), normalized for the shader color space.
     color.rgb = mix(color.rgb, vec3(0.117647, 0.360784, 1.0), strength * 0.62);
 }
 `;
@@ -235,7 +235,7 @@ uniform uOoosplatCropRadius: f32;
 uniform uOoosplatCropInverted: f32;
 uniform uOoosplatShowSelection: f32;
 
-fn ooosplatCropContains(center: vec3f) -> bool {
+fn quartetsplatCropContains(center: vec3f) -> bool {
     if (uniform.uOoosplatCropKind < 0.5) {
         return true;
     }
@@ -247,15 +247,15 @@ fn ooosplatCropContains(center: vec3f) -> bool {
     return select(inside, !inside, uniform.uOoosplatCropInverted > 0.5);
 }
 
-fn ooosplatIsDeletedOrCropped(center: vec3f) -> bool {
-    return loadOoosplatDeleted().r > 0.5 || !ooosplatCropContains(center);
+fn quartetsplatIsDeletedOrCropped(center: vec3f) -> bool {
+    return loadOoosplatDeleted().r > 0.5 || !quartetsplatCropContains(center);
 }
 
-fn ooosplatParticleHash(p: vec3f) -> vec3f {
+fn quartetsplatParticleHash(p: vec3f) -> vec3f {
     return fract(sin(p * 123.456) * 123.456);
 }
 
-fn ooosplatParticleFloat(pos: vec3f, t: f32, seed: vec3f) -> vec3f {
+fn quartetsplatParticleFloat(pos: vec3f, t: f32, seed: vec3f) -> vec3f {
     let sceneRadius = max(max(uniform.uOoosplatEffectExtent.x, uniform.uOoosplatEffectExtent.y), uniform.uOoosplatEffectExtent.z);
     let radius = sceneRadius * mix(0.012, 0.03, seed.z);
     let drift = vec3f(
@@ -266,7 +266,7 @@ fn ooosplatParticleFloat(pos: vec3f, t: f32, seed: vec3f) -> vec3f {
     return pos + drift * radius;
 }
 
-fn ooosplatRadialDistance(center: vec3f) -> f32 {
+fn quartetsplatRadialDistance(center: vec3f) -> f32 {
     let normalized = (center - uniform.uOoosplatEffectCenter) / max(uniform.uOoosplatEffectExtent, vec3f(0.0001));
     let rawDistance = length(normalized) / 1.7320508;
     let maximumDistance = max(uniform.uOoosplatEffectRadialLimit, 1.0001);
@@ -279,16 +279,16 @@ fn ooosplatRadialDistance(center: vec3f) -> f32 {
     return 0.82 + outerProgress * 0.18;
 }
 
-fn ooosplatReveal(center: vec3f) -> f32 {
+fn quartetsplatReveal(center: vec3f) -> f32 {
     let progress = clamp(uniform.uOoosplatAnimationTime / 5.0, 0.0, 1.0);
     let front = progress * 1.04;
-    return 1.0 - smoothstep(front - 0.03, front, ooosplatRadialDistance(center));
+    return 1.0 - smoothstep(front - 0.03, front, quartetsplatRadialDistance(center));
 }
 
-fn ooosplatRefreshed(center: vec3f) -> f32 {
+fn quartetsplatRefreshed(center: vec3f) -> f32 {
     let progress = clamp((uniform.uOoosplatAnimationTime - 5.0) / 8.0, 0.0, 1.0);
     let front = progress * 1.20;
-    return smoothstep(0.0, 0.18, front - ooosplatRadialDistance(center));
+    return smoothstep(0.0, 0.18, front - quartetsplatRadialDistance(center));
 }
 
 fn modifySplatCenter(center: ptr<function, vec3f>) {
@@ -296,13 +296,13 @@ fn modifySplatCenter(center: ptr<function, vec3f>) {
         return;
     }
     let original = *center;
-    let seed = ooosplatParticleHash(original + vec3f(17.23, 3.31, 41.7));
+    let seed = quartetsplatParticleHash(original + vec3f(17.23, 3.31, 41.7));
     let keep = step(seed.x, 0.16);
-    let floating = ooosplatParticleFloat(original, uniform.uOoosplatAnimationTime, seed);
+    let floating = quartetsplatParticleFloat(original, uniform.uOoosplatAnimationTime, seed);
     if (uniform.uOoosplatAnimationTime < 5.0) {
         *center = mix(original, floating, keep);
     } else {
-        *center = mix(mix(original, floating, keep), original, ooosplatRefreshed(original));
+        *center = mix(mix(original, floating, keep), original, quartetsplatRefreshed(original));
     }
 }
 
@@ -312,14 +312,14 @@ fn modifySplatRotationScale(
     rotation: ptr<function, vec4f>,
     scale: ptr<function, vec3f>
 ) {
-    if (ooosplatIsDeletedOrCropped(originalCenter)) {
+    if (quartetsplatIsDeletedOrCropped(originalCenter)) {
         *scale = vec3f(0.0);
         return;
     }
     if (uniform.uOoosplatAnimationEnabled < 0.5 || uniform.uOoosplatAnimationTime >= 13.0) {
         return;
     }
-    let seed = ooosplatParticleHash(originalCenter + vec3f(17.23, 3.31, 41.7));
+    let seed = quartetsplatParticleHash(originalCenter + vec3f(17.23, 3.31, 41.7));
     let keep = step(seed.x, 0.16);
     let sceneRadius = max(max(uniform.uOoosplatEffectExtent.x, uniform.uOoosplatEffectExtent.y), uniform.uOoosplatEffectExtent.z);
     let size = sceneRadius * mix(0.0018, 0.0045, seed.y);
@@ -327,7 +327,7 @@ fn modifySplatRotationScale(
     if (uniform.uOoosplatAnimationTime < 5.0) {
         *scale = particleScale;
     } else {
-        *scale = mix(particleScale, *scale, ooosplatRefreshed(originalCenter));
+        *scale = mix(particleScale, *scale, quartetsplatRefreshed(originalCenter));
     }
 }
 
@@ -347,17 +347,17 @@ fn modifySplatColor(center: vec3f, color: ptr<function, vec4f>) {
     }
     let originalAlpha = updated.a;
     if (uniform.uOoosplatAnimationTime < 5.0) {
-        updated.a = originalAlpha * ooosplatReveal(center);
+        updated.a = originalAlpha * quartetsplatReveal(center);
         *color = updated;
         return;
     }
     let progress = clamp((uniform.uOoosplatAnimationTime - 5.0) / 8.0, 0.0, 1.0);
     let front = progress * 1.20;
-    let radialDistance = ooosplatRadialDistance(center);
+    let radialDistance = quartetsplatRadialDistance(center);
     let refreshed = smoothstep(0.0, 0.18, front - radialDistance);
     let band = 1.0 - smoothstep(0.0, 0.07, abs(radialDistance - front));
     let strength = band * smoothstep(0.0, 0.03, progress);
-    let stagedAlpha = originalAlpha * ooosplatReveal(center);
+    let stagedAlpha = originalAlpha * quartetsplatReveal(center);
     updated = vec4f(
         mix(updated.rgb, vec3f(0.117647, 0.360784, 1.0), strength * 0.62),
         mix(stagedAlpha, originalAlpha, refreshed)

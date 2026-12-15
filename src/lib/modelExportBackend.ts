@@ -7,8 +7,8 @@ export const prepareModelExport = (exportId: string) => invoke<PreparedModelExpo
 export const startModelEncoding = (exportId: string, format: ModelFormat) => invoke<string>("start_gaussian_model_encoding", { exportId, format });
 export const completeModelExport = (exportId: string, validation: ModelValidation | null) => invoke<ModelExportResult>("complete_gaussian_model_export", { exportId, validation });
 export const cancelModelExport = (exportId: string) => invoke<void>("cancel_gaussian_model_export", { exportId });
-export const readModelExportChunk = (exportId: string, file: "source" | "output", offset: number, length: number) => invoke<ArrayBuffer>("read_gaussian_model_export_chunk", {}, { headers: { "x-ooosplat-export-id": exportId, "x-ooosplat-export-file": file, "x-ooosplat-offset": String(offset), "x-ooosplat-length": String(length) } });
-export const writeModelExportChunk = (exportId: string, offset: number, bytes: Uint8Array) => invoke<number>("write_gaussian_model_export_chunk", bytes, { headers: { "x-ooosplat-export-id": exportId, "x-ooosplat-offset": String(offset) } });
+export const readModelExportChunk = (exportId: string, file: "source" | "output", offset: number, length: number) => invoke<ArrayBuffer>("read_gaussian_model_export_chunk", {}, { headers: { "x-quartetsplat-export-id": exportId, "x-quartetsplat-export-file": file, "x-quartetsplat-offset": String(offset), "x-quartetsplat-length": String(length) } });
+export const writeModelExportChunk = (exportId: string, offset: number, bytes: Uint8Array) => invoke<number>("write_gaussian_model_export_chunk", bytes, { headers: { "x-quartetsplat-export-id": exportId, "x-quartetsplat-offset": String(offset) } });
 export const onModelExportProgress = (callback: (event: {
     exportId: string;
     projectId: string;

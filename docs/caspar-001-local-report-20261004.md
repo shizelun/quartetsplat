@@ -15,7 +15,7 @@
 ## 补充对照条件
 
 - 同一 COLMAP 4.2.1 二进制，上游源码提交 `bd1fcf654d2dd8fefa1466999c190a246f83f4b9`。
-- 实际可执行文件：`E:\Project\OOOSplat\src-tauri\target\debug\engines\colmap\bin\colmap.exe`。
+- 实际可执行文件：`E:\Project\QuartetSplat\src-tauri\target\debug\engines\colmap\bin\colmap.exe`。
 - 二进制 SHA-256：`f3948d0b485cd62a36d1ccb2397d56df4e0de044997a7e513baafde68ff34d54`。
 - 每次复制同一新版项目数据库，在独立目录运行；原数据库、原输出和仓库文件均未修改。
 - 相同 320 张输入图像：`E:\GaussianSplatting\test\20261004-131058_001\work\frames`。

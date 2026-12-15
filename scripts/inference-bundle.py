@@ -28,7 +28,7 @@ WORKSPACE = Path(__file__).resolve().parents[1]
 LOCK_PATH = WORKSPACE / "engines" / "inference-runtime.json"
 CACHE = WORKSPACE / ".cache" / "inference-bundle"
 DESTINATION = WORKSPACE / "engines" / "inference" / "bundle"
-WORKER = "ooo-splat-inference-webgpu"
+WORKER = "quartet-splat-inference-webgpu"
 
 # Archive members are explicit. Python bindings and the preview D3D12 SDK
 # must never leak into the installer. On Windows the provider uses the
@@ -141,7 +141,7 @@ def download(spec, local_file=None):
             shutil.copyfile(local_file, partial)
         else:
             print(f"Downloading locked inference resource: {name}", flush=True)
-            request = urllib.request.Request(spec["url"], headers={"User-Agent": "OOOSplat-inference-bundle/1"})
+            request = urllib.request.Request(spec["url"], headers={"User-Agent": "QuartetSplat-inference-bundle/1"})
             with urllib.request.urlopen(request, timeout=120) as response, partial.open("xb") as file:
                 if urllib.parse.urlparse(response.geturl()).scheme != "https":
                     raise ValueError("Inference download redirected outside HTTPS")
@@ -378,7 +378,7 @@ def prepare(lock, target, model_file):
         raise ValueError("The bundled Brush runtime does not match the inference pack")
     manifest = str(WORKSPACE / "src-tauri/Cargo.toml")
     # Reuse the same Cargo cache/target as the application's bundle build.
-    subprocess.run(["cargo", "build", "--manifest-path", manifest, "--locked", "--release", "-p", "ooo-splat-inference", "--features", "worker", "--bin", WORKER], cwd=WORKSPACE, check=True)
+    subprocess.run(["cargo", "build", "--manifest-path", manifest, "--locked", "--release", "-p", "quartet-splat-inference", "--features", "worker", "--bin", WORKER], cwd=WORKSPACE, check=True)
     metadata = json.loads(subprocess.check_output(["cargo", "metadata", "--manifest-path", manifest, "--format-version", "1", "--no-deps"], cwd=WORKSPACE, text=True))
     worker, native = native_names(target)
     worker_source = Path(metadata["target_directory"]) / "release" / worker
@@ -532,7 +532,7 @@ def read_map(path):
 
 
 def clean_environment(root=None):
-    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("OOOSPLAT_", "ORT_", "CUBECL_"))
+    env = {k: v for k, v in os.environ.items() if not k.upper().startswith(("QUARTETSPLAT_", "ORT_", "CUBECL_"))
            and k.upper() not in ("LD_LIBRARY_PATH", "LD_PRELOAD", "DYLD_LIBRARY_PATH", "DYLD_INSERT_LIBRARIES")}
     if root is not None:
         loader = {"win32": "PATH", "linux": "LD_LIBRARY_PATH", "darwin": "DYLD_LIBRARY_PATH"}[sys.platform]

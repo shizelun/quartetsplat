@@ -98,7 +98,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
-          npm run verify:telemetry:release
+          npm run verify:telemetry
           npm test
           npm run test:engine-scripts
           npm run test:inference-bundle
@@ -130,11 +130,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           cargo test --manifest-path src-tauri/Cargo.toml
-          cargo test --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker
+          cargo test --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker
 
       - name: Verify native focal calibration on prepared RGB and masked PNG
         env:
-          OOOSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/colmap/bin/colmap.exe
+          QUARTETSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/colmap/bin/colmap.exe
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib native_prepared_png_focal_without_camera_override -- --ignored
 
       - name: Rust clippy
@@ -143,7 +143,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $PSNativeCommandUseErrorActionPreference = $true
           cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker --all-targets -- -D warnings
+          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker --all-targets -- -D warnings
 
       - name: Cache locked inference downloads
         if: github.event_name != 'pull_request'
@@ -174,7 +174,7 @@ jobs:
           }
           $installer = Get-ChildItem -LiteralPath dist-artifacts -Filter '*.exe' -File | Select-Object -First 1
           if (-not $installer -or $installer.Length -eq 0) { throw 'Missing NSIS installer.' }
-          $installDir = Join-Path $env:RUNNER_TEMP 'ooosplat-package-inspection'
+          $installDir = Join-Path $env:RUNNER_TEMP 'quartetsplat-package-inspection'
           $process = Start-Process -FilePath $installer.FullName -ArgumentList @('/S', "/D=$installDir") -Wait -PassThru -WindowStyle Hidden
           if ($process.ExitCode -ne 0) { throw "NSIS silent install failed with $($process.ExitCode)" }
           foreach ($relative in @(
@@ -186,7 +186,7 @@ jobs:
             $target = Join-Path $installDir $relative
             if (-not (Test-Path -LiteralPath $target -PathType Leaf)) { throw "Installed NSIS package is missing $relative" }
           }
-          python scripts/inference-bundle.py smoke --pack "$installDir/engines/inference/bundle" --cli "$installDir/splatstudio.exe"
+          python scripts/inference-bundle.py smoke --pack "$installDir/engines/inference/bundle" --cli "$installDir/quartetsplat-cli.exe"
 
       - name: Record packaged inference smoke evidence
         if: github.event_name != 'pull_request' && always()
@@ -204,7 +204,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: OOOSplat-${{ github.run_number }}-x64-windows
+          name: QuartetSplat-${{ github.run_number }}-x64-windows
           path: dist-artifacts/
           if-no-files-found: error
           retention-days: 14

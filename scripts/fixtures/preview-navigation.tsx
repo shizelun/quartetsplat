@@ -23,8 +23,8 @@ async function verify() {
   const locale = query.get("locale") === "en" ? "en" : "zh-CN";
   if (renderer === "webgl2") Object.defineProperty(navigator, "gpu", { value: undefined, configurable: true });
   localStorage.clear();
-  localStorage.setItem("ooo-splat-language", locale);
-  localStorage.setItem("ooo-splat-gizmo-mode-v1", "off");
+  localStorage.setItem("quartet-splat-language", locale);
+  localStorage.setItem("quartet-splat-gizmo-mode-v1", "off");
   let videoCancels = 0, videoCommits = 0;
   mockIPC(cmd => {
     if (cmd === "begin_gaussian_video_export") return { exportId: "isolated-preview-video", destinationPath: "test-only.mp4" };
@@ -82,7 +82,7 @@ async function verify() {
   assert(baselineFrames > 0, "Continuous baseline did not draw");
   const gizmoToggle = document.querySelector<HTMLButtonElement>('.transform-gizmo-control button')!;
   gizmoToggle.click(); await checkIdle("gizmo"); await snapshot("gizmo"); gizmoToggle.click(); await sleep(100);
-  const camera = app.root.findByName("OOOSplat Preview Camera")!;
+  const camera = app.root.findByName("QuartetSplat Preview Camera")!;
   const canvas = app.graphicsDevice.canvas;
   const speed = () => document.querySelector<HTMLInputElement>('.preview-roam-speed input')!;
   assert(speed() && !speed().disabled && speed().value === '1', 'Default perspective speed is not available');

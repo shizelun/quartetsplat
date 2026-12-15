@@ -175,9 +175,9 @@ test("CUDA installation pins the patch release without network/apt drift", () =>
 });
 
 test("Linux preflight reports missing tools, checks build tools and delegates CUDA identity", {
-  skip: process.platform !== "linux" && !process.env.OOOSPLAT_TEST_BASH,
+  skip: process.platform !== "linux" && !process.env.QUARTETSPLAT_TEST_BASH,
 }, t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-preflight-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-preflight-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = read("scripts/build-colmap-linux.sh");
   // Execute the builder's real preflight with deterministic tool responses.
@@ -203,7 +203,7 @@ test("Linux preflight reports missing tools, checks build tools and delegates CU
     }
     ${preflight}
     echo PRECHECK_PASSED`;
-  const run = ({ cmake = buildLock.cmakeVersion, ninja = buildLock.ninjaVersion, missing = "" } = {}) => spawnSync(process.env.OOOSPLAT_TEST_BASH || "bash", ["-c", script], {
+  const run = ({ cmake = buildLock.cmakeVersion, ninja = buildLock.ninjaVersion, missing = "" } = {}) => spawnSync(process.env.QUARTETSPLAT_TEST_BASH || "bash", ["-c", script], {
     encoding: "utf8", windowsHide: true,
     env: { ...process.env, CUDA_PATH: root.replaceAll("\\", "/"), MOCK_WORKSPACE: workspace.replaceAll("\\", "/"), MOCK_CMAKE_VERSION: cmake, MOCK_NINJA_VERSION: ninja, MOCK_MISSING_TOOL: missing },
   });
@@ -230,8 +230,8 @@ test("macOS mixed runtime no longer compiles COLMAP while the manual COLMAP-only
   for (const functionName of ["build_macos_colmap", "collect_macos_colmap_notices", "bundle_macos_runtime"]) assert.match(only, new RegExp(`^${functionName}$`, "m"));
   assert.match(read("scripts/setup-engines-macos.sh"), /setup-colmap-runtime\.mjs" macos/);
   const applicationWorkflow = read(".github/workflows/macos.yml");
-  assert.match(applicationWorkflow, /OOOSPLAT_ENGINE_BUILD_VERIFY=1/);
-  assert.match(applicationWorkflow, /OOOSPLAT_MACOS_ENGINE_ARCHIVE=\$archive/);
+  assert.match(applicationWorkflow, /QUARTETSPLAT_ENGINE_BUILD_VERIFY=1/);
+  assert.match(applicationWorkflow, /QUARTETSPLAT_MACOS_ENGINE_ARCHIVE=\$archive/);
   assert.match(applicationWorkflow, />> "\$GITHUB_ENV"/);
   assert.doesNotMatch(only, /brush_archive|ffmpeg_archive|engine_field (?:Brush|'FFmpeg)|setup-engines-macos/);
   assert.match(only, /package-colmap-macos-runtime\.mjs/);
@@ -262,7 +262,7 @@ test("Windows CCCL compile preflight precedes dependency work and actual compile
 });
 
 test("Windows CCCL probe uses the conforming host flags and compiles without running a GPU", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-windows-cccl-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-windows-cccl-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const compiler = path.join(root, "toolkit space", "bin", "nvcc.exe");
   const outputDirectory = path.join(root, "中文 compile probe");
@@ -294,7 +294,7 @@ test("Windows CCCL probe uses the conforming host flags and compiles without run
 });
 
 test("Windows CMake compilation inventory must actually preserve the host preprocessor flag", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-windows-cuda-flags-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-windows-cuda-flags-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const flags = windowsCudaFlags.join(" ");
   const base = [
@@ -319,7 +319,7 @@ test("Windows CMake compilation inventory must actually preserve the host prepro
 });
 
 test("Windows builder stops before dependency work when the actual preflight command fails", { skip: process.platform !== "win32" }, t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-windows-preflight-order-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-windows-preflight-order-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const source = read("scripts/build-colmap-windows.ps1");
   const invokeChecked = source.slice(source.indexOf("function Invoke-Checked"), source.indexOf("if (-not $env:CUDA_PATH)"));
@@ -357,7 +357,7 @@ test("Windows builder stops before dependency work when the actual preflight com
 test("artifact summaries show exact folders, optional hashes and GPU acceptance status", () => {
   const report = { archive: "runtime.zip", archiveSha256: "b".repeat(64), preTrimBytes: 1024, runtimeBytes: 512, compressedBytes: 256 };
   for (const platform of Object.keys(placements)) {
-    const summary = artifactSummary(platform, report, "https://github.com/ooolabdev/ooosplat/actions/runs/1/artifacts/2");
+    const summary = artifactSummary(platform, report, "https://github.com/shizelun/quartetsplat/actions/runs/1/artifacts/2");
     assert.ok(summary.includes(placements[platform].destination));
     assert.ok(summary.includes(placements[platform].binary));
     assert.match(summary, /not required locally/);
@@ -387,7 +387,7 @@ test("macOS dependency closure rejects host paths and paths outside the runtime"
 });
 
 test("dependency notices retain installed copyright files without downloading", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-notices-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-notices-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const prefix = path.join(root, "installed"), destination = path.join(root, "stage", "licenses");
   fs.mkdirSync(path.join(prefix, "share", "doc"), { recursive: true });
@@ -402,7 +402,7 @@ test("dependency notices retain installed copyright files without downloading", 
 });
 
 test("unresolved dependency licensing blocks publication without removing the library", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-notices-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-notices-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const prefix = path.join(root, "installed");
   fs.mkdirSync(prefix);
@@ -413,7 +413,7 @@ test("unresolved dependency licensing blocks publication without removing the li
 });
 
 test("missing bottle notices are read from the pinned source archive, not unverified metadata", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-notices-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-notices-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const prefix = path.join(root, "installed"), cache = path.join(root, "cache"), destination = path.join(root, "notices");
   fs.mkdirSync(prefix);
@@ -432,7 +432,7 @@ test("missing bottle notices are read from the pinned source archive, not unveri
 });
 
 test("a corrupt dependency source is rejected before its license contents are read", t => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-notices-test-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-notices-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const prefix = path.join(root, "installed"), cache = path.join(root, "cache");
   fs.mkdirSync(prefix);

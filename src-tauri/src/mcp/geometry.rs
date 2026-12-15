@@ -162,7 +162,7 @@ pub(super) fn public_checkpoint(raw: &Value) -> Value {
     let prepared = raw["prepared"].as_object().map(|_| {
         let p = &raw["prepared"];
         json!({"version":p["version"].as_u64(),"maxResolution":p["maxResolution"].as_u64(),
-            "viewPolicy":serde_json::from_value::<ooo_splat_inference::geometry_schedule::Policy>(p["viewPolicy"].clone()).ok()})
+            "viewPolicy":serde_json::from_value::<quartet_splat_inference::geometry_schedule::Policy>(p["viewPolicy"].clone()).ok()})
     });
     let candidate = raw["raw"]["output"].as_object().map(|_| {
         let out = &raw["raw"]["output"];
@@ -452,7 +452,7 @@ mod tests {
                 },
             },
         };
-        use ooo_splat_inference::geometry_core::Votes;
+        use quartet_splat_inference::geometry_core::Votes;
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path();
         std::fs::create_dir(root.join("work")).unwrap();

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "OOOSplat",
-  "version": "0.9.1",
-  "identifier": "studio.ooo.splat",
+  "productName": "QuartetSplat",
+  "version": "1.0.0",
+  "identifier": "com.quartetsplat.app",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "OOOSplat",
+        "title": "QuartetSplat",
         "width": 1500,
         "height": 850,
         "minWidth": 1100,

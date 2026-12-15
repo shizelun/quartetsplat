@@ -34,48 +34,48 @@ bool cropContains(vec3 center) {
     return uOoosplatSelectionCropInverted > 0.5 ? !inside : inside;
 }
 
-vec3 ooosplatRotate(vec4 q, vec3 v) {
+vec3 quartetsplatRotate(vec4 q, vec3 v) {
     return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
 }
 
-vec2 ooosplatProjectedAxis(vec3 axis, vec4 clip) {
+vec2 quartetsplatProjectedAxis(vec3 axis, vec4 clip) {
     vec4 delta = uOoosplatViewProjection * uOoosplatModelMatrix * vec4(axis, 0.0);
     return (delta.xy - clip.xy / clip.w * delta.w) / clip.w;
 }
 
-float ooosplatEllipseDistance(vec2 p, vec3 covariance) {
+float quartetsplatEllipseDistance(vec2 p, vec3 covariance) {
     float determinant = max(covariance.x * covariance.z - covariance.y * covariance.y, 1e-30);
     return (covariance.z * p.x * p.x - 2.0 * covariance.y * p.x * p.y + covariance.x * p.y * p.y) / determinant;
 }
 
-bool ooosplatEllipseHitsRect(vec2 center, vec3 cov, float limit) {
+bool quartetsplatEllipseHitsRect(vec2 center, vec3 cov, float limit) {
     vec2 lo = uOoosplatSelectionRect.xy - center;
     vec2 hi = uOoosplatSelectionRect.zw - center;
     if (all(lessThanEqual(lo, vec2(0.0))) && all(greaterThanEqual(hi, vec2(0.0)))) return true;
-    float q0 = ooosplatEllipseDistance(vec2(lo.x, clamp(cov.y * lo.x / cov.x, lo.y, hi.y)), cov);
-    float q1 = ooosplatEllipseDistance(vec2(hi.x, clamp(cov.y * hi.x / cov.x, lo.y, hi.y)), cov);
-    float q2 = ooosplatEllipseDistance(vec2(clamp(cov.y * lo.y / cov.z, lo.x, hi.x), lo.y), cov);
-    float q3 = ooosplatEllipseDistance(vec2(clamp(cov.y * hi.y / cov.z, lo.x, hi.x), hi.y), cov);
+    float q0 = quartetsplatEllipseDistance(vec2(lo.x, clamp(cov.y * lo.x / cov.x, lo.y, hi.y)), cov);
+    float q1 = quartetsplatEllipseDistance(vec2(hi.x, clamp(cov.y * hi.x / cov.x, lo.y, hi.y)), cov);
+    float q2 = quartetsplatEllipseDistance(vec2(clamp(cov.y * lo.y / cov.z, lo.x, hi.x), lo.y), cov);
+    float q3 = quartetsplatEllipseDistance(vec2(clamp(cov.y * hi.y / cov.z, lo.x, hi.x), hi.y), cov);
     return min(min(q0, q1), min(q2, q3)) <= limit;
 }
 
-bool ooosplatFootprintHits(vec4 clip) {
+bool quartetsplatFootprintHits(vec4 clip) {
     if (clip.w <= 0.0 || abs(clip.z) > clip.w) return false;
     float opacity = getColor().a;
     if (loadOoosplatSelected().r > 0.5) opacity = max(opacity, 0.72);
     if (opacity < 1.0 / 255.0) return false;
     vec4 rotation = getRotation().yzwx;
     vec3 scale = getScale();
-    vec2 x = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3(scale.x, 0.0, 0.0)), clip);
-    vec2 y = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3(0.0, scale.y, 0.0)), clip);
-    vec2 z = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3(0.0, 0.0, scale.z)), clip);
+    vec2 x = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3(scale.x, 0.0, 0.0)), clip);
+    vec2 y = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3(0.0, scale.y, 0.0)), clip);
+    vec2 z = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3(0.0, 0.0, scale.z)), clip);
     // Match PlayCanvas' covariance blur and normalized, truncated Gaussian footprint.
     vec2 blur = 0.3 / max(uOoosplatSelectionViewport * uOoosplatSelectionViewport, vec2(1.0));
     vec3 cov = vec3(dot(vec3(x.x, y.x, z.x), vec3(x.x, y.x, z.x)) + blur.x,
                     dot(vec3(x.x, y.x, z.x), vec3(x.y, y.y, z.y)),
                     dot(vec3(x.y, y.y, z.y), vec3(x.y, y.y, z.y)) + blur.y);
     float limit = -2.0 * log(exp(-4.0) + (1.0 - exp(-4.0)) / (255.0 * opacity));
-    return ooosplatEllipseHitsRect(clip.xy / clip.w, cov, limit);
+    return quartetsplatEllipseHitsRect(clip.xy / clip.w, cov, limit);
 }
 
 void process() {
@@ -87,7 +87,7 @@ void process() {
     } else {
         vec4 clip = uOoosplatViewProjection * vec4(center, 1.0);
         hit = !deleted
-            && ooosplatFootprintHits(clip)
+            && quartetsplatFootprintHits(clip)
             && cropContains(center);
     }
     writeOoosplatScratch(vec4(hit ? 1.0 : 0.0));
@@ -118,46 +118,46 @@ fn cropContains(center: vec3f) -> bool {
     return select(inside, !inside, uniform.uOoosplatSelectionCropInverted > 0.5);
 }
 
-fn ooosplatRotate(q: vec4f, v: vec3f) -> vec3f {
+fn quartetsplatRotate(q: vec4f, v: vec3f) -> vec3f {
     return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v);
 }
 
-fn ooosplatProjectedAxis(axis: vec3f, clip: vec4f) -> vec2f {
+fn quartetsplatProjectedAxis(axis: vec3f, clip: vec4f) -> vec2f {
     let delta = uniform.uOoosplatViewProjection * uniform.uOoosplatModelMatrix * vec4f(axis, 0.0);
     return (delta.xy - clip.xy / clip.w * delta.w) / clip.w;
 }
 
-fn ooosplatEllipseDistance(p: vec2f, covariance: vec3f) -> f32 {
+fn quartetsplatEllipseDistance(p: vec2f, covariance: vec3f) -> f32 {
     let determinant = max(covariance.x * covariance.z - covariance.y * covariance.y, 1e-30);
     return (covariance.z * p.x * p.x - 2.0 * covariance.y * p.x * p.y + covariance.x * p.y * p.y) / determinant;
 }
 
-fn ooosplatEllipseHitsRect(center: vec2f, cov: vec3f, limit: f32) -> bool {
+fn quartetsplatEllipseHitsRect(center: vec2f, cov: vec3f, limit: f32) -> bool {
     let lo = uniform.uOoosplatSelectionRect.xy - center;
     let hi = uniform.uOoosplatSelectionRect.zw - center;
     if (all(lo <= vec2f(0.0)) && all(hi >= vec2f(0.0))) { return true; }
-    let q0 = ooosplatEllipseDistance(vec2f(lo.x, clamp(cov.y * lo.x / cov.x, lo.y, hi.y)), cov);
-    let q1 = ooosplatEllipseDistance(vec2f(hi.x, clamp(cov.y * hi.x / cov.x, lo.y, hi.y)), cov);
-    let q2 = ooosplatEllipseDistance(vec2f(clamp(cov.y * lo.y / cov.z, lo.x, hi.x), lo.y), cov);
-    let q3 = ooosplatEllipseDistance(vec2f(clamp(cov.y * hi.y / cov.z, lo.x, hi.x), hi.y), cov);
+    let q0 = quartetsplatEllipseDistance(vec2f(lo.x, clamp(cov.y * lo.x / cov.x, lo.y, hi.y)), cov);
+    let q1 = quartetsplatEllipseDistance(vec2f(hi.x, clamp(cov.y * hi.x / cov.x, lo.y, hi.y)), cov);
+    let q2 = quartetsplatEllipseDistance(vec2f(clamp(cov.y * lo.y / cov.z, lo.x, hi.x), lo.y), cov);
+    let q3 = quartetsplatEllipseDistance(vec2f(clamp(cov.y * hi.y / cov.z, lo.x, hi.x), hi.y), cov);
     return min(min(q0, q1), min(q2, q3)) <= limit;
 }
 
-fn ooosplatFootprintHits(clip: vec4f) -> bool {
+fn quartetsplatFootprintHits(clip: vec4f) -> bool {
     if (clip.w <= 0.0 || abs(clip.z) > clip.w) { return false; }
     let opacity = select(getColor().a, max(getColor().a, 0.72), loadOoosplatSelected().r > 0.5);
     if (opacity < 1.0 / 255.0) { return false; }
     let rotation = getRotation().yzwx;
     let scale = getScale();
-    let x = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3f(scale.x, 0.0, 0.0)), clip);
-    let y = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3f(0.0, scale.y, 0.0)), clip);
-    let z = ooosplatProjectedAxis(ooosplatRotate(rotation, vec3f(0.0, 0.0, scale.z)), clip);
+    let x = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3f(scale.x, 0.0, 0.0)), clip);
+    let y = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3f(0.0, scale.y, 0.0)), clip);
+    let z = quartetsplatProjectedAxis(quartetsplatRotate(rotation, vec3f(0.0, 0.0, scale.z)), clip);
     let blur = 0.3 / max(uniform.uOoosplatSelectionViewport * uniform.uOoosplatSelectionViewport, vec2f(1.0));
     let cov = vec3f(dot(vec3f(x.x, y.x, z.x), vec3f(x.x, y.x, z.x)) + blur.x,
                     dot(vec3f(x.x, y.x, z.x), vec3f(x.y, y.y, z.y)),
                     dot(vec3f(x.y, y.y, z.y), vec3f(x.y, y.y, z.y)) + blur.y);
     let limit = -2.0 * log(exp(-4.0) + (1.0 - exp(-4.0)) / (255.0 * opacity));
-    return ooosplatEllipseHitsRect(clip.xy / clip.w, cov, limit);
+    return quartetsplatEllipseHitsRect(clip.xy / clip.w, cov, limit);
 }
 
 fn process() {
@@ -169,7 +169,7 @@ fn process() {
     } else {
         let clip = uniform.uOoosplatViewProjection * vec4f(center, 1.0);
         hit = !deleted
-            && ooosplatFootprintHits(clip)
+            && quartetsplatFootprintHits(clip)
             && cropContains(center);
     }
     writeOoosplatScratch(vec4f(select(0.0, 1.0, hit)));
@@ -232,9 +232,9 @@ export class GaussianSelectionController {
     private readonly splatCount: number,
     private readonly requestRender: () => void,
   ) {
-    const selected = component.getInstanceTexture("ooosplatSelected");
-    const deleted = component.getInstanceTexture("ooosplatDeleted");
-    const scratch = component.getInstanceTexture("ooosplatScratch");
+    const selected = component.getInstanceTexture("quartetsplatSelected");
+    const deleted = component.getInstanceTexture("quartetsplatDeleted");
+    const scratch = component.getInstanceTexture("quartetsplatScratch");
     if (!selected || !deleted || !scratch) throw new Error(translate(getCurrentLocale(), "viewer.editTextures"));
     this.selectedTexture = selected;
     this.deletedTexture = deleted;
@@ -246,7 +246,7 @@ export class GaussianSelectionController {
     this.processor = new GSplatProcessor(
       device,
       { component },
-      { component, streams: ["ooosplatScratch"] },
+      { component, streams: ["quartetsplatScratch"] },
       { processGLSL: PROCESS_SELECTION_GLSL, processWGSL: PROCESS_SELECTION_WGSL },
     );
   }

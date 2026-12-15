@@ -124,6 +124,7 @@ button:disabled { cursor: not-allowed; opacity: .48; }
 .brand-lockup, .topbar-actions, .engine-summary, .pane-header, .live-heading, .project-title-line, .project-actions { display: flex; align-items: center; }
 .brand-lockup { gap: 9px; flex: 0 0 auto; white-space: nowrap; user-select: none; }
 .brand-name { font: 650 18px/1 "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", sans-serif; letter-spacing: -.025em; }
+.brand-logo { width: 20px; height: 20px; flex: none; }
 .brand-name span { color: var(--blue); }
 .version-tag { margin-left: 10px; padding-left: 18px; color: var(--text-quiet, #7b8596); border-left: 1px solid var(--line); font: 600 11px/1 "Cascadia Mono", monospace; letter-spacing: .1em; }
 .titlebar-drag-space { flex: 1 1 0; min-width: 10px; align-self: stretch; user-select: none; }

@@ -118,7 +118,7 @@ const output = path.join(workspace, "dist-engines");
 fs.mkdirSync(output, { recursive: true });
 const archive = path.join(output, `ooosplat-colmap-${platform}-x64-v0.1.0.${platform === "windows" ? "zip" : "tar.xz"}`);
 const result = platform === "windows"
-  ? spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", "Compress-Archive -LiteralPath $env:OOOSPLAT_STAGE -DestinationPath $env:OOOSPLAT_ARCHIVE -Force"], { stdio: "inherit", env: { ...process.env, OOOSPLAT_STAGE: stage, OOOSPLAT_ARCHIVE: archive }, windowsHide: true })
+  ? spawnSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", "Compress-Archive -LiteralPath $env:QUARTETSPLAT_STAGE -DestinationPath $env:QUARTETSPLAT_ARCHIVE -Force"], { stdio: "inherit", env: { ...process.env, QUARTETSPLAT_STAGE: stage, QUARTETSPLAT_ARCHIVE: archive }, windowsHide: true })
   : spawnSync("tar", ["-cJf", archive, "-C", path.dirname(stage), path.basename(stage)], { stdio: "inherit" });
 if (result.error || result.status !== 0) throw new Error("Engine archive creation failed");
 fs.writeFileSync(`${archive}.sha256`, `${fileHash(archive)}  ${path.basename(archive)}\n`);

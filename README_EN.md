@@ -1,54 +1,46 @@
 <p align="center">
-  <img src="assets/readme-logo.svg" alt="OOOSplat Logo" width="180">
+  <img src="assets/readme-logo.svg" alt="QuartetSplat Logo" width="180">
 </p>
 
-<h1 align="center">OOOSplat</h1>
+<h1 align="center">QuartetSplat</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat" alt="License: Apache-2.0"></a>
-  <a href="https://github.com/ooolabdev/ooosplat/tree/main"><img src="https://img.shields.io/badge/version-v0.9.1-blue?style=flat" alt="Version: v0.9.1"></a>
+  <a href="https://github.com/shizelun/quartetsplat/tree/main"><img src="https://img.shields.io/badge/version-v1.0.0-blue?style=flat" alt="Version: v1.0.0"></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=flat" alt="Platforms: Windows, Linux, macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ooolabdev/ooosplat/releases/latest"><strong>Download</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
+  <a href="https://github.com/shizelun/quartetsplat/releases/latest"><strong>Download</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/177239?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177239" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177239" alt="ooolabdev%2Fooosplat | Trendshift" width="250" height="55"/></a>
-</p>
-
-OOOSplat is a local desktop application that turns ordinary or panorama videos and image sequences into 3D Gaussian Splatting projects. Choose source media, a project directory, and a quality preset, then generate, preview, edit, and export the result.
+QuartetSplat is a local desktop application that turns ordinary or panorama videos and image sequences into 3D Gaussian Splatting projects. Choose source media, a project directory, and a quality preset, then generate, preview, edit, and export the result.
 
 Windows and the Apple Silicon macOS Alpha provide FFmpeg, FFprobe, COLMAP, and Brush with the application. Linux support remains limited to an Ubuntu 24.04 LTS x86_64 Alpha. Every generation stage runs on the user's own CPU and GPU; input media, project data, models, and logs do not need to be uploaded to a cloud reconstruction or training service.
 
-See the [OOOSplat Roadmap](ROADMAP_EN.md) for planned work.
+See the [QuartetSplat Roadmap](ROADMAP_EN.md) for planned work.
 
-> **0.9.1** improves generation reliability and everyday usability, adds independent background and foreground masks, and refines GPU selection, depth and normal assistance, reconstruction error guidance, previews, and exports.
+> **1.0.0** is the first QuartetSplat release, based on the OOOSplat 0.9.1 source: generation reliability and everyday usability carry over, including independent background and foreground masks, GPU selection, depth and normal assistance, reconstruction error guidance, previews, and exports.
 >
-> This page describes the 0.9.1 source on `main`. See the [Releases](https://github.com/ooolabdev/ooosplat/releases) for available installers and platform support.
+> This page describes the 1.0.0 source on `main`. See the [Releases](https://github.com/shizelun/quartetsplat/releases) for available installers and platform support.
 
-## Why OOOSplat
+## Why QuartetSplat
 
-- **One-click Gaussian generation**: Select an input video or image-sequence folder, project directory, and quality preset. OOOSplat then runs image preparation, COLMAP camera reconstruction, Brush training, and `final.ply` publishing without manual engine setup or command-line orchestration.
-- **Easy to get started**: No knowledge of specialist Gaussian Splatting settings is required. OOOSplat automatically configures suitable frame sampling, reconstruction, and training parameters based on the device capabilities, input type, and resolution; follow the interface to select the inputs, project directory, and quality preset to start generation.
-- **Designed for AI agents**: AI agents can interact with OOOSplat directly to inspect inputs, collect user confirmations, start or continue generation, check progress, and export saved models. They share the same generation workflow as the desktop UI without needing to simulate UI actions.
+- **One-click Gaussian generation**: Select an input video or image-sequence folder, project directory, and quality preset. QuartetSplat then runs image preparation, COLMAP camera reconstruction, Brush training, and `final.ply` publishing without manual engine setup or command-line orchestration.
+- **Easy to get started**: No knowledge of specialist Gaussian Splatting settings is required. QuartetSplat automatically configures suitable frame sampling, reconstruction, and training parameters based on the device capabilities, input type, and resolution; follow the interface to select the inputs, project directory, and quality preset to start generation.
+- **Designed for AI agents**: AI agents can interact with QuartetSplat directly to inspect inputs, collect user confirmations, start or continue generation, check progress, and export saved models. They share the same generation workflow as the desktop UI without needing to simulate UI actions.
 - **Cross-platform support**: Supports Windows, with Apple Silicon macOS Alpha and Ubuntu 24.04 x86_64 Alpha builds. See the compatibility section below for specific OS and processor requirements.
 - **Fully local compute**: Reconstruction and training run on the user's own machine without remote compute services. COLMAP automatically uses a compatible local NVIDIA GPU when available and falls back to CPU otherwise, keeping both processing and data under the user's control.
-
-## Demo Video
-
-https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## Interface Preview
 
 ### Create and Manage Tasks
 
-![OOOSplat create-task and task-list workspace](assets/screenshots/task-workspace.png)
+![QuartetSplat create-task and task-list workspace](assets/screenshots/task-workspace.png)
 
 ### Preview and Adjust Gaussian Splats
 
-![OOOSplat Gaussian Splat preview and transform workspace](assets/screenshots/gaussian-preview.png)
+![QuartetSplat Gaussian Splat preview and transform workspace](assets/screenshots/gaussian-preview.png)
 
 ## Key Features
 
@@ -84,7 +76,7 @@ https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## Architecture Overview
 
-![OOOSplat architecture overview: shared task service and generation pipeline](assets/screenshots/architecture-en.svg)
+![QuartetSplat architecture overview: shared task service and generation pipeline](assets/screenshots/architecture-en.svg)
 
 ## Processing Pipeline
 
@@ -107,7 +99,7 @@ Videos or image sets
 - WebView2 Runtime support.
 - Video export requires WebCodecs AVC support in WebView2. Animation mode remains available when encoding is unavailable, and the UI reports why export is disabled.
 - An available GPU graphics backend for Brush training; a discrete GPU is recommended.
-- COLMAP CUDA acceleration requires an NVIDIA GPU, Windows driver 580.00 or newer, and Compute Capability 7.5 or higher. OOOSplat automatically uses CPU when these requirements are not met; no manual configuration is required.
+- COLMAP CUDA acceleration requires an NVIDIA GPU, Windows driver 580.00 or newer, and Compute Capability 7.5 or higher. QuartetSplat automatically uses CPU when these requirements are not met; no manual configuration is required.
 - Enough disk space for source-media copies, input images, COLMAP data, Brush intermediate files, and the final PLY. Long videos, large image sequences, and higher quality presets can require substantial space.
 - The installer uses a per-machine installation and may require administrator privileges.
 
@@ -116,7 +108,7 @@ Videos or image sets
 > The current deliverable is an unsigned, unnotarized `.app`/`.dmg` Alpha for M1 or newer Apple Silicon Macs. Intel Macs and Universal Binaries are not supported.
 
 - Bundles native arm64 FFmpeg 8.1.2, a real standalone FFprobe, COLMAP 4.2.1 Ceres CPU CLI-only, and OOOBrush ooo-v1.2.0 CLI.
-- Users do not install Homebrew, and OOOSplat never falls back to a Homebrew or system `PATH` engine.
+- Users do not install Homebrew, and QuartetSplat never falls back to a Homebrew or system `PATH` engine.
 - COLMAP always uses CPU in this Alpha. Brush independently selects an available Metal graphics backend, and the UI explains this distinction.
 - Gatekeeper may block the unsigned Alpha on first launch. After confirming the app's source and integrity, follow [Apple's opening instructions](https://support.apple.com/en-us/102445) to use Open Anyway under System Settings → Privacy & Security. [macOS 15 and later no longer support the Control-click override](https://developer.apple.com/news/?id=saqachfa).
 
@@ -142,10 +134,10 @@ sudo apt install -y \
 
 Install a working Vulkan driver for the graphics adapter, such as the proprietary NVIDIA driver or Mesa for AMD/Intel. Bundled COLMAP uses CUDA/Caspar on compatible NVIDIA devices and CPU/Ceres otherwise; Brush selects its graphics backend independently. Fully CPU-only software Vulkan has not yet been validated end to end.
 
-After downloading the `OOOSplat-0.9.1-x64-linux` Artifact from the main-branch GitHub Actions run, install it with:
+After downloading the `QuartetSplat-1.0.0-x64-linux` Artifact from the main-branch GitHub Actions run, install it with:
 
 ```bash
-sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
+sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb
 ```
 
 The `.deb` installs only FFmpeg/FFprobe through Ubuntu's package manager; pinned COLMAP and Brush runtimes are included.
@@ -154,10 +146,10 @@ The `.deb` installs only FFmpeg/FFprobe through Ubuntu's package manager; pinned
 
 Sample media: [Download from Quark Drive](https://pan.quark.cn/s/1dde892a1324) to test or try the generation workflow.
 
-1. Once the 0.9.1 installers are released: On Windows, run `OOOSplat-0.9.1-x64-windows.exe`. On an Apple Silicon Mac, open `OOOSplat-0.9.1-arm64-macos.dmg` and drag OOOSplat into Applications. On Ubuntu 24.04, run `sudo apt install ./OOOSplat-0.9.1-x64-linux.deb`.
-2. Start OOOSplat and confirm that the bundled engine status in the top bar is healthy. Use the `EN / 中文` action in the upper-right corner to switch the interface language instantly.
+1. Once the 1.0.0 installers are released: On Windows, run `QuartetSplat-1.0.0-x64-windows.exe`. On an Apple Silicon Mac, open `QuartetSplat-1.0.0-arm64-macos.dmg` and drag QuartetSplat into Applications. On Ubuntu 24.04, run `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb`.
+2. Start QuartetSplat and confirm that the bundled engine status in the top bar is healthy. Use the `EN / 中文` action in the upper-right corner to switch the interface language instantly.
 3. Select a draft under “Task List → New Tasks,” or choose Add, then use Add files, Add folders, or drag and drop. Wait for each source's detection; choose ordinary or panorama processing inside that source if the type is uncertain. To use masks, select an input and set its background or foreground mask in the details.
-4. Choose the projects root; OOOSplat remembers the last location.
+4. Choose the projects root; QuartetSplat remembers the last location.
 5. Select the Fast, Balanced, or Detailed quality preset. Videos retain 6/8/12 FPS by default; expand More settings to adjust each clip's retained frame rate.
 6. In Hardware, confirm or change the GPU and review COLMAP acceleration and assistance availability. Enable the optional depth and normal assistance if needed, then select “Start Generation.” Each image set above 100 images requires an inline capture-order answer before starting. Choose Unordered for focus-stacked macro images.
 7. Follow the selected task's stages, progress, and logs on the left. Click any task on the right to switch details. Generated projects appear under Completed or Unfinished; completed projects offer Preview.
@@ -169,7 +161,7 @@ Sample media: [Download from Quark Drive](https://pan.quark.cn/s/1dde892a1324) t
 
 Sequential video and confirmed ordered-image matching use preset loop detection by default; valid loops are not guaranteed. Reshoots match old/new views separately, with window 10 and the preset loop policy among new ordered views. Backfill is independent of Automatic retry.
 
-New tasks refine all cameras together less often. A project can reuse the search index for the same set of images. If a wider search leaves the verified matches unchanged and the existing reconstruction is still valid, OOOSplat skips a second reconstruction. Existing tasks keep their saved policy. [SfM comparison tests](tests/sfm-speed/README.md)
+New tasks refine all cameras together less often. A project can reuse the search index for the same set of images. If a wider search leaves the verified matches unchanged and the existing reconstruction is still valid, QuartetSplat skips a second reconstruction. Existing tasks keep their saved policy. [SfM comparison tests](tests/sfm-speed/README.md)
 
 For new manually sampled runs, initial registration below 80% with a valid initial model can trigger one targeted bridge attempt in unregistered intervals. It adds at most 20% of the actual initial frame count, capped by available source frames: 360 initial frames permit at most 72 extra; 100% sampling adds none. The 30-frame minimum still applies, or every available frame for shorter sources. Default sampling retains the candidate budgets below. Interrupted older runs retain their saved rules. The 1.2× ceiling controls frame counts, not time or success probability. See [bridge rules and validation](docs/MANUAL_BRIDGE_V3.md).
 
@@ -226,24 +218,24 @@ Windows-invalid characters are removed from project names. Name collisions recei
 Application settings and the project index are stored in:
 
 ```text
-%LOCALAPPDATA%\SplatStudio\settings.json
-%LOCALAPPDATA%\SplatStudio\project-index.json
-%LOCALAPPDATA%\SplatStudio\tasks.json
-%LOCALAPPDATA%\SplatStudio\telemetry.json
+%LOCALAPPDATA%\QuartetSplat\settings.json
+%LOCALAPPDATA%\QuartetSplat\project-index.json
+%LOCALAPPDATA%\QuartetSplat\tasks.json
+%LOCALAPPDATA%\QuartetSplat\telemetry.json
 ```
 
 These are Windows paths; macOS and Linux use their local application-data directories. Unstarted drafts, UI preferences, and preview views live in local WebView storage and do not travel with project files.
 
 ## Anonymous Usage Statistics
 
-OOOSplat collects anonymous usage statistics by default to track stability and per-stage timings. Turn it off at any time under **Settings -> Privacy** in the top right; no anonymous analytics requests are sent once it is off.
+This build ships without a telemetry endpoint: no analytics requests are sent whether the toggle in **Settings -> Privacy** is on or off. The fields below describe the protocol that applies only after you configure your own endpoint in `config/telemetry-endpoint.txt` and rebuild.
 
 What is sent:
 
 | Field | Description |
 | --- | --- |
 | Install ID | A random UUID generated on first launch. No hardware serial, MAC address, or device fingerprint is read |
-| App version, OS, CPU architecture | For example `0.9.1` / `windows` / `x86_64` |
+| App version, OS, CPU architecture | For example `1.0.0` / `windows` / `x86_64` |
 | Event name | `daily_active`, `generation_started`, `generation_completed`, `generation_failed`, `pipeline_stage_completed`, `planner_evaluation`. `daily_active` is sent at most once a day, and once more on the day the app version changes |
 | Quality preset and input type | Enumerated values such as `balanced` / `video`; image inputs report `images`, and combined image and video inputs report `mixed` |
 | Stage and total durations | Milliseconds |
@@ -300,7 +292,7 @@ See the [engine development package guide](engines/README.md) for directory layo
 
 To test depth and normal assistance from source, install Python 3.11 after preparing the engines for your platform and run `npm run prepare:inference` before starting the app. You can skip this step for ordinary generation and UI development. Prepare the resources on first use or when the inference runtime is updated; continue to use `npm run tauri -- dev` for day-to-day development.
 
-To customize local development cache locations, optionally create the Git-ignored `.ooosplat-dev.local.json` (for example, `{"env":{"CARGO_HOME":"../cargo-cache"}}`). It is read only by local `npm run tauri -- dev` invocations; ordinary forks, CI, and packaging do not require it.
+To customize local development cache locations, optionally create the Git-ignored `.quartetsplat-dev.local.json` (for example, `{"env":{"CARGO_HOME":"../cargo-cache"}}`). It is read only by local `npm run tauri -- dev` invocations; ordinary forks, CI, and packaging do not require it.
 
 ### Windows Development Environment
 
@@ -329,7 +321,7 @@ npm run verify:licenses
 npm run tauri -- dev
 ```
 
-From the repository root, `./scripts/start-app-linux.sh` (or `npm run start:app:linux`) verifies the local engines and license mappings, rebuilds the release executable only when the sources changed, and starts OOOSplat.
+From the repository root, `./scripts/start-app-linux.sh` (or `npm run start:app:linux`) verifies the local engines and license mappings, rebuilds the release executable only when the sources changed, and starts QuartetSplat.
 
 Ubuntu setup restores verified COLMAP under `engines/linux/colmap/` and Brush under `engines/linux/brush/`. FFmpeg/FFprobe remain system packages. The `.deb` embeds COLMAP/Brush and does not depend on system COLMAP.
 
@@ -384,14 +376,14 @@ npm run package:windows
 The NSIS installer is written to:
 
 ```text
-dist-artifacts\OOOSplat-0.9.1-x64-windows.exe
+dist-artifacts\QuartetSplat-1.0.0-x64-windows.exe
 ```
 
 Run `npm run setup:engines` before the first build and make Python 3.11 available for packaging only. The formal build downloads and verifies the locked MoGe-2 and native inference resources, then reuses the local cache. Installed users need neither Python nor a model download. The full model alone is about 419 MB.
 
 ## CLI
 
-The repository also provides the `splatstudio` diagnostic CLI:
+The repository also provides the `quartetsplat-cli` diagnostic CLI:
 
 Each CLI `generate` call creates a new task. Standalone query, cancel and continue commands are not available; continue existing tasks through the desktop app or MCP.
 
@@ -399,27 +391,27 @@ On multi-GPU systems, use `generate ... --inspect` to list local device IDs, the
 
 ```powershell
 # Check all bundled engines
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- health
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- health
 
 # Read video metadata
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- probe "D:\Videos\orbit.mp4"
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- probe "D:\Videos\orbit.mp4"
 
 # Show the frame extraction plan without writing frames
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- plan "D:\Videos\orbit.mp4" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- plan "D:\Videos\orbit.mp4" --quality balanced
 
 # Extract frames only
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
 
 # Run the complete pipeline
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
 
 # Use the same command with a folder for an image sequence
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
 ```
 
-For development or diagnostics, use the global `--engine-dir <path>` argument or the `OOOSPLAT_ENGINE_DIR` environment variable to override the default engine directory.
+For development or diagnostics, use the global `--engine-dir <path>` argument or the `QUARTETSPLAT_ENGINE_DIR` environment variable to override the default engine directory.
 
-Linux FFmpeg/FFprobe retain their individual environment/PATH discovery. Brush defaults to managed `linux/brush/brush_app`, with no PATH fallback; explicit `OOOSPLAT_BRUSH` diagnostic overrides must support the new CLI. COLMAP is resolved only as `linux/colmap/bin/colmap` below the managed root, with no individual `OOOSPLAT_COLMAP` or PATH fallback.
+Linux FFmpeg/FFprobe retain their individual environment/PATH discovery. Brush defaults to managed `linux/brush/brush_app`, with no PATH fallback; explicit `QUARTETSPLAT_BRUSH` diagnostic overrides must support the new CLI. COLMAP is resolved only as `linux/colmap/bin/colmap` below the managed root, with no individual `QUARTETSPLAT_COLMAP` or PATH fallback.
 
 ## MCP (optional)
 
@@ -433,11 +425,11 @@ See the [MCP documentation](docs/mcp-v1.md) for connection and configuration exa
 
 ### Why is COLMAP using the CPU instead of the GPU?
 
-The Hardware section lets you choose a GPU before generating. On Windows and Ubuntu, OOOSplat enables COLMAP GPU acceleration for the selected device when the pinned CUDA runtime is healthy and NVIDIA driver 580.00 or newer and Compute Capability 7.5 or higher are confirmed. Caspar additionally requires a successful tiny BA probe; failure selects Ceres CPU without disabling otherwise available SIFT GPU acceleration. Configuration pages show detected capabilities; the running task's details and logs show its actual backend. A temporary background detection timeout does not switch an active task to CPU. macOS COLMAP uses the CPU, while Brush selects its graphics backend independently.
+The Hardware section lets you choose a GPU before generating. On Windows and Ubuntu, QuartetSplat enables COLMAP GPU acceleration for the selected device when the pinned CUDA runtime is healthy and NVIDIA driver 580.00 or newer and Compute Capability 7.5 or higher are confirmed. Caspar additionally requires a successful tiny BA probe; failure selects Ceres CPU without disabling otherwise available SIFT GPU acceleration. Configuration pages show detected capabilities; the running task's details and logs show its actual backend. A temporary background detection timeout does not switch an active task to CPU. macOS COLMAP uses the CPU, while Brush selects its graphics backend independently.
 
 New compatible ordinary-generation, reshoot and Bridge runs share BA selection: local Ceres and global Caspar require both keypoint and verified-match totals to meet the default two-million thresholds, plus a compatible GPU, cameras and constraints. ERP, mixed ERP and GPS position-prior reconstruction retain Ceres. Existing tasks retain their saved scope. Caspar-to-Ceres compatibility fallback is independent of Automatic retry; GPU execution is not a speed guarantee.
 
-### How does OOOSplat handle different GPU combinations?
+### How does QuartetSplat handle different GPU combinations?
 
 COLMAP and Brush are separate stages. The default recommendation prefers a compatible NVIDIA GPU, otherwise an available graphics adapter in priority order. You can select a different device directly; each task records its selected device and execution plan.
 
@@ -452,13 +444,13 @@ Multiple identical GPUs can be selected by system adapter order; physical identi
 
 Under the new policy, Detailed uses source training resolution rather than VRAM-based Low, Standard, or Large tiers. Ordinary and panorama budgets follow their respective rules in Quality Presets above. Being able to start training does not guarantee sufficient resources for every resolution or point count.
 
-Forced adapter selection and the AMD implicit-layer workaround are passed only to the individual `brush_app.exe` child process. OOOSplat does not modify the system environment, driver configuration, or other applications, and it does not switch Brush to D3D12. AMD-only systems do not receive the AMD implicit-layer workaround.
+Forced adapter selection and the AMD implicit-layer workaround are passed only to the individual `brush_app.exe` child process. QuartetSplat does not modify the system environment, driver configuration, or other applications, and it does not switch Brush to D3D12. AMD-only systems do not receive the AMD implicit-layer workaround.
 
-If the Brush log reports `Device Lost`, OOOSplat distinguishes it from GPU OOM and does not apply an OOM retry. Connect the computer to power, close other GPU-heavy applications, and set `brush_app.exe` to High performance under Windows Settings → System → Display → Graphics. A single lower-point-cap retry requires explicit GPU OOM, Automatic retry enabled, and trustworthy counts, as described above.
+If the Brush log reports `Device Lost`, QuartetSplat distinguishes it from GPU OOM and does not apply an OOM retry. Connect the computer to power, close other GPU-heavy applications, and set `brush_app.exe` to High performance under Windows Settings → System → Display → Graphics. A single lower-point-cap retry requires explicit GPU OOM, Automatic retry enabled, and trustworthy counts, as described above.
 
 M-series CPUs and GPUs share unified memory; the new policy does not downgrade Detailed to Low for that reason. Native-resolution training may still exceed available resources. Consult the validation records for macOS and Linux end-to-end hardware coverage of the new policy.
 
-### Why does OOOSplat warn about a low registration rate?
+### Why does QuartetSplat warn about a low registration rate?
 
 A low registration rate usually means COLMAP could not find enough continuous, overlapping viewpoints. The task still continues to Brush, but result quality may be affected. Use an orbit video with stable exposure, clear frames, continuous movement, and sufficient viewpoint overlap. Avoid fast rotation, strong reflections, large plain-color areas, and moving subjects.
 
@@ -466,7 +458,7 @@ A low registration rate usually means COLMAP could not find enough continuous, o
 
 Each project keeps source copies, input images, COLMAP data, and Brush intermediates for diagnostics and resuming. Image sequences prefer internal hard links to reduce duplicate physical copies. After confirming the result, use Delete in Task List to move the complete project to the Recycle Bin.
 
-### Can I view final.ply directly in OOOSplat?
+### Can I view final.ply directly in QuartetSplat?
 
 Yes. Select “Preview” on a completed project in the task list to open its `.ply` in the dedicated preview workspace. “Adjust” supports whole-model Transform plus rectangle, sphere, and box Gaussian selection, with non-destructive deletion, cropping, inversion, undo, and redo. Edits are saved automatically in the project; “Save edits” confirms that the current edits and view have been saved without creating a model file. Choosing a model format directly from “Export” creates or safely replaces the edited model, while the original `final.ply` remains unchanged. Reopening restores edits; projects with a trusted training camera open at the first training view by default, and other projects retain the existing compatible view. Yellow selections and undo history do not persist between sessions. “Animation” adds a 5-second reveal, an 8-second shockwave, a continuous orbit, watermarked portrait/landscape MP4 export, and offline HTML export. External standard/compressed PLY, SOG, SPZ, SPLAT, and KSPLAT files can be imported from “Completed → Import”; LCC/LCC2, Streamed SOG, 2DGS, and ordinary point-cloud PLY files are not supported.
 
@@ -514,16 +506,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ### Code
 
-OOOSplat first-party code and accompanying documentation are released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright information.
+QuartetSplat first-party code and accompanying documentation are released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for copyright information.
 
 ### Third-party Components
 
-FFmpeg / FFprobe, COLMAP, Brush, PlayCanvas, and Mediabunny remain subject to their own licenses and do not become Apache-2.0 software merely because they are distributed with OOOSplat. See [Third-party Notices](licenses/THIRD_PARTY_NOTICES.txt) and the [Engine Manifest](engines/manifest.json) for direct components, versions, sources, and license files. This list is not represented as a complete audit of transitive dependencies such as Qt, Boost, or Ceres.
+FFmpeg / FFprobe, COLMAP, Brush, PlayCanvas, and Mediabunny remain subject to their own licenses and do not become Apache-2.0 software merely because they are distributed with QuartetSplat. See [Third-party Notices](licenses/THIRD_PARTY_NOTICES.txt) and the [Engine Manifest](engines/manifest.json) for direct components, versions, sources, and license files. This list is not represented as a complete audit of transitive dependencies such as Qt, Boost, or Ceres.
 
 ### Brand
 
-Apache-2.0 does not grant permission to use the “OOOSplat” name, logo, icons, or other visual identifiers as trademarks. See the [OOOSplat Trademark Policy](TRADEMARK_POLICY.md) for truthful references, tutorials, screenshots, unmodified distribution, and modified-version naming rules.
+Apache-2.0 does not grant permission to use the “QuartetSplat” name, logo, icons, or other visual identifiers as trademarks. See the [QuartetSplat Trademark Policy](TRADEMARK_POLICY.md) for truthful references, tutorials, screenshots, unmodified distribution, and modified-version naming rules.
 
 ### Generated Models
 
-`final.ply` and other generated outputs do not automatically become subject to Apache, GPL, LGPL, or another bundled software license merely because OOOSplat was used. This statement does not determine copyright ownership or grant rights in input or third-party material; see [Generated Outputs](GENERATED_OUTPUTS.md) for the complete boundary.
+`final.ply` and other generated outputs do not automatically become subject to Apache, GPL, LGPL, or another bundled software license merely because QuartetSplat was used. This statement does not determine copyright ownership or grant rights in input or third-party material; see [Generated Outputs](GENERATED_OUTPUTS.md) for the complete boundary.

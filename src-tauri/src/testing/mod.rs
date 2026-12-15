@@ -319,7 +319,7 @@ pub fn geometry_manifest() -> Option<PathBuf> {
 /// Bundled scenarios and every production build retain the real model lock.
 pub fn verify_geometry_model_fixture(
     root: &Path,
-    resources: &ooo_splat_inference::Resources,
+    resources: &quartet_splat_inference::Resources,
 ) -> Result<()> {
     use sha2::{Digest, Sha256};
     let h = host()?;
@@ -333,7 +333,7 @@ pub fn verify_geometry_model_fixture(
     }
     let model = resources
         .models
-        .get(ooo_splat_inference::MOGE2_MODEL_ID)
+        .get(quartet_splat_inference::MOGE2_MODEL_ID)
         .ok_or_else(|| invalid("missing simulated MoGe model"))?;
     let graph = model
         .graphs
@@ -364,7 +364,7 @@ pub fn validate_path(root: &Path, path: &Path) -> Result<()> {
     safe_path(root, path).map(|_| ())
 }
 pub fn configure_context(context: &mut tauri::Context<tauri::Wry>) -> Result<()> {
-    let port = std::env::var("OOOSPLAT_E2E_CDP_PORT")
+    let port = std::env::var("QUARTETSPLAT_E2E_CDP_PORT")
         .map_err(invalid)?
         .parse::<u16>()
         .map_err(invalid)?;
@@ -372,7 +372,7 @@ pub fn configure_context(context: &mut tauri::Context<tauri::Wry>) -> Result<()>
         return Err(invalid("invalid debug port"));
     }
     let config = context.config_mut();
-    config.identifier = "studio.ooo.splat.e2e".into();
+    config.identifier = "com.quartetsplat.app.e2e".into();
     let window = config
         .app
         .windows
@@ -432,8 +432,8 @@ pub fn initialize() -> Result<()> {
         return Ok(());
     }
     let root = std::fs::canonicalize(
-        std::env::var_os("OOOSPLAT_E2E_ROOT")
-            .ok_or_else(|| invalid("OOOSPLAT_E2E_ROOT is required"))?,
+        std::env::var_os("QUARTETSPLAT_E2E_ROOT")
+            .ok_or_else(|| invalid("QUARTETSPLAT_E2E_ROOT is required"))?,
     )?;
     let root = PathBuf::from(
         root.to_string_lossy()
@@ -443,7 +443,7 @@ pub fn initialize() -> Result<()> {
     let workspace = std::fs::canonicalize(Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap())?;
     let allowed = workspace.join(".cache/e2e/runs");
     safe_path(&allowed, &root)?;
-    let token = std::env::var("OOOSPLAT_E2E_TOKEN").map_err(invalid)?;
+    let token = std::env::var("QUARTETSPLAT_E2E_TOKEN").map_err(invalid)?;
     if token.len() < 32 || std::fs::read_to_string(root.join(".owner"))? != token {
         return Err(invalid("test-root ownership mismatch"));
     }
@@ -524,7 +524,7 @@ pub fn inventory() -> Result<GpuInventory> {
             },
             duplicate_model: false,
             geometry_adapter: h.scenario.geometry_compute.then(|| {
-                ooo_splat_inference::geometry_job::AdapterBinding {
+                quartet_splat_inference::geometry_job::AdapterBinding {
                     name: format!("E2E GPU {index}"),
                     vendor_id: 0x10de,
                     device_id: 1,

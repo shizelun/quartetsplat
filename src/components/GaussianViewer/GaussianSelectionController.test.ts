@@ -25,7 +25,7 @@ vi.mock("playcanvas", () => ({
     process() {
       const hit = processorState.hits.shift();
       if (!hit) throw new Error("Missing processor hit fixture");
-      const scratch = this.component.getInstanceTexture("ooosplatScratch");
+      const scratch = this.component.getInstanceTexture("quartetsplatScratch");
       scratch.data.fill(0);
       scratch.data.set(hit);
     }
@@ -75,9 +75,9 @@ describe("GaussianSelectionController mask helpers", () => {
   it("uploads every consecutive rectangle selection to the yellow selection texture", async () => {
     const { GaussianSelectionController } = await import("./GaussianSelectionController");
     const textures = {
-      ooosplatSelected: createTexture(),
-      ooosplatDeleted: createTexture(),
-      ooosplatScratch: createTexture(),
+      quartetsplatSelected: createTexture(),
+      quartetsplatDeleted: createTexture(),
+      quartetsplatScratch: createTexture(),
     };
     const component = {
       entity: { getWorldTransform: () => ({ data: new Float32Array(16) }) },
@@ -109,10 +109,10 @@ describe("GaussianSelectionController mask helpers", () => {
     for (const hit of selections) {
       processorState.hits.push(hit);
       await controller.select(rectangle, "replace", null);
-      expect([...textures.ooosplatSelected.data]).toEqual([...hit]);
+      expect([...textures.quartetsplatSelected.data]).toEqual([...hit]);
     }
 
-    expect(textures.ooosplatSelected.unlock).toHaveBeenCalledTimes(5);
+    expect(textures.quartetsplatSelected.unlock).toHaveBeenCalledTimes(5);
     expect(requestRender).toHaveBeenCalledTimes(5);
     controller.destroy();
   });
@@ -120,9 +120,9 @@ describe("GaussianSelectionController mask helpers", () => {
   it("freezes crop hits into the deletion texture and clears yellow selection", async () => {
     const { GaussianSelectionController } = await import("./GaussianSelectionController");
     const textures = {
-      ooosplatSelected: createTexture(),
-      ooosplatDeleted: createTexture(),
-      ooosplatScratch: createTexture(),
+      quartetsplatSelected: createTexture(),
+      quartetsplatDeleted: createTexture(),
+      quartetsplatScratch: createTexture(),
     };
     const component = {
       entity: { getWorldTransform: () => ({ data: new Float32Array(16) }) },
@@ -144,14 +144,14 @@ describe("GaussianSelectionController mask helpers", () => {
     );
 
     expect([...frozen]).toEqual([0b00000111]);
-    expect([...textures.ooosplatDeleted.data]).toEqual([255, 255, 255, 0, 0, 0, 0, 0]);
-    expect([...textures.ooosplatSelected.data]).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    expect([...textures.quartetsplatDeleted.data]).toEqual([255, 255, 255, 0, 0, 0, 0, 0]);
+    expect([...textures.quartetsplatSelected.data]).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
     controller.destroy();
   });
 
   it("serializes inversion, excludes deleted points and padding, and restores after two inversions", async () => {
     const { GaussianSelectionController } = await import("./GaussianSelectionController");
-    const textures = { ooosplatSelected: createTexture(16), ooosplatDeleted: createTexture(16), ooosplatScratch: createTexture(16) };
+    const textures = { quartetsplatSelected: createTexture(16), quartetsplatDeleted: createTexture(16), quartetsplatScratch: createTexture(16) };
     const component = {
       entity: { getWorldTransform: () => ({ data: new Float32Array(16) }) },
       getInstanceTexture: (name: keyof typeof textures) => textures[name], workBufferUpdate: "auto",
@@ -164,7 +164,7 @@ describe("GaussianSelectionController mask helpers", () => {
     const second = controller.invertSelection();
     expect([...await first]).toEqual([0b11111100, 0b11]);
     expect([...await second]).toEqual([0b1, 0]);
-    expect(textures.ooosplatSelected.data[1]).toBe(0);
+    expect(textures.quartetsplatSelected.data[1]).toBe(0);
     expect(requestRender).toHaveBeenCalledTimes(3);
     controller.destroy();
   });

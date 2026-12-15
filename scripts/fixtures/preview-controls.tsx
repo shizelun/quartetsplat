@@ -11,7 +11,7 @@ import type { VideoInfo } from "../../src/types/pipeline";
 import "../../src/styles.css";
 
 const video = { fps: 30, duration: 60, totalFrames: 1800, width:1920, height:1080 } as VideoInfo;
-localStorage.setItem("ooo-splat-language", new URLSearchParams(location.search).get("locale") === "en" ? "en" : "zh-CN");
+localStorage.setItem("quartet-splat-language", new URLSearchParams(location.search).get("locale") === "en" ? "en" : "zh-CN");
 function Fixture() {
   const { t } = useI18n();
   const [ratio, setRatio] = useState<number | null>(null);

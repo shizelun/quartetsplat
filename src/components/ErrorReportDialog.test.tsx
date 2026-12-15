@@ -21,7 +21,7 @@ async function render(failureId = "failure-id") {
 function button(text: string) { return [...container.querySelectorAll("button")].find(value => value.textContent === text)!; }
 beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  localStorage.clear(); localStorage.setItem("ooo-splat-language", "zh-CN");
+  localStorage.clear(); localStorage.setItem("quartet-splat-language", "zh-CN");
   mocks.prepare.mockReset().mockResolvedValue(draft); mocks.send.mockReset().mockResolvedValue({ reportId: "report-id", accepted: true }); back.mockReset(); sent.mockReset();
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });

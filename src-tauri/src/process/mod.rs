@@ -422,7 +422,7 @@ impl ProcessManager {
 
     /// Runs a child with overrides that apply only to that process. The parent
     /// environment is never mutated, which keeps engine-specific GPU settings
-    /// from leaking into OOOSplat or other bundled tools.
+    /// from leaking into QuartetSplat or other bundled tools.
     pub async fn run_with_environment(
         &self,
         spec: ProcessSpec,
@@ -1215,7 +1215,7 @@ mod tests {
 
     #[tokio::test]
     async fn child_environment_overrides_do_not_mutate_the_parent() {
-        const KEY: &str = "OOOSPLAT_PROCESS_ENV_ISOLATION_TEST";
+        const KEY: &str = "QUARTETSPLAT_PROCESS_ENV_ISOLATION_TEST";
         let parent_value = std::env::var_os(KEY);
         let environment = vec![(OsString::from(KEY), OsString::from("child-only"))];
 

@@ -1056,10 +1056,10 @@ mod real_read_regressions {
     /// Explicit local diagnostic only. All paths come from the caller-named
     /// existing registry, and every operation is a bounded, read-only log read.
     #[tokio::test]
-    #[ignore = "requires OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY naming an existing local task registry"]
+    #[ignore = "requires QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY naming an existing local task registry"]
     async fn real_completed_task_log_pages_and_historical_readers_are_read_only() {
-        let path = std::env::var_os("OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY")
-            .expect("set OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY for explicit local verification");
+        let path = std::env::var_os("QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY")
+            .expect("set QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY for explicit local verification");
         let registry: serde_json::Value =
             serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
         let tasks = registry["tasks"].as_object().unwrap();

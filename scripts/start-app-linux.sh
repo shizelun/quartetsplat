@@ -2,7 +2,7 @@
 set -euo pipefail
 
 workspace="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-binary="$workspace/src-tauri/target/release/ooo-splat"
+binary="$workspace/src-tauri/target/release/quartet-splat"
 bundled_brush="$workspace/src-tauri/target/release/engines/linux/brush/brush_app"
 bundled_colmap="$workspace/src-tauri/target/release/engines/linux/colmap/bin/colmap"
 
@@ -63,9 +63,9 @@ if [[ "$needs_build" == true ]]; then
     exit 1
   }
 
-  echo "Building the current OOOSplat release..."
+  echo "Building the current QuartetSplat release..."
   npm run tauri -- build --no-bundle
 fi
 
-echo "Starting OOOSplat..."
+echo "Starting QuartetSplat..."
 exec "$binary"

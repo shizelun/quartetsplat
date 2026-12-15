@@ -65,17 +65,17 @@ assert(
 
 const packageJson = JSON.parse(readText("package.json"));
 assert(packageJson.license === "Apache-2.0", "package.json must declare Apache-2.0.");
-assert(packageJson.author === "ooolabdev", "package.json must identify ooolabdev as author.");
+assert(packageJson.author === "QuartetSplat Team", "package.json must identify QuartetSplat Team as author.");
 assert(
-  packageJson.repository?.url === "git+https://github.com/ooolabdev/ooosplat.git",
+  packageJson.repository?.url === "git+https://github.com/shizelun/quartetsplat.git",
   "package.json repository URL is incorrect.",
 );
 
 const cargo = readText("src-tauri/Cargo.toml");
 assert(/^license\s*=\s*"Apache-2\.0"\s*$/m.test(cargo), "Cargo.toml must declare Apache-2.0.");
-assert(/^authors\s*=\s*\["ooolabdev"\]\s*$/m.test(cargo), "Cargo.toml must identify ooolabdev as author.");
+assert(/^authors\s*=\s*\["QuartetSplat Team"\]\s*$/m.test(cargo), "Cargo.toml must identify QuartetSplat Team as author.");
 assert(
-  /^repository\s*=\s*"https:\/\/github\.com\/ooolabdev\/ooosplat"\s*$/m.test(cargo),
+  /^repository\s*=\s*"https:\/\/github\.com\/shizelun\/quartetsplat"\s*$/m.test(cargo),
   "Cargo.toml repository URL is incorrect.",
 );
 
@@ -166,7 +166,7 @@ assert(inferenceLock.model.provenance.length === 3 && inferenceLock.model.proven
 for (const marker of ["MoGe-2", "ONNX Runtime 1.24.4", "WebGPU EP 0.6.0", "engines/inference-runtime.json", "engines/inference/bundle/licenses/"]) {
   assertContains(thirdParty, marker, "THIRD_PARTY_NOTICES.txt");
 }
-assert(!thirdParty.includes("OOOSplat 0.2.0"), "Third-party notices still contain the obsolete 0.2.0 heading.");
+assert(!thirdParty.includes("QuartetSplat 0.2.0"), "Third-party notices still contain the obsolete 0.2.0 heading.");
 assert(!existsSync(workspacePath("licenses/FFmpeg-LICENSE.txt")), "The obsolete LGPLv3 FFmpeg-LICENSE.txt file must not exist.");
 
 for (const engine of manifest.engines) {
@@ -328,5 +328,5 @@ for (const term of [
 }
 
 console.log(
-  "Verified OOOSplat license metadata, Windows/Linux/macOS engine notices, PlayCanvas preview notices, and Mediabunny video export notices.",
+  "Verified QuartetSplat license metadata, Windows/Linux/macOS engine notices, PlayCanvas preview notices, and Mediabunny video export notices.",
 );

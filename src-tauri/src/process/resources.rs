@@ -238,7 +238,7 @@ mod tests {
 
     #[tokio::test]
     async fn query_timeout_and_failed_start_are_unavailable() {
-        let missing = tokio::process::Command::new("ooosplat-missing-nvidia-smi-test");
+        let missing = tokio::process::Command::new("quartetsplat-missing-nvidia-smi-test");
         assert!(collect_gpu_output(missing, Duration::from_millis(10))
             .await
             .is_none());

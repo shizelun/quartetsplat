@@ -225,5 +225,5 @@ pub fn run_app() {
             diagnostics::send_error_report,
         ])
         .run(context)
-        .expect("failed to run OOOSplat");
+        .expect("failed to run QuartetSplat");
 }

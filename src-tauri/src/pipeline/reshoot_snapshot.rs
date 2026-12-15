@@ -720,7 +720,7 @@ fn snapshot_content_identity(
 
 fn coordinate_frame_identity(assets: &[SnapshotAsset]) -> String {
     let mut hash = Sha256::new();
-    hash.update(b"ooosplat-reshoot-coordinate-frame-v1");
+    hash.update(b"quartetsplat-reshoot-coordinate-frame-v1");
     for asset in assets
         .iter()
         .filter(|asset| asset.role == SnapshotAssetRole::SparseModel)

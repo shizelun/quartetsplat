@@ -30,7 +30,7 @@ fn manifest() -> Manifest {
 fn release(version: &str) -> serde_json::Value {
     json!({ "version": version, "publishedAt": "2026-10-11T08:00:00Z",
         "notes": { "zh-CN": ["更新"], "en": ["Update"] },
-        "downloads": { "github": format!("https://github.com/ooolabdev/ooosplat/releases/tag/{version}"),
+        "downloads": { "github": format!("https://github.com/example/splat-app/releases/tag/{version}"),
             "quark": "https://pan.quark.cn/s/abc123", "quarkCode": "1234" }
     })
 }
@@ -95,32 +95,32 @@ fn numeric_versions_stable_releases_platforms_and_build_metadata() {
 
 #[test]
 fn trusted_links_https_and_three_redirect_limit() {
-    for url in [
-        "https://ooolab.cn/updates/latest.json",
-        "https://www.ooolab.cn/updates/latest.json",
-    ] {
-        assert!(allowed_manifest_redirect(&Url::parse(url).unwrap(), 3));
-        assert!(!allowed_manifest_redirect(&Url::parse(url).unwrap(), 4));
+    for url in ["https://example.com/updates/latest.json"] {
+        assert!(allowed_manifest_redirect(&Url::parse(url).unwrap(), 3, "example.com"));
+        assert!(!allowed_manifest_redirect(&Url::parse(url).unwrap(), 4, "example.com"));
     }
     for url in [
-        "http://ooolab.cn/updates/latest.json",
-        "https://ooolab.cn.evil.test/x",
-        "https://name:password@ooolab.cn/x",
-        "https://ooolab.cn:8443/x",
+        "http://example.com/updates/latest.json",
+        "https://example.com.evil.test/x",
+        "https://name:password@example.com/x",
+        "https://example.com:8443/x",
     ] {
-        assert!(!allowed_manifest_url(&Url::parse(url).unwrap()));
+        assert!(!allowed_manifest_url(&Url::parse(url).unwrap(), "example.com"));
     }
+    assert!(!allowed_manifest_url(
+        &Url::parse("https://example.com/x").unwrap(),
+        ""
+    ));
     for url in [
-        "https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1",
-        "https://github.com/ooolabdev/ooosplat/releases/download/0.6.1/OOOSplat.exe",
+        "https://github.com/example/splat-app/releases/tag/0.6.1",
+        "https://github.com/example/splat-app/releases/download/0.6.1/SplatApp.exe",
     ] {
         assert!(allowed_download_url(url, false));
     }
     for url in [
-        "https://github.com/another/ooosplat/releases/tag/0.6.1",
-        "https://github.com/ooolabdev/ooosplat/issues/1",
-        "http://github.com/ooolabdev/ooosplat/releases/tag/0.6.1",
-        "https://user:pass@github.com/ooolabdev/ooosplat/releases/tag/0.6.1",
+        "https://github.com/example/splat-app/issues/1",
+        "http://github.com/example/splat-app/releases/tag/0.6.1",
+        "https://user:pass@github.com/example/splat-app/releases/tag/0.6.1",
     ] {
         assert!(!allowed_download_url(url, false));
     }

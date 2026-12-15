@@ -104,7 +104,7 @@ jobs:
 
       - name: Frontend and license checks
         run: |
-          npm run verify:telemetry:release
+          npm run verify:telemetry
           npm test
           npm run test:engine-scripts
           npm run test:inference-bundle
@@ -132,8 +132,8 @@ jobs:
           archive="$GITHUB_WORKSPACE/dist-engines/$archive_name"
           test -f "$archive"
           {
-            echo "OOOSPLAT_ENGINE_BUILD_VERIFY=1"
-            echo "OOOSPLAT_MACOS_ENGINE_ARCHIVE=$archive"
+            echo "QUARTETSPLAT_ENGINE_BUILD_VERIFY=1"
+            echo "QUARTETSPLAT_MACOS_ENGINE_ARCHIVE=$archive"
           } >> "$GITHUB_ENV"
 
       - name: Rust formatting
@@ -161,7 +161,7 @@ jobs:
 
       - name: Verify native focal calibration on prepared RGB and masked PNG
         env:
-          OOOSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/macos/arm64/colmap/bin/colmap
+          QUARTETSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/macos/arm64/colmap/bin/colmap
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib native_prepared_png_focal_without_camera_override -- --ignored
 
       - name: Rust clippy
@@ -169,8 +169,8 @@ jobs:
 
       - name: Inference worker tests and Clippy
         run: |
-          cargo test --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker
-          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker --all-targets -- -D warnings
+          cargo test --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker
+          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker --all-targets -- -D warnings
 
       - name: Cache locked inference downloads
         if: github.event_name != 'pull_request'
@@ -206,14 +206,14 @@ jobs:
           test -s "$colmap_root/lib/colmap/vocab_tree_faiss_flickr100K_words256K.bin"
           test -s "$colmap_root/BUILD-INFO.json"
           test -s "$colmap_root/BUNDLED-COMPONENTS.json"
-          python scripts/inference-bundle.py smoke --pack "$app/Contents/Resources/engines/inference/bundle" --cli "$app/Contents/MacOS/splatstudio"
+          python scripts/inference-bundle.py smoke --pack "$app/Contents/Resources/engines/inference/bundle" --cli "$app/Contents/MacOS/quartetsplat-cli"
           hdiutil verify "$dmg"
           mount="$(mktemp -d)"
           trap 'hdiutil detach "$mount" >/dev/null 2>&1 || true; rmdir "$mount"' EXIT
           # The freshly built DMG embeds our repository's Apache-2.0 license.
           # Accept that license for this read-only CI inspection without a GUI prompt.
           hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg" <<< 'Y'
-          python scripts/inference-bundle.py verify --pack "$mount/OOOSplat.app/Contents/Resources/engines/inference/bundle"
+          python scripts/inference-bundle.py verify --pack "$mount/QuartetSplat.app/Contents/Resources/engines/inference/bundle"
 
       - name: Record packaged inference smoke evidence
         if: github.event_name != 'pull_request' && always()
@@ -233,8 +233,8 @@ jobs:
           app="$(find src-tauri/target/release/bundle/macos -maxdepth 1 -name '*.app' -print -quit)"
           dmg="$(find src-tauri/target/release/bundle/dmg -maxdepth 1 -name '*.dmg' -print -quit)"
           version="${{ steps.package.outputs.version }}"
-          app_archive="OOOSplat-${version}-arm64-macos.app.zip"
-          dmg_name="OOOSplat-${version}-arm64-macos.dmg"
+          app_archive="QuartetSplat-${version}-arm64-macos.app.zip"
+          dmg_name="QuartetSplat-${version}-arm64-macos.dmg"
           mkdir -p dist-artifacts
           ditto -c -k --sequesterRsrc --keepParent "$app" "dist-artifacts/$app_archive"
           cp "$dmg" "dist-artifacts/$dmg_name"
@@ -244,7 +244,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: OOOSplat-${{ steps.package.outputs.version }}-arm64-macos
+          name: QuartetSplat-${{ steps.package.outputs.version }}-arm64-macos
           path: dist-artifacts/
           if-no-files-found: error
           retention-days: 14

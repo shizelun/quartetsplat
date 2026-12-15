@@ -41,7 +41,7 @@ async function render(value: RuntimeSnapshot | null, running = true) {
 beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
   localStorage.clear();
-  localStorage.setItem("ooo-splat-language", "zh-CN");
+  localStorage.setItem("quartet-splat-language", "zh-CN");
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -55,7 +55,7 @@ afterEach(async () => {
 
 describe("runtime panel", () => {
   it.each(['zh-CN', 'en'])('does not retain the finishing monitor after a durable completion (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     const value = { ...snapshot(), phase: 'finishing', training: { ...snapshot().training!, iteration: 100 } };
     const show = async (status: string) => act(async () => root.render(<LanguageProvider><TaskProgress status={status} stage={status === 'completed' ? 'completed' : 'trainingSplats'} progress={100} runtime={value} logs={[{ key: 'published', text: '已发布 200 个 Splat', source: 'system' }]} /></LanguageProvider>));
     await show('running');

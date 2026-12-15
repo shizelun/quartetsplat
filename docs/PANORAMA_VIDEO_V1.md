@@ -19,7 +19,7 @@
 CLI 示例（指定诊断目录时不会登记到应用列表，也不发送埋点）：
 
 ```powershell
-cargo run --manifest-path src-tauri/Cargo.toml --bin splatstudio -- generate "D:/video/stitched-360.mp4" --projects-root "D:/diagnostic-projects" --quality fast --video-projection equirectangular
+cargo run --manifest-path src-tauri/Cargo.toml --bin quartetsplat-cli -- generate "D:/video/stitched-360.mp4" --projects-root "D:/diagnostic-projects" --quality fast --video-projection equirectangular
 ```
 
 `--video-projection` 支持 `auto / perspective / equirectangular`。普通视频流程、已有项目检查点和普通补拍不变。全景项目首版暂不开放高清补拍。
@@ -64,7 +64,7 @@ cargo run --manifest-path src-tauri/Cargo.toml --bin splatstudio -- generate "D:
 
 ```powershell
 node scripts/test-panorama-runtime.mjs "E:/GaussianSplatting/test/Ballintoy/Input"
-$env:OOOSPLAT_PANORAMA_TEST_PROJECT="E:/path/to/completed/diagnostic-project"
+$env:QUARTETSPLAT_PANORAMA_TEST_PROJECT="E:/path/to/completed/diagnostic-project"
 cargo test --manifest-path src-tauri/Cargo.toml --lib bundled_panorama_cancel_and_resume -- --ignored --nocapture
 node scripts/render-panorama-result.mjs "E:/path/to/completed/diagnostic-project"
 ```
@@ -94,7 +94,7 @@ node scripts/render-panorama-result.mjs "E:/path/to/completed/diagnostic-project
 - 仅对明确完成的图片计数计算特征提取进度。匹配索引、顺序匹配、闭环及局部批次只报告对应子步骤；重建注册图像数不代表重建完成率，反复 BA 或注册尝试不累加成已注册图像。未知阶段进度显示“处理中”。
 - 总进度仍采用后端估算值，但界面仅显示百分比；单次执行中不倒退，成功完成前最多显示 99.9%。六面准备及校验仍使用 60%–66%，Brush 使用 66%–98%；“Splat 训练”节点统一按完整 60%–98% 换算，不因准备结束先变为 100% 再归零。
 - 活动任务的监控容器保持稳定；没有当前进程快照时显示准备说明与占位值，不回填旧 PID、六面计数或训练 ETA。只有实际 Brush 迭代作为训练步数。
-- 新增真实完整生成验收入口：`OOOSPLAT_PANORAMA_VIDEO` 指向现有标准 ERP MP4，执行 `cargo test --manifest-path src-tauri/Cargo.toml --lib bundled_panorama_progress_full_pipeline -- --ignored --nocapture`。测试使用独立本地缓存项目，不登记到应用、不发送统计、不改写原项目；真实事件和结果摘要保存于 `.cache/panorama-v1/progress-e2e-{events,result}.json`，生成结果保留在该目录的独立临时项目中。
+- 新增真实完整生成验收入口：`QUARTETSPLAT_PANORAMA_VIDEO` 指向现有标准 ERP MP4，执行 `cargo test --manifest-path src-tauri/Cargo.toml --lib bundled_panorama_progress_full_pipeline -- --ignored --nocapture`。测试使用独立本地缓存项目，不登记到应用、不发送统计、不改写原项目；真实事件和结果摘要保存于 `.cache/panorama-v1/progress-e2e-{events,result}.json`，生成结果保留在该目录的独立临时项目中。
 
 - 实测完整新建任务（不是复用 SfM）：现有 3840×1920、14.38 秒 ERP MP4，Fast，86/86 原始画面注册，16,757 个稀疏点，516 张六面图，8,000 步，240,002 个 Gaussian，56,642,087 字节 PLY，约 342.95 秒。原素材、原项目及最终模型未被改写。
 - 隔离 Edge 用实际组件、样式和该任务的 2,464 条原生事件分别回放中英文界面，监控容器重建、训练节点名称错误、提前显示 100% 均为零。回放脚本、截图和机器可读结果在 `.cache/panorama-v1/progress-ui/`；它不是 Windows 原生 WebView2 人工目视验收。

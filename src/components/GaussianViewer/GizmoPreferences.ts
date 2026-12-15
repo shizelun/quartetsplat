@@ -1,5 +1,5 @@
 export type GizmoMode = "off" | "translate" | "rotate";
-const STORAGE_KEY = "ooo-splat-gizmo-mode-v1";
+const STORAGE_KEY = "quartet-splat-gizmo-mode-v1";
 
 export function readGizmoMode(): GizmoMode {
   try {

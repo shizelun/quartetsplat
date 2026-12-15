@@ -78,7 +78,7 @@
     }
   },
   "worker": {
-    "path": "runtime/ooo-splat-inference-webgpu.exe",
+    "path": "runtime/quartet-splat-inference-webgpu.exe",
     "sha256": "f0874e1e2dae3dd39dddc2b456302368a0151da1801bb1dee6576dcf1d19e835"
   }
 }

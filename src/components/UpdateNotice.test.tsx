@@ -10,7 +10,7 @@ vi.mock("../lib/updates", () => ({ copyUpdateText: mocks.copy }));
 const release: UpdateRelease = {
   version: "0.6.1", publishedAt: "2026-10-11T08:00:00Z",
   notes: { "zh-CN": ["更新提醒", "<script>unsafe()</script>"], en: ["New version notifications"] },
-  downloads: { github: "https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1", quark: "https://pan.quark.cn/s/abc123", quarkCode: "1234" },
+  downloads: { github: "https://github.com/shizelun/quartetsplat/releases/tag/0.6.1", quark: "https://pan.quark.cn/s/abc123", quarkCode: "1234" },
 };
 
 describe("UpdateNoticeDialog", () => {
@@ -19,7 +19,7 @@ describe("UpdateNoticeDialog", () => {
   const onClose = vi.fn();
   beforeEach(() => {
     (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-    localStorage.setItem("ooo-splat-language", "zh-CN");
+    localStorage.setItem("quartet-splat-language", "zh-CN");
     mocks.copy.mockReset().mockResolvedValue(undefined);
     onClose.mockClear();
     container = document.createElement("div"); document.body.appendChild(container); root = createRoot(container);
@@ -45,7 +45,7 @@ describe("UpdateNoticeDialog", () => {
   });
 
   it("uses English and hides unconfigured Quark controls", async () => {
-    localStorage.setItem("ooo-splat-language", "en");
+    localStorage.setItem("quartet-splat-language", "en");
     await render({ ...release, downloads: { ...release.downloads, quark: null, quarkCode: null } });
     expect(container.textContent).toContain("New version notifications");
     expect(container.textContent).toContain("Copy GitHub link");

@@ -20,9 +20,9 @@ describe("previewAssetUrl", () => {
   });
 
   it("resolves an imported model identity without treating it as an absolute URL", () => {
-    const resolved = previewAssetUrl("ooosplat-import-session.ply", "retry", "1");
+    const resolved = previewAssetUrl("quartetsplat-import-session.ply", "retry", "1");
     const url = new URL(resolved);
-    expect(url.pathname).toMatch(/\/ooosplat-import-session\.ply$/);
+    expect(url.pathname).toMatch(/\/quartetsplat-import-session\.ply$/);
     expect(url.searchParams.get("retry")).toBe("1");
   });
 });

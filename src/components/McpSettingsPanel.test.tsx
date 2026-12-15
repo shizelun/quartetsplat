@@ -13,7 +13,7 @@ let root: Root, container: HTMLDivElement;
 const button = (text: string) => [...container.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === text)!;
 beforeEach(async () => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  window.localStorage.setItem('ooo-splat-language', 'zh-CN');
+  window.localStorage.setItem('quartet-splat-language', 'zh-CN');
   (window as typeof window & { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {};
   vi.resetAllMocks();
   mocks.get.mockResolvedValue({ settings, listening: true, address: 'http://127.0.0.1:39911/mcp', defaultInputRoot, error: null });
@@ -29,9 +29,9 @@ afterEach(async () => {
 describe('token-free MCP settings', () => {
   it('copies a URL-only client configuration and a directly usable Codex TOML block', async () => {
     await act(async () => button('复制客户端配置').click());
-    expect(JSON.parse(mocks.copy.mock.calls.at(-1)![0])).toEqual({ mcpServers: { ooosplat: { url: 'http://127.0.0.1:39911/mcp' } } });
+    expect(JSON.parse(mocks.copy.mock.calls.at(-1)![0])).toEqual({ mcpServers: { quartetsplat: { url: 'http://127.0.0.1:39911/mcp' } } });
     await act(async () => button('复制 Codex 配置').click());
-    expect(mocks.copy).toHaveBeenLastCalledWith('[mcp_servers.ooosplat]\nurl = "http://127.0.0.1:39911/mcp"\n');
+    expect(mocks.copy).toHaveBeenLastCalledWith('[mcp_servers.quartetsplat]\nurl = "http://127.0.0.1:39911/mcp"\n');
     expect(container.textContent).not.toContain('Bearer');
     expect(container.textContent).not.toContain('token');
   });
@@ -42,7 +42,7 @@ describe('token-free MCP settings', () => {
     await act(async () => toggle().click());
     expect(toggle().getAttribute('aria-checked')).toBe('true');
     await act(async () => button('复制 Codex 配置').click());
-    expect(mocks.copy).toHaveBeenLastCalledWith('[mcp_servers.ooosplat]\nurl = "http://127.0.0.1:39911/mcp"\n');
+    expect(mocks.copy).toHaveBeenLastCalledWith('[mcp_servers.quartetsplat]\nurl = "http://127.0.0.1:39911/mcp"\n');
   });
 
   it('shows the automatic default directory separately and does not persist it as an extra authorization', async () => {

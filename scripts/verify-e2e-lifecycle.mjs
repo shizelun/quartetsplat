@@ -45,10 +45,10 @@ if(mode==='checks'){
   await run('e2e-types',process.execPath,['node_modules/typescript/bin/tsc','-p','tests/e2e/tsconfig.json']);
   for(const features of [[],['--features','e2e']])await run(features.length?'rust-e2e':'rust-ordinary','cargo',['test','--manifest-path','src-tauri/Cargo.toml','--all-targets',...features]);
   await npm('frontend-build','build');
-  await run('ordinary-binaries','cargo',['build','--manifest-path','src-tauri/Cargo.toml','--bin','ooo-splat','--bin','splatstudio']);
-  await run('e2e-binaries','cargo',['build','--manifest-path','src-tauri/Cargo.toml','--features','e2e','--bin','ooo-splat-e2e','--bin','splatstudio-e2e'],{TAURI_CONFIG:await readFile('src-tauri/tauri.e2e.conf.json','utf8')});
+  await run('ordinary-binaries','cargo',['build','--manifest-path','src-tauri/Cargo.toml','--bin','quartet-splat','--bin','quartetsplat-cli']);
+  await run('e2e-binaries','cargo',['build','--manifest-path','src-tauri/Cargo.toml','--features','e2e','--bin','quartet-splat-e2e','--bin','quartetsplat-cli-e2e'],{TAURI_CONFIG:await readFile('src-tauri/tauri.e2e.conf.json','utf8')});
   await run('rustfmt','cargo',['fmt','--manifest-path','src-tauri/Cargo.toml','--check']);
-  await run('diff-whitespace','git',['-c','safe.directory=E:/Project/OOOSplat','diff','--check']);
+  await run('diff-whitespace','git',['-c','safe.directory=E:/Project/QuartetSplat','diff','--check']);
   await npm('docs','verify:docs');
   for(const features of [[],['--features','e2e']])await run(features.length?'clippy-e2e':'clippy-ordinary','cargo',['clippy','--manifest-path','src-tauri/Cargo.toml','--all-targets',...features,'--','-D','warnings']);
 }else{
@@ -64,7 +64,7 @@ if(mode==='checks'){
       async function evidence(suites,parents=[]){for(const suite of suites??[]){const titles=[...parents,suite.title];for(const spec of suite.specs??[])for(const test of spec.tests??[]){const attempts=[];for(const attempt of test.results??[]){const attachment=attempt.attachments?.find(a=>a.name==='actual-execution');let snapshot;try{snapshot=JSON.parse(attachment.path?await readFile(attachment.path,'utf8'):Buffer.from(attachment.body,'base64').toString('utf8'));}catch{}attempts.push({status:attempt.status,durationMs:attempt.duration,errors:attempt.errors,evidenceRoot:snapshot?.root,tasks:snapshot?.tasks?.map(t=>({taskId:t.task_id,runId:t.run_id,status:t.status,error:t.error})),attachments:attempt.attachments});}outcomes.push({title:[...titles,spec.title].join(' > '),file:spec.file,line:spec.line,status:test.status,expectedStatus:test.expectedStatus,attempts});}await evidence(suite.suites,titles);}}
       await evidence(json.suites);await writeFile(path.join(root,`native-${round}-cases.json`),JSON.stringify(outcomes,null,2));
     }catch(error){result.reportError=String(error);result.green=false;}
-    result.binarySha256=hash(await readFile('src-tauri/target/debug/ooo-splat-e2e.exe'));await record();console.log(JSON.stringify({round,runId,stats:result.stats,green:result.green}));
+    result.binarySha256=hash(await readFile('src-tauri/target/debug/quartet-splat-e2e.exe'));await record();console.log(JSON.stringify({round,runId,stats:result.stats,green:result.green}));
   }
 }
 await record();console.log(`Evidence: ${root}`);

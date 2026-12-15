@@ -13,6 +13,7 @@ export function UpdateSettingsRow({ result, busy, failed, cooldownSeconds, onChe
 }) {
   const { t } = useI18n();
   const status = busy ? t("update.noticeChecking") : failed ? t("update.noticeFailed")
+    : result?.status === "disabled" ? t("update.disabled")
     : result?.status === "platformUnavailable" ? t("update.platformUnavailable")
     : result?.status === "upToDate" ? t("update.upToDate")
     : result?.status === "updateAvailable" ? t("update.availableVersion", { version: result.release?.version ?? "" })
@@ -91,7 +92,7 @@ export function UpdateNoticeDialog({ currentVersion, release, onClose }: {
     <section ref={dialog} className="update-notice-dialog" role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} onKeyDown={trapFocus}>
       <header className="settings-heading">
         <span className="settings-symbol"><BellDot size={20} /></span>
-        <div><small>OOOSplat</small><h2 id={titleId}>{t("update.found")}</h2></div>
+        <div><small>QuartetSplat</small><h2 id={titleId}>{t("update.found")}</h2></div>
         <button type="button" aria-label={t("common.close")} onClick={onClose}><X size={18} /></button>
       </header>
       <div className="update-notice-body">

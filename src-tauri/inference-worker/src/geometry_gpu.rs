@@ -98,7 +98,7 @@ impl Gpu {
             return Err(Fallback::IncompatibleLimits.into());
         }
         let (device, queue) = pollster::block_on(adapter.request_device(&w::DeviceDescriptor {
-            label: Some("OOOSplat geometry compute"),
+            label: Some("QuartetSplat geometry compute"),
             required_limits: limits,
             memory_hints: w::MemoryHints::MemoryUsage,
             ..Default::default()

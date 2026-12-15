@@ -15,7 +15,7 @@ use crate::{
     },
     reconstruction::geometry::{self, Calibration, View},
 };
-use ooo_splat_inference::{
+use quartet_splat_inference::{
     self as inference, geometry_core as core,
     geometry_job::{self as job, AdapterBinding, Fallback, Operation, Output},
 };
@@ -974,10 +974,10 @@ mod tests {
     #[test]
     #[ignore = "read-only source project and explicit isolated benchmark directory required"]
     fn prepare_native_geometry_benchmark() {
-        let source = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_SOURCE").unwrap());
-        let root = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
+        let source = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_SOURCE").unwrap());
+        let root = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
         let adapter: AdapterBinding =
-            serde_json::from_str(&std::env::var("OOOSPLAT_GEOMETRY_GPU_TEST_ADAPTER").unwrap())
+            serde_json::from_str(&std::env::var("QUARTETSPLAT_GEOMETRY_GPU_TEST_ADAPTER").unwrap())
                 .unwrap();
         let state: serde_json::Value =
             serde_json::from_slice(&std::fs::read(source.join("state.json")).unwrap()).unwrap();
@@ -990,7 +990,7 @@ mod tests {
         let model =
             crate::reconstruction::direct_input::read_model(&dataset.join("sparse/0")).unwrap();
         let views = geometry::views(&model).unwrap();
-        let replay_erp = std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_ERP_VOTES_ONLY").is_some();
+        let replay_erp = std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_ERP_VOTES_ONLY").is_some();
         let cal: BTreeMap<String, Calibration> = if replay_erp {
             let token = tokio_util::sync::CancellationToken::new();
             let source = geometry::erp::Source {
@@ -1107,9 +1107,9 @@ mod tests {
     fn verify_native_geometry_masks_and_filtered_ply() {
         use crate::reconstruction::splat_transform::geometry_culling;
         use std::io::Read;
-        let root = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
+        let root = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
         let source = root.join("raw.ply");
-        let gpu_job = std::env::var("OOOSPLAT_GEOMETRY_FILTER_GPU_JOB")
+        let gpu_job = std::env::var("QUARTETSPLAT_GEOMETRY_FILTER_GPU_JOB")
             .ok()
             .map(|n| n.parse::<u32>().unwrap())
             .unwrap_or(4);

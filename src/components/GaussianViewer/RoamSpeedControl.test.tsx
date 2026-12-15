@@ -9,7 +9,7 @@ import { readRoamSpeed, saveRoamSpeed } from "./RoamPreferences";
 let container: HTMLDivElement, root: Root;
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.clear(); localStorage.setItem("ooo-splat-language", "zh-CN");
+  localStorage.clear(); localStorage.setItem("quartet-splat-language", "zh-CN");
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); localStorage.clear(); });
@@ -43,7 +43,7 @@ it("keeps focus for keyboard adjustments and returns it only on Enter", async ()
   expect(onFocusCanvas).toHaveBeenCalledOnce();
 });
 it("disables orthographic/busy controls and provides the confirmed English label", async () => {
-  localStorage.setItem("ooo-splat-language", "en");
+  localStorage.setItem("quartet-splat-language", "en");
   const { slider, onFocusCanvas } = await render(true);
   expect(slider.disabled).toBe(true); expect(container.textContent).toContain("Movement speed");
   await act(async () => slider.dispatchEvent(new MouseEvent("pointerup", { bubbles: true, button: 0 })));
@@ -53,7 +53,7 @@ it("persists only valid local preferences and safely falls back for old/broken r
   expect(readRoamSpeed()).toBe(1);
   for (const value of [.1, 1, 3, 2.4, 4, 4.9, 5]) { saveRoamSpeed(value); expect(readRoamSpeed()).toBe(value); }
   for (const value of [null, "2", -1, 0, 5.1, 1.25, "broken"]) {
-    localStorage.setItem("ooo-splat-roam-speed-v1", value === "broken" ? value : JSON.stringify(value));
+    localStorage.setItem("quartet-splat-roam-speed-v1", value === "broken" ? value : JSON.stringify(value));
     expect(readRoamSpeed()).toBe(1);
   }
   saveRoamSpeed(2); saveRoamSpeed(Infinity); expect(readRoamSpeed()).toBe(2);

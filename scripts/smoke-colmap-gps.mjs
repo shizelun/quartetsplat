@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { workspace } from './colmap-runtime.mjs';
 
 const binary = path.resolve(process.argv[2]);
-const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ooosplat-gps-probe-'));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'quartetsplat-gps-probe-'));
 const fixture = JSON.parse(fs.readFileSync(path.join(workspace, 'scripts/fixtures/colmap-image-io.json'), 'utf8'));
 const centers = [[-2,-1,.1],[-1,1,-.2],[1,2,.3],[2,0,-.1],[1,-2,.2],[-1,-2,-.3]];
 const points = Array.from({length: 180}, (_, i) => [(i % 15 - 7) * .24, (Math.floor(i/15) - 5) * .22, 5 + (i % 7) * .3]);

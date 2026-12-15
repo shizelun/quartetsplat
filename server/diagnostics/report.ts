@@ -1,5 +1,5 @@
 // Independent diagnostic handler mounted at the existing POST /api/telemetry/event.
-// Route X-OOOSplat-Report: diagnostic-v1 here before anonymous telemetry validation.
+// Route X-QuartetSplat-Report: diagnostic-v1 here before anonymous telemetry validation.
 import { createHmac } from "node:crypto";
 
 export const MAX_REPORT_BYTES = 128 * 1024;
@@ -84,7 +84,7 @@ export function createDiagnosticReportHandler(database: ReportDatabase, allow: (
   return async (request: Request, trustedAddress: string): Promise<Response> => {
     if (request.method !== "POST") return response(405, { error: "method_not_allowed" });
     if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return response(415, { error: "json_required" });
-    if (request.headers.get("x-ooosplat-report") !== "diagnostic-v1") return response(400, { error: "diagnostic_type_required" });
+    if (request.headers.get("x-quartetsplat-report") !== "diagnostic-v1") return response(400, { error: "diagnostic_type_required" });
     if (!await allow(trustedAddress)) return response(429, { error: "rate_limited" });
     if (Number(request.headers.get("content-length")) > MAX_REPORT_BYTES) return response(413, { error: "too_large" });
     let report: ReturnType<typeof validateDiagnosticReport>;
@@ -92,7 +92,7 @@ export function createDiagnosticReportHandler(database: ReportDatabase, allow: (
     catch (error) { return response(error instanceof RangeError ? 413 : 400, { error: "invalid_report" }); }
     try {
       await database.query(
-        "INSERT INTO ooosplat_error_reports (report_id, event_timestamp, app_version, failure_stage, engine, error_code, report) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT (report_id) DO NOTHING",
+        "INSERT INTO quartetsplat_error_reports (report_id, event_timestamp, app_version, failure_stage, engine, error_code, report) VALUES ($1,$2,$3,$4,$5,$6,$7::jsonb) ON CONFLICT (report_id) DO NOTHING",
         [report.reportId, report.timestamp, report.appVersion, report.stage, report.engine, report.errorCode, JSON.stringify(report)],
       );
       return response(200, { accepted: true, reportId: report.reportId });

@@ -24,7 +24,7 @@ describe("preview view persistence", () => {
 
   it("ignores malformed, nonfinite, and incompatible saved state without breaking controls", () => {
     for (const value of ["broken", JSON.stringify({ version: 2, state: view }), JSON.stringify({ version: 1, state: { ...view, distance: -1 } })]) {
-      localStorage.setItem("ooo-splat-preview-view-v1:first", value);
+      localStorage.setItem("quartet-splat-preview-view-v1:first", value);
       expect(readPreviewView("first")).toBeNull();
     }
     expect(savePreviewView("invalid", { ...view, target: [NaN, 2, 3] })).toBe(false);

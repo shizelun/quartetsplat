@@ -339,8 +339,8 @@ pub(super) mod tests {
                 "--ignored",
                 "--nocapture",
             ])
-            .env("OOOSPLAT_SQLITE_RECOVERY_TEST_PATH", path)
-            .env("OOOSPLAT_SQLITE_RECOVERY_TEST_MODE", mode)
+            .env("QUARTETSPLAT_SQLITE_RECOVERY_TEST_PATH", path)
+            .env("QUARTETSPLAT_SQLITE_RECOVERY_TEST_MODE", mode)
             .status()
             .unwrap();
         assert_eq!(status.code(), Some(77));
@@ -350,8 +350,8 @@ pub(super) mod tests {
     #[ignore = "isolated SQLite crash fixture, invoked by its parent test"]
     fn crashed_writer_child() {
         let path =
-            std::env::var_os("OOOSPLAT_SQLITE_RECOVERY_TEST_PATH").expect("isolated fixture path");
-        let mode = std::env::var("OOOSPLAT_SQLITE_RECOVERY_TEST_MODE").unwrap();
+            std::env::var_os("QUARTETSPLAT_SQLITE_RECOVERY_TEST_PATH").expect("isolated fixture path");
+        let mode = std::env::var("QUARTETSPLAT_SQLITE_RECOVERY_TEST_MODE").unwrap();
         let db = Connection::open(path).unwrap();
         if mode == "layout" {
             db.execute_batch(

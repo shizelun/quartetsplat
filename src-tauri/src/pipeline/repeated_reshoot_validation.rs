@@ -230,12 +230,12 @@ async fn repeated_reshoot_snapshot_requires_alpha_masks_for_historical_batches()
 }
 
 #[tokio::test]
-#[ignore = "Set OOOSPLAT_REPEATED_RESHOOT_PROJECT to a registered completed Reshoot V2 project; source is read-only"]
+#[ignore = "Set QUARTETSPLAT_REPEATED_RESHOOT_PROJECT to a registered completed Reshoot V2 project; source is read-only"]
 async fn actual_completed_reshoot_v2_can_be_used_as_a_reshoot_source() {
     let started = Instant::now();
     let root = PathBuf::from(
-        std::env::var_os("OOOSPLAT_REPEATED_RESHOOT_PROJECT")
-            .expect("OOOSPLAT_REPEATED_RESHOOT_PROJECT is required"),
+        std::env::var_os("QUARTETSPLAT_REPEATED_RESHOOT_PROJECT")
+            .expect("QUARTETSPLAT_REPEATED_RESHOOT_PROJECT is required"),
     )
     .canonicalize()
     .unwrap();

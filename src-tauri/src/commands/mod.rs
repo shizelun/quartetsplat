@@ -2597,19 +2597,19 @@ pub async fn read_gaussian_preview_chunk(
 ) -> Result<tauri::ipc::Response> {
     let token = request
         .headers()
-        .get("x-ooosplat-preview-token")
+        .get("x-quartetsplat-preview-token")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| Uuid::parse_str(value).ok())
         .ok_or_else(|| SplatError::Process("Gaussian 预览读取令牌无效".into()))?;
     let offset = request
         .headers()
-        .get("x-ooosplat-offset")
+        .get("x-quartetsplat-offset")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<u64>().ok())
         .ok_or_else(|| SplatError::Process("Gaussian 预览读取偏移无效".into()))?;
     let length = request
         .headers()
-        .get("x-ooosplat-length")
+        .get("x-quartetsplat-length")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| value.parse::<usize>().ok())
         .unwrap_or(1_024_000)
@@ -2789,7 +2789,7 @@ pub async fn commit_gaussian_edit_save(
 ) -> Result<GaussianEditing> {
     let edit_id = request
         .headers()
-        .get("x-ooosplat-edit-id")
+        .get("x-quartetsplat-edit-id")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| Uuid::parse_str(value).ok())
         .ok_or_else(|| SplatError::Process("Gaussian 编辑保存令牌无效".into()))?;
@@ -3016,7 +3016,7 @@ pub async fn begin_gaussian_video_export(
         .is_none_or(|session| session.project_id != project_id)
     {
         return Err(SplatError::Process(
-            "该项目当前未在 OOOSplat 预览中打开，无法导出视频。".into(),
+            "该项目当前未在 QuartetSplat 预览中打开，无法导出视频。".into(),
         ));
     }
     drop(active);
@@ -3037,7 +3037,7 @@ pub async fn begin_gaussian_video_export(
     let export_id = Uuid::new_v4();
     let orientation = orientation.unwrap_or_default();
     let destination = next_gaussian_video_path_for_orientation(&root, orientation);
-    let temporary = root.join(format!(".ooosplat-preview-{export_id}.mp4.tmp"));
+    let temporary = root.join(format!(".quartetsplat-preview-{export_id}.mp4.tmp"));
     *video_export = Some(GaussianVideoExportSession {
         export_id,
         project_id,
@@ -3133,7 +3133,7 @@ pub async fn commit_gaussian_video_export(
 ) -> Result<GaussianVideoExportResult> {
     let export_id = request
         .headers()
-        .get("x-ooosplat-export-id")
+        .get("x-quartetsplat-export-id")
         .and_then(|value| value.to_str().ok())
         .and_then(|value| Uuid::parse_str(value).ok())
         .ok_or_else(|| SplatError::Process("视频导出令牌无效。".into()))?;
@@ -3369,7 +3369,7 @@ mod tests {
     #[ignore = "Requires bundled FFprobe and a real ordinary/panorama video path"]
     async fn fast_video_detection_benchmark_and_single_probe_cache() {
         let source = std::path::PathBuf::from(
-            std::env::var_os("OOOSPLAT_DETECTION_VIDEO").expect("Set real video"),
+            std::env::var_os("QUARTETSPLAT_DETECTION_VIDEO").expect("Set real video"),
         );
         let engines = crate::engines::EnginePaths::from_root(
             std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -3463,10 +3463,10 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "Requires OOOSPLAT_PANORAMA_DETAIL_TEST_PROJECT and the bundled engines; read-only real input verification"]
+    #[ignore = "Requires QUARTETSPLAT_PANORAMA_DETAIL_TEST_PROJECT and the bundled engines; read-only real input verification"]
     async fn real_panorama_metadata_and_saved_detail_without_preview_extraction() {
         let project = std::path::PathBuf::from(
-            std::env::var_os("OOOSPLAT_PANORAMA_DETAIL_TEST_PROJECT")
+            std::env::var_os("QUARTETSPLAT_PANORAMA_DETAIL_TEST_PROJECT")
                 .expect("Set a real panorama project path"),
         );
         let state: crate::project::PipelineStateFile =

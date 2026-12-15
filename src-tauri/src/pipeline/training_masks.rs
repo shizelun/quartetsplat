@@ -471,7 +471,7 @@ pub(crate) fn load_resized(
 
 pub(crate) struct MogeInputs {
     pub root: PathBuf,
-    pub images: Vec<ooo_splat_inference::ImageInput>,
+    pub images: Vec<quartet_splat_inference::ImageInput>,
     pub masked: BTreeSet<String>,
 }
 
@@ -544,7 +544,7 @@ pub(crate) fn moge_inputs(
                     let training_valid = pixels
                         .resize_lanczos3(training_dims.0, training_dims.1, cancel)?
                         .effective_mask()?;
-                    let scale = (f64::from(ooo_splat_inference::MOGE2_MAX_EDGE)
+                    let scale = (f64::from(quartet_splat_inference::MOGE2_MAX_EDGE)
                         / f64::from(dimensions.0.max(dimensions.1)))
                     .min(1.);
                     let (w, h) = (
@@ -637,7 +637,7 @@ pub(crate) fn moge_inputs(
                 }
             }
         }
-        images.push(ooo_splat_inference::ImageInput {
+        images.push(quartet_splat_inference::ImageInput {
             name: view.name.clone(),
             sha256: sha,
             camera,

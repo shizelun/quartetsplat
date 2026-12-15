@@ -1,7 +1,14 @@
 OOOSplat
 Copyright 2026 ooolabdev
 
-Licensed under the Apache License, Version 2.0.
+This product, QuartetSplat, is a modified version of OOOSplat and is licensed
+under the Apache License, Version 2.0.
+
+Modifications were made in 2026 by the QuartetSplat Team: the product name and
+branding were changed, the upstream telemetry, diagnostic upload, and
+update-check endpoints were removed, and application identifiers were renamed.
+QuartetSplat is neither affiliated with nor endorsed by ooolabdev. Modified
+files retain the original copyright and license notices above.
 
 This product includes third-party software. See
 licenses/THIRD_PARTY_NOTICES.txt for attribution and license information.

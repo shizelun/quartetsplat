@@ -23,7 +23,7 @@ test("Windows setup verifies the pinned archive before extraction and the stagin
 function powershell(shell, script, variables = {}) {
   return spawnSync(shell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")], {
     encoding: "utf8", windowsHide: true, timeout: 30_000,
-    env: { ...process.env, OOOSPLAT_TEST_ARCHIVE_HELPER: helper, ...variables },
+    env: { ...process.env, QUARTETSPLAT_TEST_ARCHIVE_HELPER: helper, ...variables },
   });
 }
 
@@ -36,8 +36,8 @@ function extract(shell, archive, destination) {
   return powershell(shell, `
     $ErrorActionPreference = 'Stop'
     function global:Expand-Archive { throw 'The incompatible Archive module must not be called.' }
-    & $env:OOOSPLAT_TEST_ARCHIVE_HELPER -ArchivePath $env:OOOSPLAT_TEST_ARCHIVE -DestinationPath $env:OOOSPLAT_TEST_DESTINATION
-  `, { OOOSPLAT_TEST_ARCHIVE: archive, OOOSPLAT_TEST_DESTINATION: destination });
+    & $env:QUARTETSPLAT_TEST_ARCHIVE_HELPER -ArchivePath $env:QUARTETSPLAT_TEST_ARCHIVE -DestinationPath $env:QUARTETSPLAT_TEST_DESTINATION
+  `, { QUARTETSPLAT_TEST_ARCHIVE: archive, QUARTETSPLAT_TEST_DESTINATION: destination });
 }
 
 const shells = [
@@ -55,7 +55,7 @@ for (const shell of shells) {
     succeeded(availability);
     assert.match(availability.stdout.trim(), shell.optional ? /^7\./ : /^5\.1\./);
 
-    const fixture = mkdtempSync(path.join(tmpdir(), "ooosplat-archive-test-"));
+    const fixture = mkdtempSync(path.join(tmpdir(), "quartetsplat-archive-test-"));
     t.after(() => rmSync(fixture, { recursive: true, force: true }));
     const source = path.join(fixture, "source [zip] 图片");
     mkdirSync(path.join(source, "bin"), { recursive: true });
@@ -65,8 +65,8 @@ for (const shell of shells) {
     succeeded(powershell(shell.command, `
       $ErrorActionPreference = 'Stop'
       Add-Type -AssemblyName System.IO.Compression.FileSystem
-      [System.IO.Compression.ZipFile]::CreateFromDirectory($env:OOOSPLAT_TEST_SOURCE, $env:OOOSPLAT_TEST_ARCHIVE)
-    `, { OOOSPLAT_TEST_SOURCE: source, OOOSPLAT_TEST_ARCHIVE: archive }));
+      [System.IO.Compression.ZipFile]::CreateFromDirectory($env:QUARTETSPLAT_TEST_SOURCE, $env:QUARTETSPLAT_TEST_ARCHIVE)
+    `, { QUARTETSPLAT_TEST_SOURCE: source, QUARTETSPLAT_TEST_ARCHIVE: archive }));
     const archiveBefore = readFileSync(archive);
     const installed = path.join(fixture, "existing-installation");
     mkdirSync(installed);
@@ -118,13 +118,13 @@ for (const shell of shells) {
         $ErrorActionPreference = 'Stop'
         Add-Type -AssemblyName System.IO.Compression
         Add-Type -AssemblyName System.IO.Compression.FileSystem
-        $zip = [System.IO.Compression.ZipFile]::Open($env:OOOSPLAT_TEST_ARCHIVE, [System.IO.Compression.ZipArchiveMode]::Create)
+        $zip = [System.IO.Compression.ZipFile]::Open($env:QUARTETSPLAT_TEST_ARCHIVE, [System.IO.Compression.ZipArchiveMode]::Create)
         try {
           $entry = $zip.CreateEntry('../escape.txt')
           $writer = New-Object System.IO.StreamWriter($entry.Open())
           try { $writer.Write('must not escape') } finally { $writer.Dispose() }
         } finally { $zip.Dispose() }
-      `, { OOOSPLAT_TEST_ARCHIVE: unsafe }));
+      `, { QUARTETSPLAT_TEST_ARCHIVE: unsafe }));
       const destination = path.join(fixture, "traversal-stage");
       mkdirSync(destination);
       const result = extract(shell.command, unsafe, destination);

@@ -119,13 +119,13 @@ fn archive_metadata(root: &Path) -> serde_json::Value {
 }
 
 #[tokio::test]
-#[ignore = "Set OOOSPLAT_VALIDATION_RESUME_PROJECT to a GPS project; only an isolated workspace copy is mutated"]
+#[ignore = "Set QUARTETSPLAT_VALIDATION_RESUME_PROJECT to a GPS project; only an isolated workspace copy is mutated"]
 async fn real_gps_project_continues_to_training_without_rerunning_engines() {
     use crate::pipeline::work_order::{next_action, GenerationAction, Readiness};
 
     let source = PathBuf::from(
-        std::env::var_os("OOOSPLAT_VALIDATION_RESUME_PROJECT")
-            .expect("OOOSPLAT_VALIDATION_RESUME_PROJECT is required"),
+        std::env::var_os("QUARTETSPLAT_VALIDATION_RESUME_PROJECT")
+            .expect("QUARTETSPLAT_VALIDATION_RESUME_PROJECT is required"),
     )
     .canonicalize()
     .unwrap();

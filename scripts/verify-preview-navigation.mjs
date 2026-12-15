@@ -68,7 +68,7 @@ console.log(`Preview verification: ${address}; artifacts: ${out}`);
 let debugReady;
 const debuggerReady = new Promise(resolve => { debugReady = resolve; });
 const browser = spawn("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", ["--headless=new", "--no-first-run", "--disable-background-networking", "--disable-sync", "--disable-extensions", `--window-size=${width},1050`, "--remote-debugging-port=0", "--enable-unsafe-webgpu",
-  ...(renderer === "webgl2" && process.env.OOOSPLAT_PREVIEW_HARDWARE_GL !== "1" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : []), `--user-data-dir=${path.join(out, "profile")}`, "about:blank"], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
+  ...(renderer === "webgl2" && process.env.QUARTETSPLAT_PREVIEW_HARDWARE_GL !== "1" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : []), `--user-data-dir=${path.join(out, "profile")}`, "about:blank"], { windowsHide: true, stdio: ["ignore", "ignore", "pipe"] });
 browser.on("error", fail);
 browser.once("exit", code => fail(Error(`Verification browser exited (${code}) before proof; see ${out}/browser.log`)));
 const diagnostics = createWriteStream(path.join(out, "browser.log"));

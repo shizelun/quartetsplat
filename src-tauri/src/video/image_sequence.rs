@@ -1301,10 +1301,10 @@ mod tests {
     #[ignore = "requires explicit source/reference folders; reads two real photos and writes only its temporary derivatives"]
     fn real_ordinary_sfm_derivatives_match_historical_success_pixels() {
         let source = PathBuf::from(
-            std::env::var_os("OOOSPLAT_ORDINARY_SFM_COMPARE_SOURCE").expect("source folder"),
+            std::env::var_os("QUARTETSPLAT_ORDINARY_SFM_COMPARE_SOURCE").expect("source folder"),
         );
         let reference = PathBuf::from(
-            std::env::var_os("OOOSPLAT_ORDINARY_SFM_COMPARE_REFERENCE").expect("reference project"),
+            std::env::var_os("QUARTETSPLAT_ORDINARY_SFM_COMPARE_REFERENCE").expect("reference project"),
         );
         let files = list_images(&source).unwrap();
         let historical = list_images(&reference.join("work/colmap_frames")).unwrap();
@@ -1402,7 +1402,7 @@ mod tests {
     // Use the application's actual grouped extraction path with a fresh DB.
     // Feeding it precomputed camera parameters would hide an OpenImageIO regression.
     #[tokio::test]
-    #[ignore = "Requires a native COLMAP runtime via OOOSPLAT_TEST_COLMAP"]
+    #[ignore = "Requires a native COLMAP runtime via QUARTETSPLAT_TEST_COLMAP"]
     async fn native_prepared_png_focal_without_camera_override() {
         async fn extract(
             binary: &Path,
@@ -1436,7 +1436,7 @@ mod tests {
             .unwrap();
         }
         let binary =
-            std::fs::canonicalize(std::env::var_os("OOOSPLAT_TEST_COLMAP").unwrap()).unwrap();
+            std::fs::canonicalize(std::env::var_os("QUARTETSPLAT_TEST_COLMAP").unwrap()).unwrap();
         assert!(crate::engines::health::pinned_colmap_release(
             binary.parent().unwrap().parent().unwrap()
         ));

@@ -36,7 +36,7 @@ const installers = await Promise.all(
 installers.sort((left, right) => right.modifiedAt - left.modifiedAt);
 
 const artifactDirectory = path.join(workspace, "dist-artifacts");
-const artifactName = `OOOSplat-${version}-${architecture}-windows.exe`;
+const artifactName = `QuartetSplat-${version}-${architecture}-windows.exe`;
 const artifactPath = path.join(artifactDirectory, artifactName);
 
 await mkdir(artifactDirectory, { recursive: true });

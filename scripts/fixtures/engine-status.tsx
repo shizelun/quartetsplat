@@ -7,8 +7,8 @@ import type { EngineStatus } from '../../src/types/pipeline';
 import '../../src/styles.css';
 
 const params = new URLSearchParams(location.search);
-localStorage.setItem('ooo-splat-language', params.get('locale') === 'en' ? 'en' : 'zh-CN');
-localStorage.setItem('ooo-splat-ui-scale', params.get('scale') || '100');
+localStorage.setItem('quartet-splat-language', params.get('locale') === 'en' ? 'en' : 'zh-CN');
+localStorage.setItem('quartet-splat-ui-scale', params.get('scale') || '100');
 
 Object.assign(window, {
   setEngineStatusFixture(state: 'ready' | 'issues' | 'checking') {
@@ -17,7 +17,7 @@ Object.assign(window, {
       kind,
       path: kind === 'ffprobe'
         ? String.raw`\\?\UNC\server\share\引擎目录\ffprobe.exe`
-        : String.raw`\\?\E:\Project\OOOSplat\中文 长路径 ${'engine-runtime-'.repeat(4)}` + `\\${kind}\\${kind}.exe`,
+        : String.raw`\\?\E:\Project\QuartetSplat\中文 长路径 ${'engine-runtime-'.repeat(4)}` + `\\${kind}\\${kind}.exe`,
       exists: state !== 'issues' || kind !== 'ffprobe',
       canStart: state === 'ready', version: null, cpuOnly: null, acceleration: null,
       detail: state === 'issues'

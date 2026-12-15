@@ -5,7 +5,7 @@ import { createDiagnosticReportHandler, createReportRateLimiter, validateDiagnos
 function fixture() {
   return { schemaVersion: 1, reportId: "11111111-1111-4111-8111-111111111111", timestamp: "2026-10-02T08:00:00Z", appVersion: "0.5.0", stage: "matching", engine: "colmap", errorCode: "pipeline_failed", reason: "Could not finish", detail: "early eof [REDACTED]", logTail: "last error", logsTruncated: false, environment: { system: { name: "Windows 11", version: "10.0", arch: "x86_64" }, gpus: [{ name: "Intel", driverVersion: "1", totalMemoryMb: null, computeCapability: null }, { name: "NVIDIA", driverVersion: "2", totalMemoryMb: 8192, computeCapability: "8.6" }], actualDevice: "NVIDIA" } };
 }
-function request(value: unknown) { return new Request("https://example.invalid/api/telemetry/event", { method: "POST", headers: { "Content-Type": "application/json", "X-OOOSplat-Report": "diagnostic-v1" }, body: JSON.stringify(value) }); }
+function request(value: unknown) { return new Request("https://example.invalid/api/telemetry/event", { method: "POST", headers: { "Content-Type": "application/json", "X-QuartetSplat-Report": "diagnostic-v1" }, body: JSON.stringify(value) }); }
 
 test("existing report fields retain execution summaries and runtime GPU without a protocol or SQL change", async () => {
   const report = fixture();
@@ -90,6 +90,6 @@ test("wrong methods, content types and malformed UTF-8 are rejected", async () =
   assert.equal((await handler(new Request(url), "ip")).status, 405);
   assert.equal((await handler(new Request(url, { method: "POST", body: "text" }), "ip")).status, 415);
   assert.equal((await handler(new Request(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: new Uint8Array([0xff]) }), "ip")).status, 400);
-  assert.equal((await handler(new Request(url, { method: "POST", headers: { "Content-Type": "application/json", "X-OOOSplat-Report": "diagnostic-v1" }, body: new Uint8Array([0xff]) }), "ip")).status, 400);
+  assert.equal((await handler(new Request(url, { method: "POST", headers: { "Content-Type": "application/json", "X-QuartetSplat-Report": "diagnostic-v1" }, body: new Uint8Array([0xff]) }), "ip")).status, 400);
   assert.equal(inserts, 0);
 });

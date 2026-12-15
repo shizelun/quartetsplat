@@ -108,7 +108,7 @@ jobs:
 
       - name: Frontend tests and build
         run: |
-          npm run verify:telemetry:release
+          npm run verify:telemetry
           npm test
           npm run test:engine-scripts
           npm run test:inference-bundle
@@ -150,7 +150,7 @@ jobs:
 
       - name: Verify native focal calibration on prepared RGB and masked PNG
         env:
-          OOOSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/linux/colmap/bin/colmap
+          QUARTETSPLAT_TEST_COLMAP: ${{ github.workspace }}/engines/linux/colmap/bin/colmap
         run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib native_prepared_png_focal_without_camera_override -- --ignored
 
       - name: Rust clippy
@@ -158,8 +158,8 @@ jobs:
 
       - name: Inference worker tests and Clippy
         run: |
-          cargo test --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker
-          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p ooo-splat-inference --features worker --all-targets -- -D warnings
+          cargo test --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker
+          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -p quartet-splat-inference --features worker --all-targets -- -D warnings
 
       - name: Cache locked inference downloads
         if: github.event_name != 'pull_request'
@@ -172,12 +172,12 @@ jobs:
         run: |
           ffmpeg -y -hide_banner -loglevel error \
             -f lavfi -i testsrc=size=320x240:rate=10 -t 2 \
-            -c:v mpeg4 /tmp/ooosplat-ci.mp4
-          cargo run --manifest-path src-tauri/Cargo.toml --bin splatstudio -- \
-            probe /tmp/ooosplat-ci.mp4
-          cargo run --manifest-path src-tauri/Cargo.toml --bin splatstudio -- \
-            extract /tmp/ooosplat-ci.mp4 /tmp/ooosplat-ci-frames --quality fast
-          test "$(find /tmp/ooosplat-ci-frames -maxdepth 1 -name '*.jpg' | wc -l)" -gt 0
+            -c:v mpeg4 /tmp/quartetsplat-ci.mp4
+          cargo run --manifest-path src-tauri/Cargo.toml --bin quartetsplat-cli -- \
+            probe /tmp/quartetsplat-ci.mp4
+          cargo run --manifest-path src-tauri/Cargo.toml --bin quartetsplat-cli -- \
+            extract /tmp/quartetsplat-ci.mp4 /tmp/quartetsplat-ci-frames --quality fast
+          test "$(find /tmp/quartetsplat-ci-frames -maxdepth 1 -name '*.jpg' | wc -l)" -gt 0
 
       - name: Build Ubuntu DEB package
         if: github.event_name != 'pull_request'
@@ -199,7 +199,7 @@ jobs:
           extracted="$(mktemp -d)"
           trap 'rm -rf -- "$extracted"' EXIT
           dpkg-deb --extract "$package" "$extracted"
-          test -n "$(find "$extracted" -type f -name ooo-splat -perm -111 -print -quit)"
+          test -n "$(find "$extracted" -type f -name quartet-splat -perm -111 -print -quit)"
           test -n "$(find "$extracted" -type f -path '*/engines/linux/brush/brush_app' -perm -111 -print -quit)"
           test -n "$(find "$extracted" -type f -path '*/engines/linux/colmap/bin/colmap' -perm -111 -print -quit)"
           test -n "$(find "$extracted" -type f -path '*/engines/manifest.linux.json' -print -quit)"
@@ -207,7 +207,7 @@ jobs:
           test -n "$(find "$extracted" -type f -path '*/engines/linux/colmap/BUILD-INFO.json' -print -quit)"
           test -n "$(find "$extracted" -type f -path '*/engines/linux/colmap/BUNDLED-COMPONENTS.json' -print -quit)"
           inference_manifest="$(find "$extracted" -type f -path '*/engines/inference/bundle/resources.json' -print -quit)"
-          cli="$(find "$extracted" -type f -name splatstudio -perm -111 -print -quit)"
+          cli="$(find "$extracted" -type f -name quartetsplat-cli -perm -111 -print -quit)"
           test -n "$inference_manifest"
           test -n "$cli"
           python scripts/inference-bundle.py smoke --pack "$(dirname "$inference_manifest")" --cli "$cli"
@@ -230,7 +230,7 @@ jobs:
         run: |
           package="$(find src-tauri/target/release/bundle/deb -maxdepth 1 -name '*.deb' -print -quit)"
           version="${{ steps.package.outputs.version }}"
-          filename="OOOSplat-${version}-x64-linux.deb"
+          filename="QuartetSplat-${version}-x64-linux.deb"
           mkdir -p dist-artifacts
           cp "$package" "dist-artifacts/$filename"
           (cd dist-artifacts && sha256sum "$filename" > SHA256SUMS.txt)
@@ -239,7 +239,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
-          name: OOOSplat-${{ steps.package.outputs.version }}-x64-linux
+          name: QuartetSplat-${{ steps.package.outputs.version }}-x64-linux
           path: dist-artifacts/
           if-no-files-found: error
           retention-days: 14

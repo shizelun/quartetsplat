@@ -9,7 +9,7 @@ import type { GenerationInputs, MaterialAnalysis } from '../types/inputs';
 import type { VideoInfo } from '../types/pipeline';
 describe('unified input controls', () => {
     let host: HTMLDivElement, root: Root;
-    beforeEach(() => { (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true; localStorage.setItem('ooo-splat-language', 'zh-CN'); host = document.createElement('div'); document.body.append(host); root = createRoot(host); });
+    beforeEach(() => { (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true; localStorage.setItem('quartet-splat-language', 'zh-CN'); host = document.createElement('div'); document.body.append(host); root = createRoot(host); });
     afterEach(async () => { await act(async () => root.unmount()); host.remove(); localStorage.clear(); });
     const input: GenerationInputs = { mode: 'materials', items: [{ id: 'v', source: { kind: 'video', path: 'E:/长路径/clip.mov' }, identity: 'v1', projection: 'perspective', imageMatchingStrategy: 'sequential' }, { id: 'p', source: { kind: 'images', paths: ['E:/a.jpg', 'F:/a.jpg'] }, identity: 'p1', projection: 'auto', imageMatchingStrategy: 'exhaustive' }] };
     const analysis: MaterialAnalysis = { id: 'v', identity: 'v1', video: { width: 1920, height: 1080, fps: 29.97 } as VideoInfo, imageSequence: null, plan: null, projectionDetection: { sourceIdentity: 'v1', confirmedErp: false, supportedErp: false, requiresChoice: false, reason: '', previewJpeg: [] } };
@@ -157,7 +157,7 @@ describe('unified input controls', () => {
         expect(host.querySelector('.alpha-source-status')).toBeNull();
         await render({ readOnly: true });
         expect(host.querySelector('.alpha-source-status.readonly')?.textContent).toBe('透明通道');
-        localStorage.setItem('ooo-splat-language', 'en');
+        localStorage.setItem('quartet-splat-language', 'en');
         await act(async () => root.render(<LanguageProvider key="en"><MaterialInputs inputs={one} analyses={{ v: alpha }} checking={false} disabled readOnly/></LanguageProvider>));
         expect(host.querySelector('.alpha-source-status.readonly')?.textContent).toBe('Alpha channel');
     });
@@ -175,7 +175,7 @@ describe('unified input controls', () => {
         expect(remove).toHaveBeenCalledWith('v');
     });
     it.each(['zh-CN', 'en'] as const)('keeps a mixed-dimension source explanation and dimensions visible without a generic engine summary (%s)', async locale => {
-        localStorage.setItem('ooo-splat-language', locale);
+        localStorage.setItem('quartet-splat-language', locale);
         const ready = { ...input, items: input.items.map(item => ({ ...item, projection: 'perspective' as const })) };
         const mismatch = '视频无效：图片序列分辨率不一致：E:/Projects/COLMAP/very-long-project-name/work/colmap_frames/source_10.png 为 1024×768，预期 800×600';
         await act(async () => root.render(<LanguageProvider><MaterialInputs inputs={ready} analyses={{ v: analysis }}

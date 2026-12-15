@@ -58,9 +58,9 @@ export async function selectGaussianImportSource(kind: "file" | "folder"): Promi
 export async function probeGaussianImport(selectionId: string): Promise<GaussianImportProbe> { return invoke("probe_gaussian_import", { selectionId }); }
 export async function beginGaussianImport(request: { probeId: string; modelId: string; colmapId: string | null; projectName: string }): Promise<GaussianImportSession> { return invoke("begin_gaussian_import", { request }); }
 export async function readGaussianImportChunk(importId: string, filename: string, offset: number, length: number): Promise<ArrayBuffer | Uint8Array> {
-  return invoke("read_gaussian_import_chunk", undefined, { headers: { "x-ooosplat-import-id": importId, "x-ooosplat-import-file": filename, "x-ooosplat-offset": String(offset), "x-ooosplat-length": String(length) } });
+  return invoke("read_gaussian_import_chunk", undefined, { headers: { "x-quartetsplat-import-id": importId, "x-quartetsplat-import-file": filename, "x-quartetsplat-offset": String(offset), "x-quartetsplat-length": String(length) } });
 }
-export async function writeGaussianImportChunk(importId: string, offset: number, bytes: Uint8Array): Promise<number> { return invoke("write_gaussian_import_chunk", bytes, { headers: { "x-ooosplat-import-id": importId, "x-ooosplat-offset": String(offset) } }); }
+export async function writeGaussianImportChunk(importId: string, offset: number, bytes: Uint8Array): Promise<number> { return invoke("write_gaussian_import_chunk", bytes, { headers: { "x-quartetsplat-import-id": importId, "x-quartetsplat-offset": String(offset) } }); }
 export async function completeGaussianImport(request: { importId: string; splatCount: number; shBands: number; model: string | null }): Promise<ProjectSummary> { return invoke("complete_gaussian_import", { request }); }
 export async function cancelGaussianImport(importId: string): Promise<void> { return invoke("cancel_gaussian_import", { importId }); }
 export async function relinkImportedProject(projectId: string, selectionId: string): Promise<ProjectSummary> { return invoke("relink_imported_project", { projectId, selectionId }); }
@@ -200,14 +200,14 @@ export async function prepareGaussianPreview(projectId: string): Promise<Gaussia
   }
   return {
     ...descriptor,
-    assetUrl: descriptor.readToken ? `ooosplat-import-${descriptor.readToken}.ply` : previewAssetUrl(convertFileSrc(descriptor.assetPath), "previewSession", crypto.randomUUID()),
+    assetUrl: descriptor.readToken ? `quartetsplat-import-${descriptor.readToken}.ply` : previewAssetUrl(convertFileSrc(descriptor.assetPath), "previewSession", crypto.randomUUID()),
     editMaskAssetUrl: descriptor.editMaskAssetPath
       ? previewAssetUrl(convertFileSrc(descriptor.editMaskAssetPath), "editSession", crypto.randomUUID())
       : null,
   };
 }
 export async function readGaussianPreviewChunk(readToken: string, offset: number, length: number): Promise<ArrayBuffer | Uint8Array> {
-  return invoke("read_gaussian_preview_chunk", undefined, { headers: { "x-ooosplat-preview-token": readToken, "x-ooosplat-offset": String(offset), "x-ooosplat-length": String(length) } });
+  return invoke("read_gaussian_preview_chunk", undefined, { headers: { "x-quartetsplat-preview-token": readToken, "x-quartetsplat-offset": String(offset), "x-quartetsplat-length": String(length) } });
 }
 export async function releaseGaussianPreview(projectId: string): Promise<void> { return invoke("release_gaussian_preview", { projectId }); }
 export async function saveGaussianTransform(projectId: string, transform: GaussianTransform): Promise<GaussianTransform> { return invoke("save_gaussian_transform", { projectId, transform }); }
@@ -220,13 +220,13 @@ export async function beginGaussianEditSave(projectId: string, crop: GaussianCro
   return invoke("begin_gaussian_edit_save", { projectId, editState: { crop, baseRevision, ...(cullingThreshold == null ? {} : { cullingThreshold }) } });
 }
 export async function commitGaussianEditSave(editId: string, mask: Uint8Array): Promise<GaussianEditState> {
-  return invoke("commit_gaussian_edit_save", mask, { headers: { "x-ooosplat-edit-id": editId } });
+  return invoke("commit_gaussian_edit_save", mask, { headers: { "x-quartetsplat-edit-id": editId } });
 }
 export async function resetGaussianEdits(projectId: string): Promise<GaussianEditState> { return invoke("reset_gaussian_edits", { projectId }); }
 export async function onGaussianExportProgress(handler: (event: GaussianExportProgress) => void): Promise<UnlistenFn> { return listen<GaussianExportProgress>("gaussian-export-progress", ({ payload }) => handler(payload)); }
 export async function beginGaussianVideoExport(projectId: string, orientation: import("../types/pipeline").VideoOrientation = "portrait", editRevision?:number): Promise<GaussianVideoExportSession> { return invoke("begin_gaussian_video_export", { projectId, orientation, ...(editRevision === undefined ? {} : {editRevision}) }); }
 export async function commitGaussianVideoExport(exportId: string, bytes: Uint8Array): Promise<GaussianVideoExportResult> {
-  return invoke("commit_gaussian_video_export", bytes, { headers: { "x-ooosplat-export-id": exportId } });
+  return invoke("commit_gaussian_video_export", bytes, { headers: { "x-quartetsplat-export-id": exportId } });
 }
 export async function cancelGaussianVideoExport(exportId: string): Promise<void> { return invoke("cancel_gaussian_video_export", { exportId }); }
 

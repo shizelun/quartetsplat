@@ -144,7 +144,7 @@ test.describe('manual one-vote preview', () => {
           editState: { crop: null, baseRevision: p.editing.revision, cullingThreshold: 1 } });
         const manual = new Uint8Array(bytes);
         manual[index >> 3] |= 1 << (index & 7);
-        await invoke('commit_gaussian_edit_save', manual, { headers: { 'x-ooosplat-edit-id': edit.editId } });
+        await invoke('commit_gaussian_edit_save', manual, { headers: { 'x-quartetsplat-edit-id': edit.editId } });
         await invoke('release_gaussian_preview', { projectId });
         const reopened = await invoke('prepare_gaussian_preview', { projectId });
         const reapplied = new Uint8Array(await invoke('read_gaussian_culling_mask', { projectId,

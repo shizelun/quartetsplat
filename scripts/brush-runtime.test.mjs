@@ -8,7 +8,7 @@ import { brushCommit, brushTag, brushVersion, brushLock, hostPlatform, requiredB
   extractBrushArchive, commitBrushRuntime, workspace } from "./brush-runtime.mjs";
 
 function fixture(t, platform = "windows") {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), "OOOSplat 中文 Brush test "));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "QuartetSplat 中文 Brush test "));
   t.after(() => fs.rmSync(base, { recursive: true, force: true }));
   const original = brushLock(platform);
   const source = path.join(base, "source"), cache = path.join(base, ".cache", "engines", "ooobrush", brushTag);
@@ -131,9 +131,9 @@ test("old runtime is replaced, tracked README preserved and viewer removed", t =
   fs.mkdirSync(f.runtime, { recursive: true });
   fs.writeFileSync(path.join(f.runtime, "brush_app.exe"), "old official Brush");
   fs.writeFileSync(path.join(f.runtime, "brush.exe"), "old unwanted viewer");
-  fs.writeFileSync(path.join(f.runtime, "README.md"), "tracked OOOSplat placeholder");
+  fs.writeFileSync(path.join(f.runtime, "README.md"), "tracked QuartetSplat placeholder");
   prepareBrush("windows", f.options);
-  assert.equal(fs.readFileSync(path.join(f.runtime, "README.md"), "utf8"), "tracked OOOSplat placeholder");
+  assert.equal(fs.readFileSync(path.join(f.runtime, "README.md"), "utf8"), "tracked QuartetSplat placeholder");
   assert.equal(fs.existsSync(path.join(f.runtime, "brush.exe")), false);
   assert.equal(fileSha256(path.join(f.runtime, f.lock.binary)), f.lock.binarySha256);
 });

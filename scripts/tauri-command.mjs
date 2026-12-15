@@ -3,13 +3,13 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const localDevConfig = ".ooosplat-dev.local.json";
+export const localDevConfig = ".quartetsplat-dev.local.json";
 
 // Deliberately restrict the ignored, machine-local file to development cache
 // and engine settings. Never apply it to packaging, CI, or other CLI actions.
 const pathKeys = new Set([
   "CARGO_HOME", "CARGO_TARGET_DIR", "TEMP", "TMP", "npm_config_cache",
-  "OOOSPLAT_BRUSH", "OOOSPLAT_INFERENCE_RESOURCES",
+  "QUARTETSPLAT_BRUSH", "QUARTETSPLAT_INFERENCE_RESOURCES",
 ]);
 const scalarKeys = new Set(["CARGO_PROFILE_DEV_DEBUG", "CARGO_INCREMENTAL", "CARGO_BUILD_JOBS"]);
 

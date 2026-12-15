@@ -16,7 +16,7 @@ const initialNotice: InputAdmissionReason | null = noticeParameter === 'colmap_d
 if (initialNotice) for (const element of [document.documentElement, document.body, document.getElementById('root')]) {
     element?.style.setProperty('min-width', '0');
 }
-localStorage.setItem('ooo-splat-language', query.get('locale') || 'zh-CN');
+localStorage.setItem('quartet-splat-language', query.get('locale') || 'zh-CN');
 const scale = Number(query.get('scale') || 100) / 100;
 const requestedPanelWidth = Number(query.get('panelWidth') || 780);
 const panelWidth = Number.isFinite(requestedPanelWidth) && requestedPanelWidth > 0 ? requestedPanelWidth : 780;

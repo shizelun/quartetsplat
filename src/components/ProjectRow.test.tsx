@@ -29,7 +29,7 @@ let root: Root;
 let container: HTMLDivElement;
 beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  window.localStorage.setItem('ooo-splat-language', 'zh-CN');
+  window.localStorage.setItem('quartet-splat-language', 'zh-CN');
   mocks.detail.mockReset().mockResolvedValue({ project, stage: 'trainingSplats' });
   container = document.createElement('div');
   document.body.append(container);
@@ -44,7 +44,7 @@ afterEach(async () => {
 it.each((['failed', 'cancelled', 'interrupted'] as const).flatMap(status =>
   (['zh-CN', 'en'] as const).map(locale => [status, locale] as const),
 ))('passes the current run identity when continuing a %s project without a detail read (%s)', async (status, locale) => {
-  window.localStorage.setItem('ooo-splat-language', locale);
+  window.localStorage.setItem('quartet-splat-language', locale);
   const resume = vi.fn();
   await act(async () => root.render(<LanguageProvider><ProjectRow
     project={{ ...project, status }} task={{ ...task, status }} selected={false} busy={false} previewing={false}

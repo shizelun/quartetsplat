@@ -24,7 +24,7 @@ const leave = async (element: HTMLElement = trigger()) => {
   await act(async () => element.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })));
 };
 const render = async (engines = allEngines(), locale = 'zh-CN') => {
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   await act(async () => root.render(<LanguageProvider key={locale}><EngineStatusPopover engines={engines} /><button id="outside">outside</button></LanguageProvider>));
 };
 

@@ -26,7 +26,7 @@ mod tests {
 
     #[test]
     fn cli_registry_child_probe() {
-        let Some(root) = std::env::var_os("OOOSPLAT_TEST_CLI_REGISTRY") else {
+        let Some(root) = std::env::var_os("QUARTETSPLAT_TEST_CLI_REGISTRY") else {
             return;
         };
         match claim(Path::new(&root)) {
@@ -51,7 +51,7 @@ mod tests {
                     "tasks::cli_guard::tests::cli_registry_child_probe",
                     "--nocapture",
                 ])
-                .env("OOOSPLAT_TEST_CLI_REGISTRY", root.path())
+                .env("QUARTETSPLAT_TEST_CLI_REGISTRY", root.path())
                 .output()
                 .unwrap();
             assert!(output.status.success());

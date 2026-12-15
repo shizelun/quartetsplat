@@ -177,11 +177,11 @@ fn prepare_geometry(database: &Path, seed: &Path) -> usize {
 async fn native_mapper_geometry_rejection_keeps_verified_baseline() {
     let workspace = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let root = PathBuf::from(
-        std::env::var_os("OOOSPLAT_NATIVE_MAPPER_SMOKE_ROOT")
+        std::env::var_os("QUARTETSPLAT_NATIVE_MAPPER_SMOKE_ROOT")
             .expect("Set a fresh workspace .tmp output path"),
     );
     let executable = PathBuf::from(
-        std::env::var_os("OOOSPLAT_NATIVE_MAPPER_EXECUTABLE")
+        std::env::var_os("QUARTETSPLAT_NATIVE_MAPPER_EXECUTABLE")
             .expect("Set the pinned COLMAP executable"),
     );
     assert!(root.is_absolute() && !root.exists());

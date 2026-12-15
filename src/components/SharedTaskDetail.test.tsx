@@ -31,7 +31,7 @@ const button = (text: string) => [...container.querySelectorAll<HTMLButtonElemen
 const originalDecode = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'decode');
 beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  window.localStorage.setItem('ooo-splat-language', 'zh-CN');
+  window.localStorage.setItem('quartet-splat-language', 'zh-CN');
   vi.resetAllMocks(); mocks.logs.mockResolvedValue(page()); mocks.detail.mockRejectedValue(new Error('No checkpoint')); mocks.hint.mockResolvedValue(null); mocks.snapshot.mockResolvedValue(null);
   Object.defineProperty(HTMLImageElement.prototype, 'decode', { configurable: true, value: vi.fn().mockResolvedValue(undefined) });
   container = document.createElement('div'); document.body.append(container); root = createRoot(container);
@@ -164,7 +164,7 @@ describe('restored shared task detail', () => {
   });
 
   it.each(['zh-CN', 'en'] as const)('keeps ordinary Mapper captions stable through real submodel reset patterns without hiding observed counts or estimates (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     const operation = { id: 8, attempt: 1, sourceId: 'ordinary-images' };
     const events: import('../types/pipeline').PipelineEvent[] = [];
     const observations = [[0, 0], [2, 2], [3, 3], [0, 3], [2, 3], [4, 4], [0, 4], [6, 6], [0, 6]];
@@ -231,7 +231,7 @@ describe('restored shared task detail', () => {
     expect(controls.every(control=>control.disabled)).toBe(true);
   });
   it('shows localized quiet notices as system logs without inventing counts', async () => {
-    localStorage.setItem('ooo-splat-language', 'en');
+    localStorage.setItem('quartet-splat-language', 'en');
     const notice = { kind: 'log', engine: 'system', stage: 'matching', sequence: 1,
       message: '图像匹配进程仍在运行，最近 15 秒无新输出。此步骤可能耗时较长，请耐心等待' } as import('../types/pipeline').PipelineEvent;
     await render(task({ stage: 'matching', current: null, total: null, recent_events: [notice] }));
@@ -240,7 +240,7 @@ describe('restored shared task detail', () => {
     expect(container.querySelector('.stage-timeline li.active small')?.textContent).not.toBe('100.0%');
   });
   it.each(['zh-CN', 'en'] as const)('localizes Brush progress and legacy stage events but preserves raw event/file logs and the current caption (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     const legacyStart = 'Brush 训练开始（使用可用图形后端）· 15000 iterations · 最大分辨率 1920 · 预计约 100:05:09';
     const step = 'Brush 训练 · 1200/15000 步';
     const rawEvent = 'Brush 训练 · 7/15000 步';
@@ -308,7 +308,7 @@ describe('restored shared task detail', () => {
       .toEqual([['unknown', true], ['unknown', true]]);
   });
   it.each(['zh-CN', 'en'])('uses only preset progress captions for every stage in %s', async locale => {
-    window.localStorage.setItem('ooo-splat-language', locale);
+    window.localStorage.setItem('quartet-splat-language', locale);
     const stages = [
       'created', 'probingVideo', 'planningFrames', 'extractingFrames', 'extractingFeatures', 'matching',
       'reconstructing', 'validatingReconstruction', 'trainingSplats', 'exporting', 'completed', 'failed', 'cancelled',
@@ -384,7 +384,7 @@ describe('restored shared task detail', () => {
   });
 
   it('removes the English heuristic footnote without hiding the actual error', async () => {
-    localStorage.setItem('ooo-splat-language', 'en');
+    localStorage.setItem('quartet-splat-language', 'en');
     await render(task({ status: 'failed', error: { code: 'pipeline_failed', message: 'device lost', failed_stage: 'trainingSplats', engine: 'brush', exit_code: 2, failure_id: null, classification: 'brush_gpu', classification_is_heuristic: true } }));
     expect(container.querySelector('.inline-error .compact-error')).not.toBeNull();
     expect(container.textContent).not.toContain('Error classification is heuristic');
@@ -450,7 +450,7 @@ describe('restored shared task detail', () => {
   });
 
   it.each(['zh-CN', 'en'] as const)('uses one continuation caption and blocks deleted/busy tasks (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     const caption = locale === 'zh-CN' ? '继续生成' : 'Continue generation';
     await render(task({ status: 'failed', project_id: project.id, project_path: project.projectPath }));
     expect(button(caption)).toBeDefined();
@@ -505,7 +505,7 @@ describe('restored shared task detail', () => {
   });
 
   it.each(['zh-CN', 'en'] as const)('hides plan details and inheritance while starting/running/cancelling (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     mocks.detail.mockResolvedValue({ project, reshootRecipe, inputType: 'video' });
     for (const status of ['starting', 'running', 'cancelling'] as const) {
       await render(task({ task_kind: 'reshoot', project_id: project.id, status }));
@@ -523,7 +523,7 @@ describe('restored shared task detail', () => {
   });
 
   it.each(['zh-CN', 'en'] as const)('hides plan details and inheritance after a reshoot completes (%s)', async locale => {
-    localStorage.setItem('ooo-splat-language', locale);
+    localStorage.setItem('quartet-splat-language', locale);
     mocks.detail.mockResolvedValue({ project, reshootRecipe, inputType: 'video' });
     await render(task({ task_kind: 'reshoot', project_id: project.id, status: 'running' }));
     await render(task({ task_kind: 'reshoot', project_id: project.id, status: 'completed', stage: 'completed' }));

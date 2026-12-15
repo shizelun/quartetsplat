@@ -58,7 +58,7 @@ pub(super) fn operation(spec: &ProcessSpec) -> Result<(String, String)> {
         "colmap"
     } else if name.starts_with("brush_app") {
         "brush"
-    } else if name.starts_with("ooo-splat-inference") {
+    } else if name.starts_with("quartet-splat-inference") {
         if args
             .first()
             .is_some_and(|a| a == "--geometry-request" || a == "--geometry-capability")
@@ -100,7 +100,7 @@ pub(super) fn operation(spec: &ProcessSpec) -> Result<(String, String)> {
                     .get(1)
                     .ok_or_else(|| invalid("missing compute request"))?;
                 let path = safe_path(&host()?.root, Path::new(path.as_ref()))?;
-                ooo_splat_inference::geometry_job::Request::read(&path)
+                quartet_splat_inference::geometry_job::Request::read(&path)
                     .map_err(invalid)?
                     .operation
                     .name()
@@ -543,12 +543,12 @@ pub async fn execute(
                 code = result.0; stderr = result.2; result.1
             },
             "native_failed" if engine == "inference" && stage == "predict" => {
-                let request: ooo_splat_inference::Request = serde_json::from_slice(&std::fs::read(argument(&args, "--request")?)?)?;
+                let request: quartet_splat_inference::Request = serde_json::from_slice(&std::fs::read(argument(&args, "--request")?)?)?;
                 code=1; stderr="inference_failed: ORT dispatch failed\n".into();
                 format!("{}\n", json!({"event":"mogeNative","version":1,"jobId":request.job_id,"device":request.device,"stage":"prediction","phase":"failed"}))
             },
             "geometry_incompatible" | "geometry_oom" if engine=="geometry" => {
-                use ooo_splat_inference::geometry_job as job;
+                use quartet_splat_inference::geometry_job as job;
                 let path=safe_path(&h.root,Path::new(argument(&args,if stage=="pair" {"--geometry-capability"} else {"--geometry-request"})?))?;
                 let request=job::Request::read(&path).map_err(invalid)?;
                 let reason=if outcome=="geometry_oom" {job::Fallback::AllocationOom} else {job::Fallback::AdapterUnavailable};
@@ -558,9 +558,9 @@ pub async fn execute(
             },
             "webgpu_incompatible" | "io_then_incompatible" if engine=="inference" && stage=="predict" => {
                 let path=safe_path(&h.root,Path::new(argument(&args,"--request")?))?;
-                let req:ooo_splat_inference::Request=serde_json::from_reader(std::fs::File::open(path)?)?;
+                let req:quartet_splat_inference::Request=serde_json::from_reader(std::fs::File::open(path)?)?;
                 if !artifacts::matches_fixture_gpu(h, &req) { return Err(invalid("expected the qualified Dawn adapter")); }
-                code=ooo_splat_inference::GPU_INCOMPATIBLE_EXIT;
+                code=quartet_splat_inference::GPU_INCOMPATIBLE_EXIT;
                 if outcome == "io_then_incompatible" { stderr.push_str("failed to open inference output: access is denied\n"); }
                 stderr.push_str("{\"event\":\"webgpuIncompatible\",\"reason\":\"no_gpu_compute\"}\n");String::new()
             },

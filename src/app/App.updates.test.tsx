@@ -17,7 +17,7 @@ import { App } from "./App";
 const update: UpdateCheckResult = {
   currentVersion: "0.6.0", status: "updateAvailable", checkedAt: "2026-10-11T08:00:00Z", fromCache: true,
   release: { version: "0.6.1", publishedAt: "2026-10-11T08:00:00Z", notes: { "zh-CN": ["更新"], en: ["Update"] },
-    downloads: { github: "https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1", quark: null, quarkCode: null } },
+    downloads: { github: "https://github.com/shizelun/quartetsplat/releases/tag/0.6.1", quark: null, quarkCode: null } },
 };
 
 describe("App update notifications", () => {
@@ -25,7 +25,7 @@ describe("App update notifications", () => {
   let root: Root;
   beforeEach(() => {
     (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-    localStorage.clear(); localStorage.setItem("ooo-splat-language", "zh-CN");
+    localStorage.clear(); localStorage.setItem("quartet-splat-language", "zh-CN");
     mocks.check.mockReset().mockResolvedValue(update);
     mocks.telemetry.mockReset().mockResolvedValue({ analyticsEnabled: false, consentDecided: true, deliveryStatus: "configured" });
     useAppStore.setState({ phase: "idle", engines: [], projects: [], events: [], error: null, latestEvent: null, liveTask: null });

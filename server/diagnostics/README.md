@@ -2,8 +2,8 @@
 
 These are integration sources, **not a deployed endpoint**. The production service lives in a separate project. Do not publish a client with an enabled success promise until this endpoint and retention job are deployed.
 
-1. Apply `db/migrations/20261002_create_ooosplat_error_reports.sql`.
-2. Reuse **POST `/api/telemetry/event`** (`https://www.ooolab.cn/api/telemetry/event`). Before the existing anonymous analytics validator, dispatch requests with **`X-OOOSplat-Report: diagnostic-v1`** to `createDiagnosticReportHandler(database, rateLimiter)`. All other requests continue through the existing analytics handler unchanged. This header is a protocol discriminator, not an identity or authentication credential. Diagnostic validation, persistence, consent and retention remain independent; do not pass diagnostic payloads through analytics' no-logs privacy validator or store them as analytics events.
+1. Apply `db/migrations/20261002_create_quartetsplat_error_reports.sql`.
+2. Reuse **POST `/api/telemetry/event`** (`https://www.ooolab.cn/api/telemetry/event`). Before the existing anonymous analytics validator, dispatch requests with **`X-QuartetSplat-Report: diagnostic-v1`** to `createDiagnosticReportHandler(database, rateLimiter)`. All other requests continue through the existing analytics handler unchanged. This header is a protocol discriminator, not an identity or authentication credential. Diagnostic validation, persistence, consent and retention remain independent; do not pass diagnostic payloads through analytics' no-logs privacy validator or store them as analytics events.
 3. Supply a PostgreSQL pool-compatible `query(sql, parameters)` adapter. A receipt is returned only after the insert completes; report UUIDs make retry inserts idempotent.
 4. Use the existing production distributed rate limiter with **5 requests/minute per trusted connection IP**. `createReportRateLimiter` is a single-process reference; it retains only server-secret HMACs for one minute. Use a server-only secret. A multi-instance deployment must enforce the same limit at the gateway or shared store. Never trust client-supplied forwarding headers without the hosting provider's trusted-proxy integration.
 5. Limit request bodies to **128 KiB** and set a request-body timeout at the gateway. Preserve the handler's streamed size limit, strict field validation and parameterized SQL.
@@ -19,7 +19,7 @@ Framework-neutral routing in the existing service:
 const handleDiagnostic = createDiagnosticReportHandler(database, rateLimiter);
 
 export function handleEvent(request: Request, trustedAddress: string) {
-  if (request.headers.get("x-ooosplat-report") === "diagnostic-v1") {
+  if (request.headers.get("x-quartetsplat-report") === "diagnostic-v1") {
     return handleDiagnostic(request, trustedAddress);
   }
   return existingAnalyticsHandler(request, trustedAddress);

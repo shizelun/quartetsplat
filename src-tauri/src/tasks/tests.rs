@@ -1312,7 +1312,7 @@ async fn all_stop_reasons_continue_with_saved_actual_recipe_and_spent_allowances
             auto_retry_enabled: true,
             geometry_assistance_enabled: geometry,
             geometry_view_policy: (geometry == Some(true))
-                .then_some(ooo_splat_inference::geometry_schedule::Policy::Bounded64V2),
+                .then_some(quartet_splat_inference::geometry_schedule::Policy::Bounded64V2),
             frame_sampling_ratio: Some(0.4),
             frame_sampling_fps: None,
         };
@@ -4065,7 +4065,7 @@ async fn task_start_reports_runner_metrics_for_generation_resume_and_reshoot() {
             .nth(index)
             .unwrap();
         if index == 0 || index == 4 {
-            eprintln!("OOOSPLAT_TELEMETRY_DEBUG {evaluation}");
+            eprintln!("QUARTETSPLAT_TELEMETRY_DEBUG {evaluation}");
         }
         assert!(run_ids.insert(
             evaluation["properties"]["runId"]
@@ -5137,11 +5137,11 @@ async fn activity_pages_preserve_verified_bridge_and_legacy_reshoot_summaries_on
 /// Explicit local verification only: reads the named task registry and bounded
 /// registered journal tails. It never starts engines or writes user assets.
 #[test]
-#[ignore = "requires OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY naming an existing local task registry"]
+#[ignore = "requires QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY naming an existing local task registry"]
 fn real_activity_journal_count_redaction_read_only_regression() {
     use std::io::{Read, Seek, SeekFrom};
-    let registry_path = std::env::var_os("OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY")
-        .expect("set OOOSPLAT_ACTIVITY_VALIDATION_REGISTRY for this explicit read-only check");
+    let registry_path = std::env::var_os("QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY")
+        .expect("set QUARTETSPLAT_ACTIVITY_VALIDATION_REGISTRY for this explicit read-only check");
     let registry: Registry =
         serde_json::from_slice(&std::fs::read(registry_path).unwrap()).unwrap();
     let mut tasks = registry.tasks.into_values().collect::<Vec<_>>();

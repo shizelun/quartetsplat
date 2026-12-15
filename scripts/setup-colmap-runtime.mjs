@@ -91,7 +91,7 @@ export function commitColmapRuntime(staged, destination, verify, rename = rename
   }
 }
 
-export function installColmapRuntime(platform, { localArchive = process.env.OOOSPLAT_COLMAP_ENGINE_ARCHIVE } = {}) {
+export function installColmapRuntime(platform, { localArchive = process.env.QUARTETSPLAT_COLMAP_ENGINE_ARCHIVE } = {}) {
   const expected = runtimeLock.platforms[platform];
   if (!expected) throw new Error("Expected windows, linux or macos");
   for (const [label, hash] of [["COLMAP archive", expected.archiveSha256], ["COLMAP SHA256SUMS", expected.integritySha256], ["COLMAP BUILD-INFO", expected.buildInfoSha256]]) assertHashPin(hash, label);

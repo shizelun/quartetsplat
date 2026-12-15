@@ -9,7 +9,7 @@ use std::{collections::BTreeMap, io::Write};
 
 const POINTS: usize = 32;
 pub(super) fn geometry_compute(h: &Harness, args: &[String]) -> Result<String> {
-    use ooo_splat_inference::geometry_job as job;
+    use quartet_splat_inference::geometry_job as job;
     let path = safe_path(
         &h.root,
         Path::new(super::engine::argument(args, "--geometry-request")?),
@@ -66,7 +66,7 @@ pub(super) fn prepare_inputs(h: &Harness) -> Result<()> {
         // build-time resource lock, Dawn binding request and asset hashes.
         let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("../engines/inference/bundle");
         let manifest = source.join("resources.json");
-        let resources = ooo_splat_inference::Resources::read(&manifest).map_err(invalid)?;
+        let resources = quartet_splat_inference::Resources::read(&manifest).map_err(invalid)?;
         let dir = h.root.join("engines/geometry");
         for asset in resources.assets() {
             let file = dir.join(&asset.path);
@@ -79,7 +79,7 @@ pub(super) fn prepare_inputs(h: &Harness) -> Result<()> {
             std::fs::copy(manifest, dir.join("resources.json"))?;
         }
     } else if h.scenario.geometry {
-        use ooo_splat_inference as inference;
+        use quartet_splat_inference as inference;
         // The native test process supplies external facts only. No ONNX DLL,
         // executable or model weights are opened by any real engine in E2E.
         let dir = h.root.join("engines/geometry");
@@ -99,7 +99,7 @@ pub(super) fn prepare_inputs(h: &Harness) -> Result<()> {
             bundled: false,
             platform: std::env::consts::OS.into(),
             architecture: std::env::consts::ARCH.into(),
-            worker: placeholder("ooo-splat-inference.exe")?,
+            worker: placeholder("quartet-splat-inference.exe")?,
             runtime: placeholder("onnxruntime.dll")?,
             runtime_version: if h.scenario.geometry_webgpu {
                 "1.24.4"
@@ -176,7 +176,7 @@ pub(super) fn prepare_inputs(h: &Harness) -> Result<()> {
             if !path.exists() {
                 std::fs::write(
                     path,
-                    b"OOOSplat E2E video identity; metadata supplied by process adapter",
+                    b"QuartetSplat E2E video identity; metadata supplied by process adapter",
                 )?;
             }
         } else if i.kind == "images" {
@@ -297,8 +297,8 @@ fn bundled_adapter(h: &Harness, index: u32) -> Option<String> {
     (index < if h.scenario.multiple_gpus { 2 } else { 1 }).then(|| format!("E2E GPU {index}"))
 }
 
-pub(super) fn matches_fixture_gpu(h: &Harness, request: &ooo_splat_inference::Request) -> bool {
-    let ooo_splat_inference::Device::WebGpu { index } = request.device else {
+pub(super) fn matches_fixture_gpu(h: &Harness, request: &quartet_splat_inference::Request) -> bool {
+    let quartet_splat_inference::Device::WebGpu { index } = request.device else {
         return false;
     };
     if h.scenario.geometry_bundled {
@@ -314,7 +314,7 @@ pub(super) fn probe_adapter(
     args: &[String],
     outcome: &str,
 ) -> Result<(i32, String, String)> {
-    use ooo_splat_inference as inference;
+    use quartet_splat_inference as inference;
     let path = safe_path(
         &h.root,
         Path::new(engine::argument(args, "--probe-webgpu")?),
@@ -390,7 +390,7 @@ pub(super) fn probe_adapter(
 }
 
 pub(super) fn geometry_maps(h: &Harness, args: &[String]) -> Result<String> {
-    use ooo_splat_inference as inference;
+    use quartet_splat_inference as inference;
     let request: inference::Request =
         serde_json::from_reader(std::fs::File::open(engine::argument(args, "--request")?)?)?;
     for path in [

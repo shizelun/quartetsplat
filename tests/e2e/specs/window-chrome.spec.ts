@@ -8,7 +8,7 @@ test('one titlebar retains native window actions, scaled layout and preview cont
   const controls = header.locator('.window-controls');
   await expect(header).toHaveCount(1);
   await expect(controls.getByRole('button')).toHaveCount(3);
-  await expect(header.locator('.brand-name')).toHaveText('OOOSplat');
+  await expect(header.locator('.brand-name')).toHaveText('QuartetSplat');
   await expect(header.locator('.version-tag')).not.toContainText('LOCAL');
   await expect(header.locator('.brand-mark, .brand-lockup img')).toHaveCount(0);
   expect(await nativeState(app, 'is_decorated')).toBe(false);

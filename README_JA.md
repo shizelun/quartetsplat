@@ -1,54 +1,46 @@
 <p align="center">
-  <img src="assets/readme-logo.svg" alt="OOOSplat のロゴ" width="180">
+  <img src="assets/readme-logo.svg" alt="QuartetSplat のロゴ" width="180">
 </p>
 
-<h1 align="center">OOOSplat</h1>
+<h1 align="center">QuartetSplat</h1>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat" alt="License: Apache-2.0"></a>
-  <a href="https://github.com/ooolabdev/ooosplat/tree/main"><img src="https://img.shields.io/badge/version-v0.9.1-blue?style=flat" alt="Version: v0.9.1"></a>
+  <a href="https://github.com/shizelun/quartetsplat/tree/main"><img src="https://img.shields.io/badge/version-v1.0.0-blue?style=flat" alt="Version: v1.0.0"></a>
   <a href="#システム要件"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue?style=flat" alt="Platforms: Windows, Linux, macOS"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ooolabdev/ooosplat/releases/latest"><strong>ダウンロード</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
+  <a href="https://github.com/shizelun/quartetsplat/releases/latest"><strong>ダウンロード</strong></a> | <a href="README.md">中文</a> | <a href="README_EN.md">English</a> | <a href="README_JA.md">日本語</a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/177239?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-177239" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/177239" alt="ooolabdev%2Fooosplat | Trendshift" width="250" height="55"/></a>
-</p>
-
-OOOSplat は、通常の動画やパノラマ動画、画像シーケンスを 3D Gaussian Splatting のプロジェクトに変換するローカルのデスクトップアプリケーションです。素材、プロジェクトのディレクトリ、品質プリセットを選ぶだけで、生成、プレビュー、編集、書き出しまで行えます。
+QuartetSplat は、通常の動画やパノラマ動画、画像シーケンスを 3D Gaussian Splatting のプロジェクトに変換するローカルのデスクトップアプリケーションです。素材、プロジェクトのディレクトリ、品質プリセットを選ぶだけで、生成、プレビュー、編集、書き出しまで行えます。
 
 Windows と Apple Silicon 向けの macOS Alpha では、FFmpeg、FFprobe、COLMAP、Brush がアプリケーションに同梱されています。Linux のサポートは、引き続き Ubuntu 24.04 LTS x86_64 の Alpha に限られます。生成のすべての段階はユーザー自身の CPU と GPU で動作し、入力素材、プロジェクトのデータ、モデル、ログを、クラウドの再構成サービスや学習サービスにアップロードする必要はありません。
 
-予定している作業については [OOOSplat のロードマップ](ROADMAP_EN.md)を参照してください。
+予定している作業については [QuartetSplat のロードマップ](ROADMAP_EN.md)を参照してください。
 
-> **0.9.1** では、生成の安定性と使いやすさを改善し、背景と前景のマスクを個別に指定できるようにしました。GPU の選択、深度・法線による補助、再構成失敗時の案内、プレビューと書き出しも改善しています。
+> **1.0.0** は QuartetSplat の最初のバージョンで、OOOSplat 0.9.1 のソースに基づいています。生成の安定性と使いやすさはそのまま引き継ぎ、背景・前景マスク、GPU の選択、深度・法線補助、再構成失敗時の案内、プレビューと書き出しを含みます。
 >
-> このページは `main` の 0.9.1 のソースコードについて説明しています。公開済みのインストーラーと対応プラットフォームは [Releases](https://github.com/ooolabdev/ooosplat/releases) を参照してください。
+> このページは `main` の 1.0.0 のソースコードについて説明しています。公開済みのインストーラーと対応プラットフォームは [Releases](https://github.com/shizelun/quartetsplat/releases) を参照してください。
 
-## OOOSplat を選ぶ理由
+## QuartetSplat を選ぶ理由
 
-- **ワンクリックで Gaussian を生成**：入力の動画または画像シーケンスのフォルダー、プロジェクトのディレクトリ、品質プリセットを選びます。あとは OOOSplat が、画像の準備、COLMAP によるカメラの再構成、Brush による学習、`final.ply` の公開までを実行するので、エンジンの手動設定やコマンドラインでの手順の組み立ては必要ありません。
-- **簡単に始められる**：Gaussian Splatting の専門的な設定を理解している必要はありません。OOOSplat がデバイスの性能、素材の種類、解像度に応じて、適切なフレーム抽出、再構成、学習のパラメーターを自動で設定します。画面の案内に従って素材、プロジェクトのディレクトリ、品質プリセットを選ぶだけで生成を開始できます。
+- **ワンクリックで Gaussian を生成**：入力の動画または画像シーケンスのフォルダー、プロジェクトのディレクトリ、品質プリセットを選びます。あとは QuartetSplat が、画像の準備、COLMAP によるカメラの再構成、Brush による学習、`final.ply` の公開までを実行するので、エンジンの手動設定やコマンドラインでの手順の組み立ては必要ありません。
+- **簡単に始められる**：Gaussian Splatting の専門的な設定を理解している必要はありません。QuartetSplat がデバイスの性能、素材の種類、解像度に応じて、適切なフレーム抽出、再構成、学習のパラメーターを自動で設定します。画面の案内に従って素材、プロジェクトのディレクトリ、品質プリセットを選ぶだけで生成を開始できます。
 - **AI エージェント向けの設計**：AI エージェントから直接操作でき、素材の確認、ユーザーへの確認、生成の開始や続行、進捗の確認、保存済みモデルの書き出しに対応しています。デスクトップ UI と同じ生成処理を利用でき、画面操作を自動化する必要はありません。
 - **クロスプラットフォーム対応**：Windows に対応し、Apple Silicon 向け macOS Alpha と Ubuntu 24.04 x86_64 Alpha も提供しています。OS とプロセッサーの具体的な要件は、下記の互換性のセクションを参照してください。
 - **計算処理はすべてローカル**：再構成と学習は、リモートの計算サービスを使わずにユーザー自身のマシン上で動きます。COLMAP は、互換性のあるローカルの NVIDIA GPU があれば自動的にそれを使い、なければ CPU にフォールバックするので、処理とデータの両方をユーザーの管理下に置けます。
-
-## デモ動画
-
-https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## インターフェースのプレビュー
 
 ### タスクの作成と管理
 
-![OOOSplat のタスク作成とタスク一覧のワークスペース](assets/screenshots/task-workspace.png)
+![QuartetSplat のタスク作成とタスク一覧のワークスペース](assets/screenshots/task-workspace.png)
 
 ### Gaussian Splat のプレビューと調整
 
-![OOOSplat の Gaussian Splat のプレビューと変形のワークスペース](assets/screenshots/gaussian-preview.png)
+![QuartetSplat の Gaussian Splat のプレビューと変形のワークスペース](assets/screenshots/gaussian-preview.png)
 
 ## 主な機能
 
@@ -84,7 +76,7 @@ https://github.com/user-attachments/assets/5b9e8cef-4c71-4bfa-ba23-641fcdd37659
 
 ## アーキテクチャの概要
 
-![OOOSplat のアーキテクチャ：共通タスクサービスと生成パイプライン](assets/screenshots/architecture-ja.svg)
+![QuartetSplat のアーキテクチャ：共通タスクサービスと生成パイプライン](assets/screenshots/architecture-ja.svg)
 
 ## 処理パイプライン
 
@@ -107,7 +99,7 @@ Videos or image sets
 - WebView2 Runtime への対応。
 - 動画の書き出しには、WebView2 で WebCodecs の AVC に対応している必要があります。エンコードを使えない場合でもアニメーションモードは引き続き使え、書き出しが無効になっている理由を UI が表示します。
 - Brush の学習に使える GPU のグラフィックスバックエンド。単体の GPU を推奨します。
-- COLMAP の CUDA による高速化には、NVIDIA の GPU、Windows のドライバー 580.00 以降、Compute Capability 7.5 以上が必要です。これらの要件を満たさない場合、OOOSplat は自動的に CPU を使います。手動での設定は必要ありません。
+- COLMAP の CUDA による高速化には、NVIDIA の GPU、Windows のドライバー 580.00 以降、Compute Capability 7.5 以上が必要です。これらの要件を満たさない場合、QuartetSplat は自動的に CPU を使います。手動での設定は必要ありません。
 - 元素材のコピー、入力画像、COLMAP のデータ、Brush の中間ファイル、最終的な PLY のための十分なディスク容量。長い動画、大きな画像シーケンス、高い品質プリセットでは、かなりの容量が必要になることがあります。
 - インストーラーはマシン単位でインストールするため、管理者権限が必要になる場合があります。
 
@@ -116,7 +108,7 @@ Videos or image sets
 > 現在の配布物は、M1 以降の Apple Silicon の Mac 向けの、署名も公証もされていない `.app`/`.dmg` の Alpha です。Intel の Mac と Universal Binary には対応していません。
 
 - ネイティブの arm64 の FFmpeg 8.1.2、本物のスタンドアロンの FFprobe、COLMAP 4.2.1 の Ceres CPU の CLI 専用版、OOOBrush ooo-v1.2.0 の CLI を同梱しています。
-- ユーザーが Homebrew をインストールする必要はなく、OOOSplat が Homebrew やシステムの `PATH` にあるエンジンにフォールバックすることもありません。
+- ユーザーが Homebrew をインストールする必要はなく、QuartetSplat が Homebrew やシステムの `PATH` にあるエンジンにフォールバックすることもありません。
 - この Alpha では、COLMAP は常に CPU を使います。Brush は利用できる Metal のグラフィックスバックエンドを独自に選び、UI がこの違いを説明します。
 - 初回起動時に、署名のない Alpha が Gatekeeper にブロックされることがあります。アプリの入手元と完全性を確認したうえで、[Apple の開き方の説明](https://support.apple.com/en-us/102445)に従い、システム設定 → プライバシーとセキュリティの「このまま開く」を使ってください。[macOS 15 以降では、Control キーを押しながらクリックして開く方法は使えなくなりました](https://developer.apple.com/news/?id=saqachfa)。
 
@@ -142,10 +134,10 @@ sudo apt install -y \
 
 グラフィックアダプターに合った動作する Vulkan のドライバーをインストールしてください。たとえば、NVIDIA のプロプライエタリなドライバーや、AMD/Intel 向けの Mesa です。同梱の COLMAP は、互換性のある NVIDIA のデバイスでは CUDA/Caspar を、それ以外では CPU/Ceres を使います。Brush はグラフィックスバックエンドを独自に選びます。CPU のみのソフトウェアの Vulkan は、まだエンドツーエンドで検証していません。
 
-main ブランチの GitHub Actions の実行から `OOOSplat-0.9.1-x64-linux` の Artifact をダウンロードしたら、次のコマンドでインストールします：
+main ブランチの GitHub Actions の実行から `QuartetSplat-1.0.0-x64-linux` の Artifact をダウンロードしたら、次のコマンドでインストールします：
 
 ```bash
-sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
+sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb
 ```
 
 `.deb` が Ubuntu のパッケージマネージャーでインストールするのは FFmpeg/FFprobe だけで、固定したバージョンの COLMAP と Brush のランタイムは同梱されています。
@@ -154,10 +146,10 @@ sudo apt install ./OOOSplat-0.9.1-x64-linux.deb
 
 サンプル素材：生成のワークフローをテストしたり試したりするには、[Quark Drive からダウンロード](https://pan.quark.cn/s/1dde892a1324)してください。
 
-1. 0.9.1 のインストーラー公開後：Windows では `OOOSplat-0.9.1-x64-windows.exe` を実行します。Apple Silicon の Mac では `OOOSplat-0.9.1-arm64-macos.dmg` を開き、OOOSplat を「アプリケーション」にドラッグします。Ubuntu 24.04 では `sudo apt install ./OOOSplat-0.9.1-x64-linux.deb` を実行します。
-2. OOOSplat を起動し、上部バーにある同梱エンジンの状態が正常であることを確認します。右上の `EN / 中文` を使うと、インターフェースの言語をすぐに切り替えられます。
+1. 1.0.0 のインストーラー公開後：Windows では `QuartetSplat-1.0.0-x64-windows.exe` を実行します。Apple Silicon の Mac では `QuartetSplat-1.0.0-arm64-macos.dmg` を開き、QuartetSplat を「アプリケーション」にドラッグします。Ubuntu 24.04 では `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb` を実行します。
+2. QuartetSplat を起動し、上部バーにある同梱エンジンの状態が正常であることを確認します。右上の `EN / 中文` を使うと、インターフェースの言語をすぐに切り替えられます。
 3. 「Task List → New Tasks」で下書きを選ぶか、Add を選び、Add files、Add folders、またはドラッグ＆ドロップで素材を追加します。素材ごとの判別が終わるのを待ち、種類がはっきりしない場合は、その素材の入力欄で通常かパノラマかの処理を選びます。 マスクを使う場合は、素材を選択して詳細欄で背景・前景マスクを指定します。
-4. プロジェクトのルートを選びます。OOOSplat は最後に使った場所を記憶します。
+4. プロジェクトのルートを選びます。QuartetSplat は最後に使った場所を記憶します。
 5. Fast、Balanced、Detailed のいずれかの品質プリセットを選びます。動画はデフォルトで 6/8/12 FPS を残します。More settings を開くと、動画ごとに残すフレームレートを調整できます。
 6. Hardware で使用する GPU を確認・変更し、COLMAP の高速化と補助計算の利用可否を確認します。必要なら初期設定でオフの深度・法線補助を有効にしてから「Start Generation」を選びます。100 枚を超える画像セットごとに、開始前に撮影順への回答が必要です。深度合成したマクロ画像では Unordered を選んでください。
 7. 選んだタスクの段階、進捗、ログを左側で確認します。右側の任意のタスクをクリックすると詳細が切り替わります。生成したプロジェクトは Completed か Unfinished に表示され、完了したプロジェクトでは Preview を使えます。
@@ -226,24 +218,24 @@ Detailed の学習解像度は VRAM による段階分けを使いません。Au
 アプリケーションの設定とプロジェクトのインデックスは、次の場所に保存されます：
 
 ```text
-%LOCALAPPDATA%\SplatStudio\settings.json
-%LOCALAPPDATA%\SplatStudio\project-index.json
-%LOCALAPPDATA%\SplatStudio\tasks.json
-%LOCALAPPDATA%\SplatStudio\telemetry.json
+%LOCALAPPDATA%\QuartetSplat\settings.json
+%LOCALAPPDATA%\QuartetSplat\project-index.json
+%LOCALAPPDATA%\QuartetSplat\tasks.json
+%LOCALAPPDATA%\QuartetSplat\telemetry.json
 ```
 
 これらは Windows のパスです。macOS と Linux では、それぞれのローカルのアプリケーションデータのディレクトリを使います。開始していない下書き、UI の設定、プレビューのビューはローカルの WebView のストレージに保存され、プロジェクトのファイルと一緒には移動しません。
 
 ## 匿名の利用統計
 
-OOOSplat は、安定性と段階ごとの所要時間を把握するため、デフォルトで匿名の利用統計を収集します。右上の **Settings -> Privacy** でいつでもオフにでき、オフにすると匿名の分析のリクエストは送られません。
+このビルドには統計の送信先が設定されていません。**Settings -> Privacy** の匿名統計のオン／オフにかかわらず、統計リクエストは一切送信されません。以下の項目は、`config/telemetry-endpoint.txt` に独自のエンドポイントを設定して再ビルドした場合にのみ適用される内容です。
 
 送信される内容：
 
 | フィールド | 説明 |
 | --- | --- |
 | インストール ID | 初回起動時に生成されるランダムな UUID。ハードウェアのシリアル番号、MAC アドレス、デバイスのフィンガープリントは読み取りません |
-| アプリのバージョン、OS、CPU のアーキテクチャ | たとえば `0.9.1` / `windows` / `x86_64` |
+| アプリのバージョン、OS、CPU のアーキテクチャ | たとえば `1.0.0` / `windows` / `x86_64` |
 | イベント名 | `daily_active`、`generation_started`、`generation_completed`、`generation_failed`、`pipeline_stage_completed`、`planner_evaluation`。`daily_active` は 1 日に最大 1 回送られ、アプリのバージョンが変わった日にはもう 1 回送られます |
 | 品質プリセットと入力の種類 | `balanced` / `video` のような列挙値。画像入力では `images`、画像と動画の混合入力では `mixed` を報告します |
 | 段階ごとと全体の所要時間 | ミリ秒 |
@@ -300,7 +292,7 @@ Windows と Ubuntu では、`npm run setup:engines` が COLMAP と Brush をダ�
 
 ソースコードから深度・法線補助をテストする場合は、各プラットフォームのエンジンを準備した後に Python 3.11 をインストールし、アプリを起動する前に `npm run prepare:inference` を実行してください。通常の生成や UI の開発ではこの手順を省略できます。初回の利用時や推論ランタイムの更新時にリソースを準備し、普段の開発には引き続き `npm run tauri -- dev` を使用します。
 
-ローカルの開発キャッシュの場所を変更する場合は、Git の管理対象外となる `.ooosplat-dev.local.json`（例：`{"env":{"CARGO_HOME":"../cargo-cache"}}`）を任意で作成できます。ローカルで `npm run tauri -- dev` を実行する際にのみ読み込まれ、通常の Fork、CI、パッケージの作成には設定不要です。
+ローカルの開発キャッシュの場所を変更する場合は、Git の管理対象外となる `.quartetsplat-dev.local.json`（例：`{"env":{"CARGO_HOME":"../cargo-cache"}}`）を任意で作成できます。ローカルで `npm run tauri -- dev` を実行する際にのみ読み込まれ、通常の Fork、CI、パッケージの作成には設定不要です。
 
 ### Windows の開発環境
 
@@ -329,7 +321,7 @@ npm run verify:licenses
 npm run tauri -- dev
 ```
 
-リポジトリのルートで `./scripts/start-app-linux.sh`（または `npm run start:app:linux`）を実行すると、ローカルのエンジンとライセンスの対応を検証し、ソースが変わった場合だけリリース用の実行ファイルをビルドし直して、OOOSplat を起動します。
+リポジトリのルートで `./scripts/start-app-linux.sh`（または `npm run start:app:linux`）を実行すると、ローカルのエンジンとライセンスの対応を検証し、ソースが変わった場合だけリリース用の実行ファイルをビルドし直して、QuartetSplat を起動します。
 
 Ubuntu のセットアップでは、検証済みの COLMAP を `engines/linux/colmap/` に、Brush を `engines/linux/brush/` に復元します。FFmpeg/FFprobe はシステムのパッケージのままです。`.deb` には COLMAP/Brush が組み込まれており、システムの COLMAP には依存しません。
 
@@ -384,14 +376,14 @@ npm run package:windows
 NSIS のインストーラーは次の場所に書き出されます：
 
 ```text
-dist-artifacts\OOOSplat-0.9.1-x64-windows.exe
+dist-artifacts\QuartetSplat-1.0.0-x64-windows.exe
 ```
 
 最初のビルドの前に `npm run setup:engines` を実行し、ビルド用の Python 3.11 を用意してください。正式なパッケージングでは固定バージョンの MoGe-2 とネイティブ推論ランタイムをダウンロードして検証し、以降はローカルキャッシュを再利用します。インストール後に Python やモデルの追加取得は不要です。モデル本体は約 419 MB です。
 
 ## CLI
 
-リポジトリには、診断用の `splatstudio` CLI も用意されています：
+リポジトリには、診断用の `quartetsplat-cli` CLI も用意されています：
 
 CLI の `generate` は、呼び出すたびに新しいタスクを作成します。独立した照会、キャンセル、続行のコマンドはまだありません。既存タスクを続行するには、デスクトップアプリか MCP を使ってください。
 
@@ -399,27 +391,27 @@ CLI の `generate` は、呼び出すたびに新しいタスクを作成しま�
 
 ```powershell
 # Check all bundled engines
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- health
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- health
 
 # Read video metadata
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- probe "D:\Videos\orbit.mp4"
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- probe "D:\Videos\orbit.mp4"
 
 # Show the frame extraction plan without writing frames
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- plan "D:\Videos\orbit.mp4" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- plan "D:\Videos\orbit.mp4" --quality balanced
 
 # Extract frames only
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- extract "D:\Videos\orbit.mp4" "D:\Frames" --quality fast
 
 # Run the complete pipeline
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Videos\orbit.mp4" --projects-root "D:\Splat Projects" --quality balanced
 
 # Use the same command with a folder for an image sequence
-cargo run --manifest-path src-tauri\Cargo.toml --bin splatstudio -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
+cargo run --manifest-path src-tauri\Cargo.toml --bin quartetsplat-cli -- generate "D:\Photos\object" --projects-root "D:\Splat Projects" --quality balanced
 ```
 
-開発や診断のために、グローバルな `--engine-dir <path>` 引数か `OOOSPLAT_ENGINE_DIR` 環境変数で、デフォルトのエンジンのディレクトリを上書きできます。
+開発や診断のために、グローバルな `--engine-dir <path>` 引数か `QUARTETSPLAT_ENGINE_DIR` 環境変数で、デフォルトのエンジンのディレクトリを上書きできます。
 
-Linux の FFmpeg/FFprobe は、それぞれ個別の環境変数／PATH による検出を維持します。Brush のデフォルトは管理下の `linux/brush/brush_app` で、PATH へのフォールバックはありません。診断用に明示的に `OOOSPLAT_BRUSH` で上書きする場合は、新しい CLI に対応している必要があります。COLMAP は管理下のルートの下にある `linux/colmap/bin/colmap` としてのみ解決され、個別の `OOOSPLAT_COLMAP` や PATH へのフォールバックはありません。
+Linux の FFmpeg/FFprobe は、それぞれ個別の環境変数／PATH による検出を維持します。Brush のデフォルトは管理下の `linux/brush/brush_app` で、PATH へのフォールバックはありません。診断用に明示的に `QUARTETSPLAT_BRUSH` で上書きする場合は、新しい CLI に対応している必要があります。COLMAP は管理下のルートの下にある `linux/colmap/bin/colmap` としてのみ解決され、個別の `QUARTETSPLAT_COLMAP` や PATH へのフォールバックはありません。
 
 ## MCP（オプション）
 
@@ -433,11 +425,11 @@ MCP では、内蔵された深度・法線補助のリソース状態、実際�
 
 ### COLMAP が GPU ではなく CPU を使っているのはなぜですか？
 
-生成前に Hardware で使用する GPU を選べます。Windows と Ubuntu では、固定したバージョンの CUDA のランタイムが正常で、NVIDIA のドライバー 580.00 以降と Compute Capability 7.5 以上であることが確認できた場合に、OOOSplat は選択した対応 GPU で COLMAP の高速化を有効にします。Caspar では、さらに小さな BA のテストに成功する必要があります。失敗した場合は Ceres CPU を選びますが、それ以外の点で利用できる SIFT の GPU による高速化は無効にしません。設定のページには検出した能力が表示され、実行中のタスクの詳細とログには実際に使われているバックエンドが表示されます。バックグラウンドでの検出が一時的にタイムアウトしても、実行中のタスクが CPU に切り替わることはありません。macOS の COLMAP は CPU を使い、Brush はグラフィックスバックエンドを独自に選びます。
+生成前に Hardware で使用する GPU を選べます。Windows と Ubuntu では、固定したバージョンの CUDA のランタイムが正常で、NVIDIA のドライバー 580.00 以降と Compute Capability 7.5 以上であることが確認できた場合に、QuartetSplat は選択した対応 GPU で COLMAP の高速化を有効にします。Caspar では、さらに小さな BA のテストに成功する必要があります。失敗した場合は Ceres CPU を選びますが、それ以外の点で利用できる SIFT の GPU による高速化は無効にしません。設定のページには検出した能力が表示され、実行中のタスクの詳細とログには実際に使われているバックエンドが表示されます。バックグラウンドでの検出が一時的にタイムアウトしても、実行中のタスクが CPU に切り替わることはありません。macOS の COLMAP は CPU を使い、Brush はグラフィックスバックエンドを独自に選びます。
 
 新しい互換性のある通常生成、再撮影、Bridge は、共通の BA 選択を使います。特徴点の合計と幾何検証済みマッチの合計がどちらもデフォルトの 200 万以上で、GPU、カメラ、制約に互換性がある場合、ローカル BA は Ceres、グローバル BA は Caspar を使います。ERP、ERP を含む混在素材、GPS の位置事前情報を使う再構成では引き続き Ceres を使います。既存のタスクは保存済みの適用範囲を維持します。Caspar から Ceres への互換性のためのフォールバックは Automatic retry とは独立しており、GPU を使えば必ず速くなるわけではありません。
 
-### OOOSplat はさまざまな GPU の組み合わせをどう扱いますか？
+### QuartetSplat はさまざまな GPU の組み合わせをどう扱いますか？
 
 COLMAP と Brush は別々の段階です。互換性のある NVIDIA GPU が優先して推奨され、ない場合は利用可能なグラフィックスアダプターの優先順位に従います。他の GPU も直接選択でき、各タスクで使用するデバイスと実行プランが保存されます。
 
@@ -452,13 +444,13 @@ COLMAP と Brush は別々の段階です。互換性のある NVIDIA GPU が優
 
 新しい方針では、Detailed は VRAM による Low、Standard、Large の段階分けではなく、元の学習解像度を使います。通常とパノラマの予算は、上記の品質プリセットにあるそれぞれのルールに従います。学習を開始できても、あらゆる解像度や点数に十分なリソースがあるとは限りません。
 
-アダプターの強制選択と AMD の暗黙のレイヤーの回避策は、個々の `brush_app.exe` の子プロセスにだけ渡されます。OOOSplat は、システムの環境、ドライバーの設定、他のアプリケーションを変更せず、Brush を D3D12 に切り替えることもしません。AMD のみのシステムには、AMD の暗黙のレイヤーの回避策は適用されません。
+アダプターの強制選択と AMD の暗黙のレイヤーの回避策は、個々の `brush_app.exe` の子プロセスにだけ渡されます。QuartetSplat は、システムの環境、ドライバーの設定、他のアプリケーションを変更せず、Brush を D3D12 に切り替えることもしません。AMD のみのシステムには、AMD の暗黙のレイヤーの回避策は適用されません。
 
-Brush のログに `Device Lost` と出た場合、OOOSplat はそれを GPU の OOM と区別し、OOM のリトライは行いません。コンピューターを電源につなぎ、GPU を多く使う他のアプリケーションを閉じ、Windows の設定 → システム → ディスプレイ → グラフィックで `brush_app.exe` を高パフォーマンスに設定してください。点の上限を下げた 1 回のリトライには、上記のとおり、明示的な GPU の OOM、Automatic retry の有効化、信頼できる数が必要です。
+Brush のログに `Device Lost` と出た場合、QuartetSplat はそれを GPU の OOM と区別し、OOM のリトライは行いません。コンピューターを電源につなぎ、GPU を多く使う他のアプリケーションを閉じ、Windows の設定 → システム → ディスプレイ → グラフィックで `brush_app.exe` を高パフォーマンスに設定してください。点の上限を下げた 1 回のリトライには、上記のとおり、明示的な GPU の OOM、Automatic retry の有効化、信頼できる数が必要です。
 
 M シリーズの CPU と GPU はユニファイドメモリを共有しますが、新しい方針では、それを理由に Detailed を Low に格下げすることはありません。ネイティブの解像度での学習は、それでも利用できるリソースを超えることがあります。新しい方針での macOS と Linux のエンドツーエンドのハードウェアのカバー範囲については、検証の記録を参照してください。
 
-### OOOSplat が低い登録率について警告するのはなぜですか？
+### QuartetSplat が低い登録率について警告するのはなぜですか？
 
 登録率が低いのは、たいてい COLMAP が連続して重なり合う視点を十分に見つけられなかったことを意味します。タスクは引き続き Brush に進みますが、結果の品質に影響することがあります。露出が安定し、フレームが鮮明で、動きが連続していて、視点が十分に重なる周回の動画を使ってください。速い回転、強い反射、単色の広い領域、動く被写体は避けてください。
 
@@ -466,7 +458,7 @@ M シリーズの CPU と GPU はユニファイドメモリを共有します�
 
 各プロジェクトは、診断と再開のために、元素材のコピー、入力画像、COLMAP のデータ、Brush の中間ファイルを保持しています。画像シーケンスでは、物理的なコピーの重複を減らすために内部のハードリンクを優先して使います。結果を確認したら、Task List の Delete を使ってプロジェクト全体をごみ箱に移してください。
 
-### final.ply を OOOSplat で直接表示できますか？
+### final.ply を QuartetSplat で直接表示できますか？
 
 はい。タスク一覧で完了したプロジェクトの「Preview」を選ぶと、その `.ply` が専用のプレビューのワークスペースで開きます。「Adjust」では、モデル全体の Transform と、矩形、球、ボックスによる Gaussian の選択ができ、非破壊の削除、切り抜き、反転、元に戻す、やり直しに対応しています。編集はプロジェクトに自動で保存されます。「Save edits」は、モデルのファイルを作らずに、現在の編集とビューが保存されたことを確認するためのものです。「Export」からモデルの形式を直接選ぶと、編集したモデルを作成するか安全に置き換え、元の `final.ply` は変わりません。開き直すと保存済みの編集が復元されます。信頼できる学習カメラがあれば最初の学習ビューを優先し、なければ従来の互換ビューを使用します。黄色の選択と元に戻す履歴は、セッションをまたいで残りません。「Animation」では、5 秒の表示演出、8 秒の衝撃波、連続した周回、透かし入りの縦長／横長の MP4 の書き出し、オフラインの HTML の書き出しが加わります。外部の標準／圧縮 PLY、SOG、SPZ、SPLAT、KSPLAT のファイルは「Completed → Import」から取り込めます。LCC/LCC2、Streamed SOG、2DGS、通常の点群の PLY ファイルには対応していません。
 
@@ -514,16 +506,16 @@ SOG と SPZ はたいてい小さくなりますが、実際のサイズはさ�
 
 ### コード
 
-OOOSplat のファーストパーティのコードと付属のドキュメントは、[Apache License 2.0](LICENSE) のもとで公開されています。著作権の情報は [NOTICE](NOTICE) を参照してください。
+QuartetSplat のファーストパーティのコードと付属のドキュメントは、[Apache License 2.0](LICENSE) のもとで公開されています。著作権の情報は [NOTICE](NOTICE) を参照してください。
 
 ### サードパーティのコンポーネント
 
-FFmpeg / FFprobe、COLMAP、Brush、PlayCanvas、Mediabunny は、引き続きそれぞれのライセンスに従い、OOOSplat と一緒に配布されるからといって Apache-2.0 のソフトウェアになるわけではありません。直接のコンポーネント、バージョン、入手元、ライセンスのファイルについては、[サードパーティの通知](licenses/THIRD_PARTY_NOTICES.txt)と[エンジンのマニフェスト](engines/manifest.json)を参照してください。この一覧は、Qt、Boost、Ceres などの推移的な依存関係を完全に監査したものとして示しているわけではありません。
+FFmpeg / FFprobe、COLMAP、Brush、PlayCanvas、Mediabunny は、引き続きそれぞれのライセンスに従い、QuartetSplat と一緒に配布されるからといって Apache-2.0 のソフトウェアになるわけではありません。直接のコンポーネント、バージョン、入手元、ライセンスのファイルについては、[サードパーティの通知](licenses/THIRD_PARTY_NOTICES.txt)と[エンジンのマニフェスト](engines/manifest.json)を参照してください。この一覧は、Qt、Boost、Ceres などの推移的な依存関係を完全に監査したものとして示しているわけではありません。
 
 ### ブランド
 
-Apache-2.0 は、「OOOSplat」という名前、ロゴ、アイコン、その他の視覚的な識別子を商標として使う許可を与えるものではありません。事実に即した言及、チュートリアル、スクリーンショット、改変していない配布、改変版の命名のルールについては、[OOOSplat の商標ポリシー](TRADEMARK_POLICY.md)を参照してください。
+Apache-2.0 は、「QuartetSplat」という名前、ロゴ、アイコン、その他の視覚的な識別子を商標として使う許可を与えるものではありません。事実に即した言及、チュートリアル、スクリーンショット、改変していない配布、改変版の命名のルールについては、[QuartetSplat の商標ポリシー](TRADEMARK_POLICY.md)を参照してください。
 
 ### 生成されたモデル
 
-`final.ply` やその他の生成された出力は、OOOSplat を使ったというだけで、Apache、GPL、LGPL、その他の同梱のソフトウェアのライセンスに自動的に従うことにはなりません。この記述は、著作権の帰属を決めたり、入力やサードパーティの素材についての権利を与えたりするものではありません。完全な境界については[生成された出力](GENERATED_OUTPUTS.md)を参照してください。
+`final.ply` やその他の生成された出力は、QuartetSplat を使ったというだけで、Apache、GPL、LGPL、その他の同梱のソフトウェアのライセンスに自動的に従うことにはなりません。この記述は、著作権の帰属を決めたり、入力やサードパーティの素材についての権利を与えたりするものではありません。完全な境界については[生成された出力](GENERATED_OUTPUTS.md)を参照してください。

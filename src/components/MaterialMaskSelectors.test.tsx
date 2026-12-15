@@ -17,7 +17,7 @@ describe('per-material mask role controls', () => {
     let root: Root;
     beforeEach(() => {
         (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-        localStorage.setItem('ooo-splat-language', 'zh-CN');
+        localStorage.setItem('quartet-splat-language', 'zh-CN');
         host = document.createElement('div');
         document.body.append(host);
         root = createRoot(host);

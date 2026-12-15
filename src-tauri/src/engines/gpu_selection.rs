@@ -78,7 +78,7 @@ pub struct GpuDeviceOption {
     pub duplicate_model: bool,
     // Native identity is used only between the task and isolated compute worker.
     #[serde(skip)]
-    pub(crate) geometry_adapter: Option<ooo_splat_inference::geometry_job::AdapterBinding>,
+    pub(crate) geometry_adapter: Option<quartet_splat_inference::geometry_job::AdapterBinding>,
 }
 
 impl GpuDeviceOption {
@@ -342,7 +342,7 @@ async fn probe_brush_adapters(executable: &Path) -> Result<Vec<AdapterRecord>> {
         return Err(SplatError::EngineMissing(executable.display().to_string()));
     }
     let missing = std::env::temp_dir().join(format!(
-        "ooosplat-gpu-probe-missing-{}",
+        "quartetsplat-gpu-probe-missing-{}",
         uuid::Uuid::new_v4()
     ));
     let mut command = tokio::process::Command::new(executable);
@@ -520,7 +520,7 @@ fn build_inventory(
                     && (!duplicate_model || adapter.pci_bus_id.is_some())
             })
             .map(
-                |backend| ooo_splat_inference::geometry_job::AdapterBinding {
+                |backend| quartet_splat_inference::geometry_job::AdapterBinding {
                     name: adapter.name.clone(),
                     vendor_id: adapter.vendor_id,
                     device_id: adapter.device_id,
@@ -583,7 +583,7 @@ fn build_inventory(
 pub(crate) async fn geometry_adapter(
     paths: &EnginePaths,
     plan: &ResolvedHardwarePlan,
-) -> Option<ooo_splat_inference::geometry_job::AdapterBinding> {
+) -> Option<quartet_splat_inference::geometry_job::AdapterBinding> {
     #[cfg(feature = "e2e")]
     if crate::testing::enabled() {
         return crate::testing::inventory()

@@ -93,10 +93,10 @@ test.describe('two singleton sources', () => {
     await app.stop();
     const token = await readFile(path.join(app.root,'.owner'),'utf8');
     const cli = async (...extra: string[]) => new Promise<{code:number|null;output:string}>((resolve,reject) => {
-      const child = spawn(e2eExecutable('splatstudio-e2e'), [
+      const child = spawn(e2eExecutable('quartetsplat-cli-e2e'), [
         'generate',file,'--quality','fast','--projects-root',path.join(app.root,'cli-projects'),...extra,
       ], {cwd:path.resolve('.'),windowsHide:true,
-        env:{...process.env,OOOSPLAT_E2E_ROOT:app.root,OOOSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},
+        env:{...process.env,QUARTETSPLAT_E2E_ROOT:app.root,QUARTETSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},
         stdio:['ignore','pipe','pipe']});
       let output='';
       child.stdout.on('data',data=>output+=data);

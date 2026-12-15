@@ -27,15 +27,15 @@ if (mode === 'report') {
   if (process.platform !== 'win32') throw new Error('Native recipe E2E currently requires Windows/WebView2; this is not a browser-only substitute.');
   await mkdir(path.join(root, '.cache/e2e/runs'), { recursive: true });
   const runId = `${new Date().toISOString().replace(/[^0-9]/g, '')}-${randomUUID()}`;
-  env.OOOSPLAT_E2E_REPORT_RUN = runId;
+  env.QUARTETSPLAT_E2E_REPORT_RUN = runId;
   if (process.argv.slice(3).some(arg => /moge-fallback\.spec(?:\.ts)?/i.test(arg))) {
-    env.OOOSPLAT_E2E_REQUIRE_BUNDLE = '1';
+    env.QUARTETSPLAT_E2E_REQUIRE_BUNDLE = '1';
   }
   if (process.argv.slice(3).some(arg => /preview-export\.spec(?:\.ts)?/i.test(arg))) {
-    env.OOOSPLAT_E2E_REQUIRE_PREVIEW = '1';
+    env.QUARTETSPLAT_E2E_REQUIRE_PREVIEW = '1';
   }
   const config = await readFile(path.join(root, 'src-tauri/tauri.e2e.conf.json'), 'utf8');
-  await run('cargo', ['build', '--manifest-path', 'src-tauri/Cargo.toml', '--features', 'e2e', '--bin', 'ooo-splat-e2e', '--bin', 'splatstudio-e2e'], { TAURI_CONFIG: config });
+  await run('cargo', ['build', '--manifest-path', 'src-tauri/Cargo.toml', '--features', 'e2e', '--bin', 'quartet-splat-e2e', '--bin', 'quartetsplat-cli-e2e'], { TAURI_CONFIG: config });
   // Refuse another frontend, including another E2E run. Never connect to it or
   // terminate it. The real application uses a different port and identifier.
   const portCheck = net.createServer();
@@ -46,7 +46,7 @@ if (mode === 'report') {
   await new Promise(resolve => portCheck.close(resolve));
   // Spawn Node directly: Playwright's shell-based webServer can leave a Vite
   // grandchild alive on Windows after test discovery or setup fails.
-  const vite = spawn(node, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '1429', '--strictPort'], { cwd: root, env: { ...env, OOOSPLAT_E2E_FRONTEND: '1' }, stdio: 'inherit', windowsHide: true });
+  const vite = spawn(node, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '1429', '--strictPort'], { cwd: root, env: { ...env, QUARTETSPLAT_E2E_FRONTEND: '1' }, stdio: 'inherit', windowsHide: true });
   try {
     let ready = false;
     for (let n = 0; n < 200; n++) {

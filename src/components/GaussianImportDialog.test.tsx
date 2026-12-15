@@ -35,7 +35,7 @@ async function render(selectionId = "selection") {
 }
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem("ooo-splat-language", "zh-CN");
+  localStorage.setItem("quartet-splat-language", "zh-CN");
   vi.resetAllMocks();
   mocks.probe.mockResolvedValue(probe);
   mocks.begin.mockResolvedValue({ importId: "import", sourceName: "model.ply" });

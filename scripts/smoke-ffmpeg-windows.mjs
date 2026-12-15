@@ -14,7 +14,7 @@ for (const file of manifest.requiredFiles.filter(file => file.path.startsWith("e
   const bytes = fs.readFileSync(path.join(runtime, path.basename(file.path)));
   assert.equal(createHash("sha256").update(bytes).digest("hex").toUpperCase(), file.sha256, file.path);
 }
-const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "OOOSplat FFmpeg 中文 "));
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "QuartetSplat FFmpeg 中文 "));
 function run(binary, args, binaryOutput = false) {
   const result = spawnSync(path.join(runtime, `${binary}.exe`), args, {
     cwd: temporary, encoding: binaryOutput ? undefined : "utf8", windowsHide: true,

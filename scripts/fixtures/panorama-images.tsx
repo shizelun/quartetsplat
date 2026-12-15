@@ -6,7 +6,7 @@ import type { VideoProjection } from '../../src/types/pipeline';
 import '../../src/styles.css';
 
 const locale=new URLSearchParams(location.search).get('locale')==='en'?'en':'zh-CN';
-localStorage.setItem('ooo-splat-language',locale);
+localStorage.setItem('quartet-splat-language',locale);
 const detection={sourceIdentity:'fixture',confirmedErp:false,requiresChoice:true,supportedErp:true,reason:'',previewJpeg:[]};
 function Fixture(){
   const [projection,setProjection]=useState<VideoProjection>('auto');

@@ -16,7 +16,7 @@ use super::initialization::{assess_model, ModelAssessment};
 use crate::error::{Result, SplatError};
 
 const VERSION: u32 = 1;
-pub(super) const RECORD_NAME: &str = "ooosplat-initialization-selection.json";
+pub(super) const RECORD_NAME: &str = "quartetsplat-initialization-selection.json";
 const MODEL_FILES: [&str; 3] = ["cameras.bin", "images.bin", "points3D.bin"];
 const MAX_RECORD_BYTES: u64 = 16 * 1024;
 

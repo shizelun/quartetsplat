@@ -1021,10 +1021,10 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "read-only verification of an existing real ERP project; set OOOSPLAT_BUDGET_REPLAY_PROJECT"]
+    #[ignore = "read-only verification of an existing real ERP project; set QUARTETSPLAT_BUDGET_REPLAY_PROJECT"]
     fn native_current_budget_replay() {
         let project = PathBuf::from(
-            std::env::var_os("OOOSPLAT_BUDGET_REPLAY_PROJECT").expect("existing ERP project"),
+            std::env::var_os("QUARTETSPLAT_BUDGET_REPLAY_PROJECT").expect("existing ERP project"),
         );
         let state_bytes = std::fs::read(project.join("state.json")).unwrap();
         let input = BudgetInput {

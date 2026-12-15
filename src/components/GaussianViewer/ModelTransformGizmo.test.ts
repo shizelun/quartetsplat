@@ -134,7 +134,7 @@ describe("model gizmo transactions and lifecycle", () => {
     native.fire("transform:start"); native.fire("transform:move"); expect(s.change).not.toHaveBeenCalled();
     expect(readGizmoMode()).toBe("translate");
     saveGizmoMode("rotate"); expect(readGizmoMode()).toBe("rotate");
-    localStorage.setItem("ooo-splat-gizmo-mode-v1", "invalid"); expect(readGizmoMode()).toBe("translate");
+    localStorage.setItem("quartet-splat-gizmo-mode-v1", "invalid"); expect(readGizmoMode()).toBe("translate");
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Disabled"); });
     expect(() => saveGizmoMode("off")).not.toThrow();
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("Disabled"); });

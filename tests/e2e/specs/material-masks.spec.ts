@@ -259,7 +259,7 @@ test.describe('MCP and CLI mask recipe parity',()=>{
     const projects=path.join(app.root,'cli-projects');
     await app.stop();
     const result=await new Promise<{code:number|null;output:string}>((resolve,reject)=>{
-      const child=spawn(e2eExecutable('splatstudio-e2e'),['generate','--input-manifest',manifest,'--quality','fast','--geometry-assistance','false','--gpu','e2e-gpu-0','--projects-root',projects],{cwd:path.resolve('.'),windowsHide:true,env:{...process.env,OOOSPLAT_E2E_ROOT:app.root,OOOSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},stdio:['ignore','pipe','pipe']});
+      const child=spawn(e2eExecutable('quartetsplat-cli-e2e'),['generate','--input-manifest',manifest,'--quality','fast','--geometry-assistance','false','--gpu','e2e-gpu-0','--projects-root',projects],{cwd:path.resolve('.'),windowsHide:true,env:{...process.env,QUARTETSPLAT_E2E_ROOT:app.root,QUARTETSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},stdio:['ignore','pipe','pipe']});
       let output='';child.stdout.on('data',chunk=>output+=chunk);child.stderr.on('data',chunk=>output+=chunk);
       child.once('error',reject);child.once('exit',code=>resolve({code,output}));
     });

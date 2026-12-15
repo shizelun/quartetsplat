@@ -116,7 +116,7 @@ describe("backend browser guards", () => {
   });
 
   it("shows localized capture advice and explicit continue/cancel labels for small image sets", async () => {
-    localStorage.setItem("ooo-splat-language", "zh-CN");
+    localStorage.setItem("quartet-splat-language", "zh-CN");
     mocks.confirm.mockResolvedValueOnce(false);
     await expect(confirmSmallImageSequence(29)).resolves.toBe(false);
     expect(mocks.confirm).toHaveBeenCalledWith(

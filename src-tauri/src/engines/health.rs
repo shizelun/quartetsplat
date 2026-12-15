@@ -343,7 +343,7 @@ impl EnginePaths {
         // Diagnostic development override only: a version string or PATH
         // lookup is not sufficient to admit a different Brush runtime.
         if cfg!(debug_assertions) {
-            if let Some(override_path) = std::env::var_os("OOOSPLAT_BRUSH")
+            if let Some(override_path) = std::env::var_os("QUARTETSPLAT_BRUSH")
                 .map(PathBuf::from)
                 .filter(|p| {
                     super::brush::is_pinned_runtime(p)
@@ -379,19 +379,19 @@ impl EnginePaths {
             let defaults = Self::from_root(root.clone());
             Self {
                 ffmpeg: resolve_engine(
-                    "OOOSPLAT_FFMPEG",
+                    "QUARTETSPLAT_FFMPEG",
                     std::slice::from_ref(&defaults.ffmpeg),
                     "ffmpeg",
                 ),
                 ffprobe: resolve_engine(
-                    "OOOSPLAT_FFPROBE",
+                    "QUARTETSPLAT_FFPROBE",
                     std::slice::from_ref(&defaults.ffprobe),
                     "ffprobe",
                 ),
                 colmap: defaults.colmap,
                 // Do not silently choose an old official Brush from PATH.
                 // Explicit diagnostic overrides are checked for the new CLI below.
-                brush: std::env::var_os("OOOSPLAT_BRUSH")
+                brush: std::env::var_os("QUARTETSPLAT_BRUSH")
                     .map(PathBuf::from)
                     .unwrap_or(defaults.brush),
                 root,
@@ -405,7 +405,7 @@ impl EnginePaths {
         if crate::testing::enabled() {
             return Self::from_root(crate::testing::engines_root().expect("E2E initialization"));
         }
-        if let Some(value) = std::env::var_os("OOOSPLAT_ENGINE_DIR") {
+        if let Some(value) = std::env::var_os("QUARTETSPLAT_ENGINE_DIR") {
             return Self::from_candidates(value.into());
         }
 
@@ -427,8 +427,8 @@ impl EnginePaths {
             }
             #[cfg(target_os = "linux")]
             if let Some(prefix) = executable.parent().and_then(Path::parent) {
-                roots.push(Some(prefix.join("lib/OOOSplat/engines")));
-                roots.push(Some(prefix.join("lib/ooo-splat/engines")));
+                roots.push(Some(prefix.join("lib/QuartetSplat/engines")));
+                roots.push(Some(prefix.join("lib/quartet-splat/engines")));
             }
             roots.extend(
                 executable
@@ -807,7 +807,7 @@ async fn check_colmap_uncached(
         .find(|line| !line.trim().is_empty())
         .map(|line| line.trim().to_owned());
     let unavailable_reason = if cli_family.is_none() {
-        "COLMAP 缺少 OOOSplat 所需的 SIFT 提取或匹配参数".into()
+        "COLMAP 缺少 QuartetSplat 所需的 SIFT 提取或匹配参数".into()
     } else if !colmap_identity_accepted(locked_build) {
         "COLMAP 版本/commit 不匹配；请安装锁定的 COLMAP 4.2.1 引擎包".into()
     } else {
@@ -1532,7 +1532,7 @@ fn acceleration_diagnostic_path() -> Option<PathBuf> {
                 .map(PathBuf::from)
                 .map(|home| home.join(".local").join("state"))
         });
-    root.map(|root| root.join("SplatStudio").join("engine-health.log"))
+    root.map(|root| root.join("QuartetSplat").join("engine-health.log"))
 }
 
 fn append_acceleration_diagnostic(
@@ -1659,10 +1659,10 @@ mod tests {
     #[cfg(all(not(windows), not(target_os = "macos")))]
     #[test]
     fn linux_colmap_is_managed_without_path_fallback() {
-        let paths = EnginePaths::from_root("/opt/ooosplat-engines");
+        let paths = EnginePaths::from_root("/opt/quartetsplat-engines");
         assert_eq!(
             paths.colmap,
-            PathBuf::from("/opt/ooosplat-engines/linux/colmap/bin/colmap")
+            PathBuf::from("/opt/quartetsplat-engines/linux/colmap/bin/colmap")
         );
         let discovered = EnginePaths::from_candidates(PathBuf::from("/missing/engines"));
         assert_eq!(
@@ -1673,7 +1673,7 @@ mod tests {
         // the resolver contract instead of requiring the binary: an explicit override
         // wins, then PATH, and otherwise the managed path is kept so engine health can
         // report the exact file it expected.
-        let expected = std::env::var_os("OOOSPLAT_FFMPEG")
+        let expected = std::env::var_os("QUARTETSPLAT_FFMPEG")
             .map(PathBuf::from)
             .or_else(|| find_on_path("ffmpeg"))
             .unwrap_or_else(|| PathBuf::from("/missing/engines/ffmpeg"));
@@ -1683,7 +1683,7 @@ mod tests {
     #[cfg(target_os = "macos")]
     #[test]
     fn macos_candidates_stay_inside_the_managed_arm64_root() {
-        let root = PathBuf::from("/missing/ooosplat-engines/macos/arm64");
+        let root = PathBuf::from("/missing/quartetsplat-engines/macos/arm64");
         let paths = EnginePaths::from_candidates(root.clone());
         assert_eq!(paths.ffmpeg, root.join("bin").join("ffmpeg"));
         assert_eq!(paths.ffprobe, root.join("bin").join("ffprobe"));
@@ -1694,7 +1694,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_candidates_stay_inside_the_managed_root() {
-        let root = PathBuf::from(r"Z:\missing\ooosplat-engines");
+        let root = PathBuf::from(r"Z:\missing\quartetsplat-engines");
         let paths = EnginePaths::from_candidates(root.clone());
         assert_eq!(paths.ffmpeg, root.join("ffmpeg").join("ffmpeg.exe"));
         assert_eq!(paths.ffprobe, root.join("ffmpeg").join("ffprobe.exe"));

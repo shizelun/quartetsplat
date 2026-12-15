@@ -1,7 +1,7 @@
 #![cfg(feature = "geometry-gpu")]
 //! GPU acceptance tests are explicit and never part of a GPU-less CI run.
 //! The same optimized binary runs the reference and accelerated algorithms.
-use ooo_splat_inference::{
+use quartet_splat_inference::{
     geometry_core as core, geometry_gpu,
     geometry_job::{self as job, AdapterBinding, ComputeView, Operation, Request},
     Pinhole,
@@ -16,7 +16,7 @@ use tokio_util::sync::CancellationToken;
 
 fn adapter() -> AdapterBinding {
     serde_json::from_str(
-        &std::env::var("OOOSPLAT_GEOMETRY_GPU_TEST_ADAPTER")
+        &std::env::var("QUARTETSPLAT_GEOMETRY_GPU_TEST_ADAPTER")
             .expect("Explicit native GPU binding is required"),
     )
     .unwrap()
@@ -38,8 +38,8 @@ fn compare(cpu: &Request, gpu: &Request) {
         serde_json::to_string(&stats).unwrap()
     );
     assert_eq!(
-        ooo_splat_inference::identity(&reference).unwrap(),
-        ooo_splat_inference::identity(&actual).unwrap(),
+        quartet_splat_inference::identity(&reference).unwrap(),
+        quartet_splat_inference::identity(&actual).unwrap(),
         "exact output mismatch"
     );
     assert!(stats.dispatches > 0, "no real GPU dispatch");
@@ -149,17 +149,17 @@ fn native_erp_positive_ownership_and_veto_parity() {
 fn native_bounded_guard_parity() {
     native_fixture(
         79,
-        Some(ooo_splat_inference::geometry_schedule::Policy::Bounded64V2),
+        Some(quartet_splat_inference::geometry_schedule::Policy::Bounded64V2),
         false,
     )
 }
 
 fn native_fixture(
     n: usize,
-    policy: Option<ooo_splat_inference::geometry_schedule::Policy>,
+    policy: Option<quartet_splat_inference::geometry_schedule::Policy>,
     erp: bool,
 ) {
-    let base = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_GPU_TEST_ROOT").unwrap());
+    let base = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_GPU_TEST_ROOT").unwrap());
     fs::create_dir_all(&base).unwrap();
     let temp = tempfile::Builder::new()
         .prefix("native-fixture-")
@@ -223,7 +223,7 @@ fn native_fixture(
                 coverage: 1.,
                 check_error: None,
             },
-            ooo_splat_inference::sha256(&path).unwrap(),
+            quartet_splat_inference::sha256(&path).unwrap(),
         ));
     }
     let with_policy = |mut request: Request| {
@@ -250,7 +250,7 @@ fn native_fixture(
     let count = create_ply(&source);
     let op = Operation::Votes {
         source_relative: "raw.ply".into(),
-        source_sha256: ooo_splat_inference::sha256(&source).unwrap(),
+        source_sha256: quartet_splat_inference::sha256(&source).unwrap(),
         count,
         size: source.metadata().unwrap().len(),
     };
@@ -272,11 +272,11 @@ fn native_fixture(
 #[ignore = "requires explicit old and new replay requests for the same real scene"]
 fn real_free_space_sample_delta() {
     let read = |name| Request::read(Path::new(&std::env::var(name).unwrap())).unwrap();
-    let a = read("OOOSPLAT_GEOMETRY_OLD_REQUEST");
-    let b = read("OOOSPLAT_GEOMETRY_NEW_REQUEST");
+    let a = read("QUARTETSPLAT_GEOMETRY_OLD_REQUEST");
+    let b = read("QUARTETSPLAT_GEOMETRY_NEW_REQUEST");
     assert_eq!(
-        ooo_splat_inference::identity(&a.views).unwrap(),
-        ooo_splat_inference::identity(&b.views).unwrap()
+        quartet_splat_inference::identity(&a.views).unwrap(),
+        quartet_splat_inference::identity(&b.views).unwrap()
     );
     assert!(a.policy.is_none() && b.policy.is_some());
     let a = a.inputs().unwrap();
@@ -320,8 +320,8 @@ fn real_free_space_sample_delta() {
 #[test]
 #[ignore = "requires explicit isolated benchmark requests from the application"]
 fn native_project_parity() {
-    let root = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
-    let replay = std::env::var("OOOSPLAT_GEOMETRY_BENCHMARK_REPLAY")
+    let root = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
+    let replay = std::env::var("QUARTETSPLAT_GEOMETRY_BENCHMARK_REPLAY")
         .ok()
         .map(|v| v.parse::<u32>().unwrap())
         .unwrap_or(0);
@@ -350,26 +350,26 @@ fn native_project_parity() {
 #[test]
 #[ignore = "requires the explicitly built independent compute executable and benchmark inputs"]
 fn native_worker_without_ort() {
-    use ooo_splat_inference::{Asset, Resources};
-    let root = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
-    let worker = PathBuf::from(std::env::var_os("OOOSPLAT_GEOMETRY_WORKER_EXE").unwrap())
+    use quartet_splat_inference::{Asset, Resources};
+    let root = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_BENCHMARK_ROOT").unwrap());
+    let worker = PathBuf::from(std::env::var_os("QUARTETSPLAT_GEOMETRY_WORKER_EXE").unwrap())
         .canonicalize()
         .unwrap();
     // A missing ORT runtime/model is deliberate: geometry mode must not load
     // inference assets or create an ORT session.
-    let replay = std::env::var("OOOSPLAT_GEOMETRY_BENCHMARK_REPLAY")
+    let replay = std::env::var("QUARTETSPLAT_GEOMETRY_BENCHMARK_REPLAY")
         .ok()
         .map(|n| n.parse::<u32>().unwrap())
         .unwrap_or(0);
     let manifest = root.join(format!("compute-only-resources-{replay}.json"));
     let resources = Resources {
-        version: ooo_splat_inference::PROTOCOL_VERSION,
+        version: quartet_splat_inference::PROTOCOL_VERSION,
         bundled: false,
         platform: std::env::consts::OS.into(),
         architecture: std::env::consts::ARCH.into(),
         worker: Asset {
             path: worker.clone(),
-            sha256: ooo_splat_inference::sha256(&worker).unwrap(),
+            sha256: quartet_splat_inference::sha256(&worker).unwrap(),
         },
         runtime: Asset {
             path: "not-present.dll".into(),
@@ -399,7 +399,7 @@ fn native_worker_without_ort() {
         let mut request = reference.clone();
         request.job_id = id(n + offset + replay);
         request.resource_manifest = manifest.clone();
-        request.resource_sha256 = ooo_splat_inference::sha256(&manifest).unwrap();
+        request.resource_sha256 = quartet_splat_inference::sha256(&manifest).unwrap();
         let dir = request.directory().unwrap();
         fs::create_dir(&dir).unwrap();
         let path = dir.join("request.json");
@@ -434,8 +434,8 @@ fn native_worker_without_ort() {
             }
         };
         assert_eq!(
-            ooo_splat_inference::identity(&expected).unwrap(),
-            ooo_splat_inference::identity(&receipt.output).unwrap()
+            quartet_splat_inference::identity(&expected).unwrap(),
+            quartet_splat_inference::identity(&receipt.output).unwrap()
         );
         println!(
             "independent worker {} wall_ms={} stats={}",

@@ -1384,7 +1384,7 @@ mod tests {
                 eprintln!("{count} files {label}: {} us", start.elapsed().as_micros());
             }
         }
-        if let Some(source) = std::env::var_os("OOOSPLAT_PANORAMA_IMAGES") {
+        if let Some(source) = std::env::var_os("QUARTETSPLAT_PANORAMA_IMAGES") {
             for label in ["cold", "hot"] {
                 let start = std::time::Instant::now();
                 let scan = analyze(Path::new(&source)).unwrap();

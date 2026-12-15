@@ -1,6 +1,6 @@
 # 补拍 v2 / Reshoot v2
 
-开发与验收记录，2026-10-26。对应 [PR #69](https://github.com/ooolabdev/ooosplat/pull/69)，不代表所有平台已完成发布验收。
+开发与验收记录，2026-10-26。对应 [PR #69](https://github.com/shizelun/quartetsplat/pull/69)，不代表所有平台已完成发布验收。
 
 ## 当前执行与恢复架构（2026-11-09）
 

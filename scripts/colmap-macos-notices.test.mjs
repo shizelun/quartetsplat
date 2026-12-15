@@ -8,11 +8,11 @@ import { spawnSync } from "node:child_process";
 
 const workspace = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const common = path.join(workspace, "scripts", "colmap-macos-common.sh");
-const bash = process.env.OOOSPLAT_TEST_BASH || "bash";
+const bash = process.env.QUARTETSPLAT_TEST_BASH || "bash";
 const bashTest = spawnSync(bash, ["--version"], { windowsHide: true }).status === 0 ? test : test.skip;
 const portable = file => file.replaceAll("\\", "/");
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-macos-notices-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-macos-notices-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const stage = path.join(root, "stage"), build = path.join(root, "build"), brewRoot = path.join(root, "brew");
   const prefix = path.join(brewRoot, "Cellar", "ffmpeg", "8.0");

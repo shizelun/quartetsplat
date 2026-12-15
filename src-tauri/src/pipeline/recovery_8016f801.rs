@@ -13,7 +13,7 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use tokio_util::sync::CancellationToken;
 
-const RECOVERY_ROOT: &str = r"D:\OOOSplat-Recovery\20261114-8016f801-save-repair";
+const RECOVERY_ROOT: &str = r"D:\QuartetSplat-Recovery\20261114-8016f801-save-repair";
 const ORIGINAL: &str = r"E:\GaussianSplatting\test\20261114-133109_reshoot_8016f801";
 const TASK: &str = "c596ec9d-0f41-4ef1-a73d-90ddc69226f7";
 const PROJECT: &str = "8016f801-de64-4b0c-9d18-890e90548964";
@@ -713,7 +713,7 @@ fn restore_records(
 async fn recover_8016f801_without_starting_engines() -> Result<()> {
     let base = PathBuf::from(RECOVERY_ROOT);
     let mode =
-        std::env::var("OOOSPLAT_RECOVERY_8016F801_MODE").unwrap_or_else(|_| "validate".into());
+        std::env::var("QUARTETSPLAT_RECOVERY_8016F801_MODE").unwrap_or_else(|_| "validate".into());
     require(
         matches!(mode.as_str(), "validate" | "install"),
         "unknown recovery mode",
@@ -745,7 +745,7 @@ async fn recover_8016f801_without_starting_engines() -> Result<()> {
             previous == expected,
             "original project changed since isolation",
         )?;
-        let live = Path::new(r"C:\Users\Administrator\AppData\Local\SplatStudio\tasks.json");
+        let live = Path::new(r"C:\Users\Administrator\AppData\Local\QuartetSplat\tasks.json");
         require(
             fingerprint(live)? == TASKS_SHA,
             "live task registry changed; stop before installing",
@@ -909,7 +909,7 @@ async fn recover_8016f801_without_starting_engines() -> Result<()> {
 #[ignore = "operator-only finalization of the validated and installed incident recovery"]
 async fn finalize_8016f801_failed_state_without_starting_engines() -> Result<()> {
     let base = PathBuf::from(RECOVERY_ROOT);
-    let registry = Path::new(r"C:\Users\Administrator\AppData\Local\SplatStudio\tasks.json");
+    let registry = Path::new(r"C:\Users\Administrator\AppData\Local\QuartetSplat\tasks.json");
     require(fingerprint(registry)? == TASKS_SHA, "live registry changed")?;
     let frozen = read_json(&base.join("tasks-before.json"))?;
     require(

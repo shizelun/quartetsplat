@@ -11,7 +11,7 @@ use crate::{
     video::{FramePlan, ImageSequenceInfo, PlannedFrame, VideoInfo},
 };
 
-pub const PROJECT_APP_ID: &str = "studio.ooo.splat";
+pub const PROJECT_APP_ID: &str = "com.quartetsplat.app";
 pub const COLMAP_INPUT_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -235,7 +235,7 @@ pub struct ImportedProjectProvenance {
     pub source_model_path: PathBuf,
     pub source_format: ImportedGaussianFormat,
     pub source_fingerprint: ExternalFileFingerprint,
-    /// Relative to the OOOSplat project root. Present for converted formats.
+    /// Relative to the QuartetSplat project root. Present for converted formats.
     pub canonical_model_path: Option<PathBuf>,
     #[serde(default)]
     pub colmap: Option<ImportedColmapProvenance>,
@@ -286,7 +286,7 @@ pub struct ProjectMetadata {
     #[serde(default)]
     pub reshoot: Option<ReshootProvenance>,
     /// Provenance for an externally-owned Gaussian model. External files are
-    /// references only; OOOSplat deletes only its own project and cache.
+    /// references only; QuartetSplat deletes only its own project and cache.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub imported: Option<ImportedProjectProvenance>,
 }
@@ -942,7 +942,7 @@ mod tests {
     #[test]
     fn schema_two_metadata_defaults_to_identity_transform() {
         let json = r#"{
-          "schemaVersion":2,"appId":"studio.ooo.splat","id":"00000000-0000-0000-0000-000000000001",
+          "schemaVersion":2,"appId":"com.quartetsplat.app","id":"00000000-0000-0000-0000-000000000001",
           "name":"legacy","createdAt":"2026-01-01T00:00:00Z","sourcePath":"input.mp4","quality":"balanced",
           "projectPath":"C:/legacy"
         }"#;

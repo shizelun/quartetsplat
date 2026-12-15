@@ -36,8 +36,8 @@ async function cliFast(app: NativeApp, assistance: boolean | 'default' = false) 
   const token = await readFile(path.join(app.root, '.owner'), 'utf8');
   const result = await new Promise<{code:number|null;output:string}>((resolve,reject) => {
     const assistanceArgs = assistance === 'default' ? [] : ['--geometry-assistance', String(assistance)];
-    const child=spawn(e2eExecutable('splatstudio-e2e'), ['generate', input, '--quality','fast',...assistanceArgs,'--gpu','e2e-gpu-0','--projects-root',path.join(app.root,'cli-projects')], {
-      cwd:path.resolve('.'), windowsHide:true,env:{...process.env,OOOSPLAT_E2E_ROOT:app.root,OOOSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},stdio:['ignore','pipe','pipe'],
+    const child=spawn(e2eExecutable('quartetsplat-cli-e2e'), ['generate', input, '--quality','fast',...assistanceArgs,'--gpu','e2e-gpu-0','--projects-root',path.join(app.root,'cli-projects')], {
+      cwd:path.resolve('.'), windowsHide:true,env:{...process.env,QUARTETSPLAT_E2E_ROOT:app.root,QUARTETSPLAT_E2E_TOKEN:token,TEMP:path.join(app.root,'temp'),TMP:path.join(app.root,'temp')},stdio:['ignore','pipe','pipe'],
     });
     let output='';child.stdout.on('data',data=>output+=data);child.stderr.on('data',data=>output+=data);
     child.once('error',reject);child.once('exit',code=>resolve({code,output}));

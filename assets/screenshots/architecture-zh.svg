@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei UI, Noto Sans CJK SC, sans-serif">
-  <title id="title">OOOSplat 架构概览</title>
+  <title id="title">QuartetSplat 架构概览</title>
   <desc id="desc">桌面界面、本地 MCP 和 CLI 共用 Rust 任务服务。配方生成与复用提供执行配方，任务调度按需运行公共生成流水线：素材准备、COLMAP 相机重建、可选 MoGe-2 辅助、OOOBrush 训练，输出本地项目与模型。</desc>
   <style>
     @media (prefers-color-scheme: dark) {

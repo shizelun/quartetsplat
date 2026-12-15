@@ -12,7 +12,7 @@ export interface Appearance {
 }
 
 export const DEFAULT_APPEARANCE: Appearance = { mode: "light" };
-const STORAGE_KEY = "ooo-splat-appearance";
+const STORAGE_KEY = "quartet-splat-appearance";
 const inDesktop = () => "__TAURI_INTERNALS__" in window;
 const systemPreference = () => window.matchMedia?.("(prefers-color-scheme: dark)");
 

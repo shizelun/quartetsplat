@@ -161,7 +161,7 @@ test.describe('geometry work order', () => {
           const initial = await mask(2), restored = await mask(preview.culling.maximumThreshold);
           const edit = await invoke('begin_gaussian_edit_save', { projectId: id, editState: { crop: null, baseRevision: preview.editing.revision, cullingThreshold: preview.culling.maximumThreshold } });
           const manual = Uint8Array.of(1,0,0,0,0,0,0,0);
-          const saved = await invoke('commit_gaussian_edit_save', manual, { headers: { 'x-ooosplat-edit-id': edit.editId } });
+          const saved = await invoke('commit_gaussian_edit_save', manual, { headers: { 'x-quartetsplat-edit-id': edit.editId } });
           await invoke('release_gaussian_preview', { projectId: id });
           const reopened = await invoke('prepare_gaussian_preview', { projectId: id });
           const exported = await invoke('export_transformed_gaussian', { projectId: id, transform: reopened.transform, editRevision: saved.revision });

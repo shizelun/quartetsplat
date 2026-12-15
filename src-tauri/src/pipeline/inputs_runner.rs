@@ -3687,7 +3687,7 @@ impl PipelineRunner {
             let after = expansion::graph(db, self.process_manager.child_token()).await?;
             let change = before.delta(&after);
             if let expansion::Change::Verified(ids) = &change {
-                colmap::append_explanation(&paths.logs.join("colmap.log"),&format!("[OOOSplat] expansion submitted {submitted} previously untried pairs; {} verified pairs changed\n",ids.len())).await;
+                colmap::append_explanation(&paths.logs.join("colmap.log"),&format!("[QuartetSplat] expansion submitted {submitted} previously untried pairs; {} verified pairs changed\n",ids.len())).await;
                 tracing::info!(
                     submitted,
                     changed_verified_pairs = ids.len(),
@@ -4014,7 +4014,7 @@ impl PipelineRunner {
                         checkpoint.expanded_matching = true;
                         state.inputs = Some(checkpoint.clone());
                         manager.write_state(&paths.state, state).await?;
-                        colmap::append_explanation(&paths.logs.join("colmap.log"),"[OOOSplat] expansion already covered by completed matching; retained the validated Mapper result\n").await;
+                        colmap::append_explanation(&paths.logs.join("colmap.log"),"[QuartetSplat] expansion already covered by completed matching; retained the validated Mapper result\n").await;
                         tracing::info!("SfM expansion covered by completed matcher; keeping authoritative model");
                         self.process_manager.observe_fact(
                             crate::pipeline::run_observation::Fact::Expansion(

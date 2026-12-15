@@ -403,8 +403,8 @@ impl ProjectManager {
         if !root.is_dir() {
             return Err(SplatError::InvalidPath(root.to_path_buf()));
         }
-        let probe = root.join(format!(".ooosplat-write-{}.tmp", Uuid::new_v4()));
-        tokio::fs::write(&probe, b"OOOSplat")
+        let probe = root.join(format!(".quartetsplat-write-{}.tmp", Uuid::new_v4()));
+        tokio::fs::write(&probe, b"QuartetSplat")
             .await
             .map_err(|error| {
                 SplatError::Process(format!("项目根目录不可写：{}（{error}）", root.display()))

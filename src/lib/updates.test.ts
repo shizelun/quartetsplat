@@ -35,8 +35,8 @@ describe("notification-only native calls", () => {
   it("writes only the requested text and propagates copy failures", async () => {
     (window as typeof window & { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ = {};
     mocks.writeText.mockResolvedValueOnce(undefined);
-    await copyUpdateText("https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1");
-    expect(mocks.writeText).toHaveBeenCalledWith("https://github.com/ooolabdev/ooosplat/releases/tag/0.6.1");
+    await copyUpdateText("https://github.com/shizelun/quartetsplat/releases/tag/0.6.1");
+    expect(mocks.writeText).toHaveBeenCalledWith("https://github.com/shizelun/quartetsplat/releases/tag/0.6.1");
     expect(mocks.invoke).not.toHaveBeenCalled();
     mocks.writeText.mockRejectedValueOnce(new Error("clipboard unavailable"));
     await expect(copyUpdateText("1234")).rejects.toThrow("clipboard unavailable");

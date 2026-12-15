@@ -68,7 +68,7 @@ cargo test --lib commands::model_export::tests::large_standard_ply_export_smoke 
 
 ```powershell
 # Rust 编辑后虚拟视图 → 生产 Worker → 完整回读；输入小型真实 PLY
-$env:OOOSPLAT_EXPORT_SMOKE_INPUT="<标准PLY路径>"
+$env:QUARTETSPLAT_EXPORT_SMOKE_INPUT="<标准PLY路径>"
 $env:SMOKE_FORMATS="compressedPly,spz,sog"
 cd src-tauri
 cargo test --lib commands::model_export::tests::virtual_view_browser_smoke -- --ignored --exact --nocapture
@@ -212,7 +212,7 @@ $env:SMOKE_FORMATS = "sog"
 $env:SMOKE_DISABLE_WEBGPU = "1"
 node scripts/smoke-model-export.mjs <standard-real-model.ply>
 Remove-Item Env:SMOKE_DISABLE_WEBGPU
-$env:OOOSPLAT_E2E_REQUIRE_SOG_WEBGPU = "1"
+$env:QUARTETSPLAT_E2E_REQUIRE_SOG_WEBGPU = "1"
 node scripts/playwright-e2e.mjs run preview-export.spec.ts --workers=1 --retries=0
 ```
 

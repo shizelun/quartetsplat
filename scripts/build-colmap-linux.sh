@@ -51,7 +51,7 @@ cmake -S "$source" -B "$build" -G Ninja \
   -DCMAKE_CUDA_COMPILER:FILEPATH="$cuda_root/bin/nvcc" \
   -DCUDAToolkit_ROOT:PATH="$cuda_root" "${options[@]}"
 node "$workspace/scripts/verify-cuda-toolkit.mjs" linux "$cuda_root" "$build"
-cmake --build "$build" --parallel "${OOOSPLAT_BUILD_JOBS:-4}"
+cmake --build "$build" --parallel "${QUARTETSPLAT_BUILD_JOBS:-4}"
 cmake --install "$build"
 installed="$build/vcpkg_installed/x64-linux-dynamic"
 mkdir -p "$stage/lib"

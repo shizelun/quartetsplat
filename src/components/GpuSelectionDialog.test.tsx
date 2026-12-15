@@ -25,7 +25,7 @@ const inventory: GpuInventory = {
 
 describe("GenerationHardwarePanel", () => {
   const mounted: Array<{ root: ReturnType<typeof createRoot>; container: HTMLDivElement }> = [];
-  beforeEach(() => localStorage.setItem("ooo-splat-language", "en"));
+  beforeEach(() => localStorage.setItem("quartet-splat-language", "en"));
   afterEach(async () => {
     for (const item of mounted.splice(0)) {
       await act(async () => item.root.unmount());

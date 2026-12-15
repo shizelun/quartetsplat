@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use clap::{Parser, Subcommand};
-use ooo_splat::{
+use quartet_splat::{
     engines::{ffmpeg::extract_selected_frames, ffprobe::probe_video},
     error::{Result, SplatError},
     pipeline::runner::{default_engine_paths, PipelineRunner},
@@ -11,9 +11,9 @@ use ooo_splat::{
 };
 
 #[derive(Debug, Parser)]
-#[command(name = "splatstudio", version, about = "OOOSplat local pipeline CLI")]
+#[command(name = "quartetsplat-cli", version, about = "QuartetSplat local pipeline CLI")]
 struct Cli {
-    /// Override the bundled engine directory (also supports OOOSPLAT_ENGINE_DIR).
+    /// Override the bundled engine directory (also supports QUARTETSPLAT_ENGINE_DIR).
     #[arg(long, global = true)]
     engine_dir: Option<PathBuf>,
     #[command(subcommand)]
@@ -25,7 +25,7 @@ struct PolicyArgs {
     #[arg(long, default_value_t = true, action = clap::ArgAction::Set)]
     auto_retry: bool,
     /// Experimental depth and normal assistance. Disable for RGB-only training.
-    #[arg(long, default_value_t = ooo_splat::pipeline::generation_policy::DEFAULT_GEOMETRY_ASSISTANCE_ENABLED, action = clap::ArgAction::Set)]
+    #[arg(long, default_value_t = quartet_splat::pipeline::generation_policy::DEFAULT_GEOMETRY_ASSISTANCE_ENABLED, action = clap::ArgAction::Set)]
     geometry_assistance: bool,
     /// Fraction of source frames for the first extraction (0.001..=1).
     #[arg(long)]
@@ -35,8 +35,8 @@ struct PolicyArgs {
     frame_sampling_fps: Option<f64>,
 }
 impl PolicyArgs {
-    fn policy(&self) -> Result<ooo_splat::pipeline::generation_policy::GenerationPolicy> {
-        ooo_splat::pipeline::generation_policy::GenerationPolicy {
+    fn policy(&self) -> Result<quartet_splat::pipeline::generation_policy::GenerationPolicy> {
+        quartet_splat::pipeline::generation_policy::GenerationPolicy {
             auto_retry_enabled: self.auto_retry,
             geometry_assistance_enabled: Some(self.geometry_assistance),
             frame_sampling_ratio: self.frame_sampling_ratio,
@@ -109,15 +109,15 @@ enum Commands {
         gpu: Option<String>,
         #[arg(long, value_enum, default_value_t = Quality::Balanced)]
         quality: Quality,
-        #[arg(long, value_enum, default_value_t = ooo_splat::video::panorama::VideoProjection::Auto)]
-        video_projection: ooo_splat::video::panorama::VideoProjection,
+        #[arg(long, value_enum, default_value_t = quartet_splat::video::panorama::VideoProjection::Auto)]
+        video_projection: quartet_splat::video::panorama::VideoProjection,
     },
 }
 
 #[tokio::main]
 async fn main() {
     #[cfg(feature = "e2e")]
-    ooo_splat::testing::initialize().expect("an isolated E2E scenario is required");
+    quartet_splat::testing::initialize().expect("an isolated E2E scenario is required");
     tracing_subscriber::fmt()
         .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
         .with_target(false)
@@ -134,11 +134,11 @@ async fn execute(cli: Cli) -> Result<()> {
         Commands::Health => {
             let (mut statuses, model) = tokio::join!(
                 engines.check_all(),
-                ooo_splat::pipeline::geometry_supervision::check_model_health(&engines.brush)
+                quartet_splat::pipeline::geometry_supervision::check_model_health(&engines.brush)
             );
             if let Some(brush) = statuses
                 .iter_mut()
-                .find(|engine| engine.kind == ooo_splat::engines::EngineKind::Brush)
+                .find(|engine| engine.kind == quartet_splat::engines::EngineKind::Brush)
             {
                 brush.geometry_model = Some(model);
             }
@@ -255,7 +255,7 @@ async fn execute(cli: Cli) -> Result<()> {
             inspect,
             gpu,
         } => {
-            use ooo_splat::pipeline::{inputs::*, reshoot::ReshootOptions};
+            use quartet_splat::pipeline::{inputs::*, reshoot::ReshootOptions};
             let policy = policy.policy()?;
             let mut inputs = if let Some(manifest) = input_manifest {
                 serde_json::from_slice::<GenerationInputs>(&tokio::fs::read(manifest).await?)?
@@ -271,10 +271,10 @@ async fn execute(cli: Cli) -> Result<()> {
                 }
             } else {
                 GenerationInputs::Materials {
-                    items: ooo_splat::commands::classify_material_paths(input, None).await?,
+                    items: quartet_splat::commands::classify_material_paths(input, None).await?,
                 }
             };
-            ooo_splat::pipeline::input_admission::ensure_new_inputs_supported(&inputs)?;
+            quartet_splat::pipeline::input_admission::ensure_new_inputs_supported(&inputs)?;
             inputs = inputs.canonicalized()?;
             inputs.authorized_paths()?;
             if source_project.is_some() && matches!(inputs, GenerationInputs::Colmap { .. }) {
@@ -285,18 +285,18 @@ async fn execute(cli: Cli) -> Result<()> {
             let mut analyses = vec![];
             if let GenerationInputs::Materials { items } = &mut inputs {
                 for item in items.iter_mut() {
-                    if video_projection != ooo_splat::video::panorama::VideoProjection::Auto {
+                    if video_projection != quartet_splat::video::panorama::VideoProjection::Auto {
                         item.projection = video_projection;
                     }
                     let a = inspect_new_material(&engines, item, quality, policy).await?;
                     item.identity = Some(a.identity.clone());
                     if !a.projection_detection.requires_choice
-                        && item.projection == ooo_splat::video::panorama::VideoProjection::Auto
+                        && item.projection == quartet_splat::video::panorama::VideoProjection::Auto
                     {
                         item.projection = if a.projection_detection.confirmed_erp {
-                            ooo_splat::video::panorama::VideoProjection::Equirectangular
+                            quartet_splat::video::panorama::VideoProjection::Equirectangular
                         } else {
-                            ooo_splat::video::panorama::VideoProjection::Perspective
+                            quartet_splat::video::panorama::VideoProjection::Perspective
                         };
                     }
                     if let Some(order) = &image_order {
@@ -317,11 +317,11 @@ async fn execute(cli: Cli) -> Result<()> {
                 validate_for_task(&engines, &inputs, quality, policy, source_project.is_some())
                     .await?;
             }
-            let mut settings = ooo_splat::project::catalog::load_settings().await?;
+            let mut settings = quartet_splat::project::catalog::load_settings().await?;
             let gpu_inventory =
-                ooo_splat::engines::gpu_selection::inventory(&engines, true).await?;
+                quartet_splat::engines::gpu_selection::inventory(&engines, true).await?;
             settings.hardware =
-                ooo_splat::project::catalog::hardware_settings_for_inventory(&gpu_inventory)
+                quartet_splat::project::catalog::hardware_settings_for_inventory(&gpu_inventory)
                     .await?;
             let requested_gpu = gpu
                 .as_deref()
@@ -370,7 +370,7 @@ async fn execute(cli: Cli) -> Result<()> {
                 }
                 let colmap = match &inputs {
                     GenerationInputs::Colmap { input } => Some(
-                        ooo_splat::reconstruction::direct_input::inspect_with_masks(input)?,
+                        quartet_splat::reconstruction::direct_input::inspect_with_masks(input)?,
                     ),
                     _ => None,
                 };
@@ -397,7 +397,7 @@ async fn execute(cli: Cli) -> Result<()> {
                     ));
                 };
                 if items.iter().any(|i| {
-                    i.projection != ooo_splat::video::panorama::VideoProjection::Equirectangular
+                    i.projection != quartet_splat::video::panorama::VideoProjection::Equirectangular
                         && i.camera_relation.is_none()
                 }) {
                     return Err(SplatError::Process("CONFIRMATION_REQUIRED: --camera-relation is required for every ordinary source".into()));
@@ -420,7 +420,7 @@ async fn execute(cli: Cli) -> Result<()> {
                     input_identity: serde_json::to_string(
                         &analyses.iter().map(|a| &a.identity).collect::<Vec<_>>(),
                     )?,
-                    projection: ooo_splat::video::panorama::VideoProjection::Perspective,
+                    projection: quartet_splat::video::panorama::VideoProjection::Perspective,
                     image_matching_strategy: Default::default(),
                 })
             } else {
@@ -431,10 +431,10 @@ async fn execute(cli: Cli) -> Result<()> {
                 None => settings.projects_root,
             };
             let registry = root.join(".cli-task-records");
-            let _registry_owner = ooo_splat::tasks::cli_guard::claim(&registry)
+            let _registry_owner = quartet_splat::tasks::cli_guard::claim(&registry)
                 .map_err(|e| SplatError::Process(e.to_string()))?;
-            let service = ooo_splat::tasks::TaskService::at(registry)
-                .with_run_lock(ooo_splat::tasks::TaskService::desktop_execution_lock()?);
+            let service = quartet_splat::tasks::TaskService::at(registry)
+                .with_run_lock(quartet_splat::tasks::TaskService::desktop_execution_lock()?);
             let request = serde_json::json!({"inputs":inputs,"generationPolicy":policy,"source_project_id":source_project,"reshootOptions":options,"gpuSelection":gpu_selection});
             let task = service
                 .create_with_engines(
@@ -468,7 +468,7 @@ async fn execute(cli: Cli) -> Result<()> {
                 }
                 sequence = task.sequence;
                 if !task.status.active() && service.execution_settled(task.run_id) {
-                    if task.status == ooo_splat::tasks::TaskStatus::Completed {
+                    if task.status == quartet_splat::tasks::TaskStatus::Completed {
                         println!("{}", serde_json::to_string_pretty(&task.result)?);
                         break;
                     }
@@ -501,7 +501,7 @@ mod input_admission_tests {
     fn new_generation_and_reshoot_cli_geometry_defaults_to_off() {
         for reshoot in [false, true] {
             for choice in [None, Some(false), Some(true)] {
-                let mut args = vec!["splatstudio", "generate", "photos", "--inspect"];
+                let mut args = vec!["quartetsplat-cli", "generate", "photos", "--inspect"];
                 if reshoot {
                     args.extend(["--source-project", "00000000-0000-4000-8000-000000000001"]);
                 }
@@ -527,8 +527,8 @@ mod input_admission_tests {
     #[ignore = "Requires the original 90-photo Fast validation project, pinned native engines and GPU; continues only its isolated task"]
     async fn real_original_ordinary_alpha_fast_validation_continue() {
         let root = PathBuf::from(
-            std::env::var_os("OOOSPLAT_ORDINARY_FAST_VALIDATION_ROOT")
-                .expect("OOOSPLAT_ORDINARY_FAST_VALIDATION_ROOT is required"),
+            std::env::var_os("QUARTETSPLAT_ORDINARY_FAST_VALIDATION_ROOT")
+                .expect("QUARTETSPLAT_ORDINARY_FAST_VALIDATION_ROOT is required"),
         );
         let expected_base = std::fs::canonicalize(
             PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -548,9 +548,9 @@ mod input_admission_tests {
             .to_string_lossy()
             .starts_with("ordinary-alpha-fast-full-"));
         let registry = root.join(".cli-task-records");
-        let _owner = ooo_splat::tasks::cli_guard::claim(&registry).unwrap();
-        let service = ooo_splat::tasks::TaskService::at(registry)
-            .with_run_lock(ooo_splat::tasks::TaskService::desktop_execution_lock().unwrap());
+        let _owner = quartet_splat::tasks::cli_guard::claim(&registry).unwrap();
+        let service = quartet_splat::tasks::TaskService::at(registry)
+            .with_run_lock(quartet_splat::tasks::TaskService::desktop_execution_lock().unwrap());
         let tasks = service.all().await.unwrap();
         assert_eq!(
             tasks.len(),
@@ -587,7 +587,7 @@ mod input_admission_tests {
             if !task.status.active() && service.execution_settled(task.run_id) {
                 assert_eq!(
                     task.status,
-                    ooo_splat::tasks::TaskStatus::Completed,
+                    quartet_splat::tasks::TaskStatus::Completed,
                     "{:?}",
                     task.error
                 );
@@ -611,17 +611,17 @@ mod input_admission_tests {
             std::fs::create_dir_all(&owned).unwrap();
             std::fs::write(owned.join(".owner"), &token).unwrap();
             std::fs::write(owned.join("scenario.json"), serde_json::to_vec(&serde_json::json!({"name":"cli-admission-unit","inputs":[{"name":"photos","kind":"images","count":3}],"allowedOperations":["colmap:help"]})).unwrap()).unwrap();
-            std::env::set_var("OOOSPLAT_E2E_ROOT", &owned);
-            std::env::set_var("OOOSPLAT_E2E_TOKEN", token);
-            ooo_splat::testing::initialize().unwrap();
+            std::env::set_var("QUARTETSPLAT_E2E_ROOT", &owned);
+            std::env::set_var("QUARTETSPLAT_E2E_TOKEN", token);
+            quartet_splat::testing::initialize().unwrap();
             owned
         };
         let root = tempfile::tempdir().unwrap();
         let model = root.path().join("missing-model");
         let images = root.path().join("missing-images");
         let manifest = root.path().join("input.json");
-        let inputs = ooo_splat::pipeline::inputs::GenerationInputs::Colmap {
-            input: ooo_splat::pipeline::inputs::ColmapInput {
+        let inputs = quartet_splat::pipeline::inputs::GenerationInputs::Colmap {
+            input: quartet_splat::pipeline::inputs::ColmapInput {
                 masks: None,
                 model: model.clone(),
                 images: images.clone(),
@@ -632,7 +632,7 @@ mod input_admission_tests {
         std::fs::write(&manifest, serde_json::to_vec(&inputs).unwrap()).unwrap();
         let cases = [
             vec![
-                "splatstudio".to_owned(),
+                "quartetsplat-cli".to_owned(),
                 "generate".to_owned(),
                 "--colmap-model".to_owned(),
                 model.to_string_lossy().into_owned(),
@@ -641,7 +641,7 @@ mod input_admission_tests {
                 "--inspect".to_owned(),
             ],
             vec![
-                "splatstudio".to_owned(),
+                "quartetsplat-cli".to_owned(),
                 "generate".to_owned(),
                 "--input-manifest".to_owned(),
                 manifest.to_string_lossy().into_owned(),
@@ -653,7 +653,7 @@ mod input_admission_tests {
             assert!(matches!(
                 execute(cli).await,
                 Err(SplatError::InputAdmission(
-                    ooo_splat::error::InputAdmissionReason::ColmapDisabled
+                    quartet_splat::error::InputAdmissionReason::ColmapDisabled
                 ))
             ));
         }

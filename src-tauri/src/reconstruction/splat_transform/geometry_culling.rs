@@ -4,7 +4,7 @@ use crate::reconstruction::geometry::{self, Calibration, View};
 use core::Votes;
 #[cfg(test)]
 use core::{classify, Depth, Gaussian, Vote};
-use ooo_splat_inference::geometry_core as core;
+use quartet_splat_inference::geometry_core as core;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use tokio_util::sync::CancellationToken;
@@ -278,7 +278,7 @@ mod tests {
     fn reference_vote_protects_surface_and_invalid_neighborhoods() {
         let view = View {
             name: "a.png".into(),
-            camera: ooo_splat_inference::Pinhole {
+            camera: quartet_splat_inference::Pinhole {
                 width: 32,
                 height: 32,
                 fx: 20.,
@@ -310,7 +310,7 @@ mod tests {
 
     #[test]
     fn erp_overlap_has_one_positive_owner_and_preserves_both_surface_vetoes() {
-        let c = ooo_splat_inference::Pinhole {
+        let c = quartet_splat_inference::Pinhole {
             width: 512,
             height: 512,
             fx: 244.,
@@ -449,7 +449,7 @@ mod tests {
             let name = format!("view-{i}.png");
             let view = View {
                 name: name.clone(),
-                camera: ooo_splat_inference::Pinhole {
+                camera: quartet_splat_inference::Pinhole {
                     width: 64,
                     height: 64,
                     fx: 30.,
@@ -519,7 +519,7 @@ mod tests {
     #[ignore = "read-only replay of the 226,389-splat reference project"]
     fn real_published_one_vote_preview_replay() {
         let root = PathBuf::from(
-            std::env::var_os("OOOSPLAT_CULLING_REFERENCE_PROJECT").expect("reference project"),
+            std::env::var_os("QUARTETSPLAT_CULLING_REFERENCE_PROJECT").expect("reference project"),
         );
         let g = crate::project::catalog::geometry_publication(&root)
             .unwrap()
@@ -573,10 +573,10 @@ mod tests {
     #[ignore = "requires explicitly supplied local reference experiment"]
     fn real_reference_votes_and_hard_filter() {
         let reference = PathBuf::from(
-            std::env::var_os("OOOSPLAT_GEOMETRY_REFERENCE_ROOT").expect("reference root"),
+            std::env::var_os("QUARTETSPLAT_GEOMETRY_REFERENCE_ROOT").expect("reference root"),
         );
         let output = PathBuf::from(
-            std::env::var_os("OOOSPLAT_GEOMETRY_VALIDATION_DIR")
+            std::env::var_os("QUARTETSPLAT_GEOMETRY_VALIDATION_DIR")
                 .expect("isolated output directory"),
         );
         std::fs::create_dir(&output).unwrap();

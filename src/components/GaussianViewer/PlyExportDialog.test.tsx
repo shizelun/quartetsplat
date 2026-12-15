@@ -9,7 +9,7 @@ describe("model export status (no second format selector)", () => {
   let root: Root, container: HTMLDivElement;
   beforeEach(() => {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-    localStorage.setItem("ooo-splat-language", "zh-CN");
+    localStorage.setItem("quartet-splat-language", "zh-CN");
     container = document.createElement("div"); document.body.append(container); root = createRoot(container);
   });
   afterEach(async () => { await act(async () => root.unmount()); container.remove(); localStorage.clear(); });
@@ -85,7 +85,7 @@ describe("model export status (no second format selector)", () => {
     expect(container.textContent).toContain("请手动调整模型，或改用标准 PLY、压缩 PLY、SOG。");
   });
   it("uses the approved corresponding English confirmation copy", async () => {
-    localStorage.setItem("ooo-splat-language", "en");
+    localStorage.setItem("quartet-splat-language", "en");
     await render(confirmation);
     expect(container.textContent).toContain("Automatically adjust model coordinates?");
     expect(container.textContent).toContain("This affects only this export and does not modify the original project.");

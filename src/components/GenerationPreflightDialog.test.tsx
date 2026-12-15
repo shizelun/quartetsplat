@@ -10,7 +10,7 @@ let root: Root, container: HTMLDivElement;
 const finish = vi.fn();
 const draft = { ...createGenerationDraft(1), inputType: 'images' as const, inputPath: 'E:/small-images', imageSequence: { imageCount: 20, width: 100, height: 100, hasAlpha: false, requiresLargeSequenceConfirmation: false } };
 const button = () => container.querySelector<HTMLButtonElement>('.primary-action')!;
-beforeEach(() => { Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); localStorage.setItem('ooo-splat-language', 'zh-CN'); finish.mockReset(); container = document.createElement('div'); document.body.append(container); root = createRoot(container); });
+beforeEach(() => { Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); localStorage.setItem('quartet-splat-language', 'zh-CN'); finish.mockReset(); container = document.createElement('div'); document.body.append(container); root = createRoot(container); });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
 async function render() { await act(async () => root.render(<LanguageProvider><GenerationPreflightDialog session={{ questions: collectPreflightQuestions([draft]), finalLabel: '开始生成', resolve: finish }} onFinish={finish} /></LanguageProvider>)); }
 it('submits the remaining small-image warning once', async () => {
@@ -35,7 +35,7 @@ it('Esc cancels without submitting any partial answer and traps keyboard focus',
   expect(finish).toHaveBeenCalledWith(null);
 });
 it('does not include the image-order question in the generation dialog', async () => {
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   await render();
   expect(container.querySelector('h2')?.textContent).toBe('Few input images');
   expect(container.textContent).not.toContain('Confirm image order');
@@ -93,7 +93,7 @@ it('reshoot keeps image order outside the modal and preserves Back answers', asy
 });
 
 it('reshoot descriptions use plain English without a second plan confirmation', async () => {
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const reshoot = {...createReshootDraft(1,'source','Original','balanced'), inputPath:'E:/new.mov'};
   await act(async () => root.render(<LanguageProvider><GenerationPreflightDialog session={{questions:collectPreflightQuestions([reshoot]),finalLabel:'Start generation',resolve:finish}} onFinish={finish} /></LanguageProvider>));
   expect(container.querySelectorAll('.preflight-condition small')).toHaveLength(4);

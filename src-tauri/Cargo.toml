@@ -1,13 +1,13 @@
 [package]
-name = "ooo-splat"
-version = "0.9.1"
+name = "quartet-splat"
+version = "1.0.0"
 description = "Local video-to-Gaussian-Splatting pipeline for Windows, Apple Silicon macOS Alpha, and Ubuntu 24.04 Alpha"
-authors = ["ooolabdev"]
+authors = ["QuartetSplat Team"]
 license = "Apache-2.0"
-repository = "https://github.com/ooolabdev/ooosplat"
-homepage = "https://github.com/ooolabdev/ooosplat"
+repository = "https://github.com/shizelun/quartetsplat"
+homepage = "https://github.com/shizelun/quartetsplat"
 edition = "2021"
-default-run = "ooo-splat"
+default-run = "quartet-splat"
 
 [workspace]
 members = ["inference-worker"]
@@ -27,32 +27,32 @@ sfm-retrieval-cache = []
 sfm-match-delta = []
 
 [lib]
-name = "ooo_splat"
+name = "quartet_splat"
 crate-type = ["lib", "cdylib", "staticlib"]
 
 [[bin]]
-name = "ooo-splat"
+name = "quartet-splat"
 path = "src/main.rs"
 
 [[bin]]
-name = "splatstudio"
-path = "src/bin/splatstudio.rs"
+name = "quartetsplat-cli"
+path = "src/bin/quartetsplat-cli.rs"
 
 [[bin]]
-name = "ooo-splat-e2e"
+name = "quartet-splat-e2e"
 path = "src/bin/e2e_app.rs"
 required-features = ["e2e"]
 
 [[bin]]
-name = "splatstudio-e2e"
-path = "src/bin/splatstudio_e2e.rs"
+name = "quartetsplat-cli-e2e"
+path = "src/bin/quartetsplat-cli_e2e.rs"
 required-features = ["e2e"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-ooo-splat-inference = { path = "inference-worker", default-features = false, features = ["geometry-core"] }
+quartet-splat-inference = { path = "inference-worker", default-features = false, features = ["geometry-core"] }
 rmcp = { version = "=3.5.1", default-features = false, features = ["server", "macros", "transport-streamable-http-server"] }
 axum = { version = "=0.8.9", features = ["json"] }
 schemars = "1"

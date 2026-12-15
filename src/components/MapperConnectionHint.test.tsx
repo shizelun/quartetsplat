@@ -20,7 +20,7 @@ const originalDecode = Object.getOwnPropertyDescriptor(HTMLImageElement.prototyp
 const decode = vi.fn<() => Promise<void>>();
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   mock.get.mockReset();
   decode.mockReset().mockResolvedValue(undefined);
   Object.defineProperty(HTMLImageElement.prototype, 'decode', { configurable: true, value: decode });
@@ -48,7 +48,7 @@ it('shows one proven pair with local thumbnails, original labels and the approve
 });
 
 it('uses the initialization advice in English and safely omits absent evidence', async () => {
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   mock.get.mockResolvedValueOnce({ ...hint, kind: 'initialization' }).mockResolvedValueOnce(null).mockRejectedValueOnce(new Error('unavailable'));
   const container = document.createElement('div'), root = createRoot(container);
   const render = (runId: string) => act(async () => root.render(<LanguageProvider><MapperConnectionHint taskId="task" runId={runId} /></LanguageProvider>));

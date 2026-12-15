@@ -247,7 +247,7 @@ export function prepareBrush(platform, { base = workspace, destination, cacheDir
       version: lock.version, commit: brushCommit, target: lock.target, sourceUrl: lock.sourceUrl, sourceArchiveSha256: lock.archiveSha256.toLowerCase(),
       sourceBinary: lock.sourceBinary, installedBinary: lock.binary, binarySha256: lock.binarySha256.toLowerCase(),
       runtimeBinarySha256: lock.runtimeBinarySha256.toLowerCase(), nativeColmapModelIds: lock.nativeColmapModelIds,
-      note: "Headless brush-cli installed under the compatible OOOSplat name; viewer excluded. GPU training acceptance is separate." }, null, 2) + "\n");
+      note: "Headless brush-cli installed under the compatible QuartetSplat name; viewer excluded. GPU training acceptance is separate." }, null, 2) + "\n");
     if (lock.metadata === "." && fs.existsSync(path.join(runtime, "README.md"))) fs.copyFileSync(path.join(runtime, "README.md"), path.join(staged, "README.md"));
     verifyBrushRuntime(staged, lock, { run });
     commitBrushRuntime(staged, runtime, lock, rename);
@@ -288,7 +288,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         // Authenticate the containing bundle before permitting re-signed bytes.
         // Build verification is constrained to the existing explicit local-archive mode.
         const manifest = JSON.parse(fs.readFileSync(path.join(workspace, lock.manifest), "utf8"));
-        const expected = process.env.OOOSPLAT_ENGINE_BUILD_VERIFY === "1" && process.env.OOOSPLAT_MACOS_ENGINE_ARCHIVE
+        const expected = process.env.QUARTETSPLAT_ENGINE_BUILD_VERIFY === "1" && process.env.QUARTETSPLAT_MACOS_ENGINE_ARCHIVE
           ? fileSha256(path.join(root, "SHA256SUMS")) : manifest.distribution.integritySha256;
         assertHash(path.join(root, "SHA256SUMS"), expected ?? "", "macOS bundle inventory");
         runCommand("shasum", ["-a", "256", "-c", "SHA256SUMS"], { cwd: root });

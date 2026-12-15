@@ -8,9 +8,9 @@ import { TaskConfiguration } from './TaskConfiguration';
 import type { ComponentProps } from 'react';
 let container: HTMLDivElement, root: Root;
 const detection = { sourceIdentity: 'source', confirmedErp: false, requiresChoice: true, supportedErp: true, unsupported: false, reason: '', previewJpeg: [] };
-beforeEach(() => { Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); localStorage.setItem('ooo-splat-language', 'zh-CN'); container = document.createElement('div'); document.body.append(container); root = createRoot(container); });
+beforeEach(() => { Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true }); localStorage.setItem('quartet-splat-language', 'zh-CN'); container = document.createElement('div'); document.body.append(container); root = createRoot(container); });
 afterEach(async () => { await act(async () => root.unmount()); container.remove(); });
-async function render(props: ComponentProps<typeof MediaSourceStatus>) { await act(async () => root.render(<LanguageProvider key={localStorage.getItem('ooo-splat-language')}><MediaSourceStatus {...props} /></LanguageProvider>)); }
+async function render(props: ComponentProps<typeof MediaSourceStatus>) { await act(async () => root.render(<LanguageProvider key={localStorage.getItem('quartet-splat-language')}><MediaSourceStatus {...props} /></LanguageProvider>)); }
 
 it('distinguishes retry permission, an executed retry, and legacy optimization in completed details', async () => {
   const props = {sourcePath:'E:/input.mp4',projectsRoot:'E:/projects',inputType:'video' as const,quality:'high' as const,plannerEnabled:true,completed:true,acceleration:null};
@@ -52,7 +52,7 @@ it('uses the saved initial sampling plan in readonly task details', async () => 
 });
 
 it.each(['zh-CN', 'en'] as const)('keeps GPS in a compact tag beside the media type without coordinates or false history claims (%s)', async locale => {
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   await render({ inputType: 'images', gpsDetected: true });
   expect(container.querySelectorAll('.media-source-status')).toHaveLength(1);
   const typeRow = container.querySelector('.media-source-status > .media-source-heading.source-status-hint');
@@ -87,7 +87,7 @@ it.each(['zh-CN', 'en'] as const)('keeps GPS in a compact tag beside the media t
 });
 
 it.each(['zh-CN', 'en'] as const)('renders only the two approved metadata tag types without changing the media description (%s)', async locale => {
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   await render({ inputType: 'images', projection: 'perspective', gpsDetected: true, alphaDetected: true });
   const heading = container.querySelector('.media-source-heading')!;
   const copy = heading.querySelector('.media-source-copy')!;
@@ -153,7 +153,7 @@ it('shows the metadata explanation only for confirmed ERP and disallows unsuppor
 });
 
 it.each(['zh-CN', 'en'] as const)('keeps an unsupported ERP choice disabled but removes its warning after choosing ordinary video (%s)', async locale => {
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   const unsupported = { ...detection, supportedErp: false, unsupported: true };
   await render({ inputType: 'video', projection: 'auto', detection: unsupported });
   expect(container.querySelector('.media-source-warning')).not.toBeNull();
@@ -209,7 +209,7 @@ it.each([true, false])('keeps the readonly saved type without routine copy or in
 });
 
 it.each(['zh-CN', 'en'] as const)('replaces routine processing copy with supplied source metadata without changing the type or tags (%s)', async locale => {
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   for (const historical of [false, true]) {
     await render({ inputType: 'images', projection: 'perspective', historical,
       metadataSummary: '2 images · 800 × 600', alphaDetected: true, gpsDetected: true, gpsFallback: false });
@@ -246,7 +246,7 @@ it('does not guess a historical type from dimensions and distinguishes image seq
 });
 
 it('renders the corresponding English copy', async () => {
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   await render({ inputType: 'video', projection: 'perspective' });
   expect(container.textContent).toContain('This video will use ordinary-video processing.');
   await render({ inputType: 'video', projection: 'auto', detection });
@@ -273,6 +273,6 @@ it('uses only approved image choices, differentiates confirmed and manual ERP, a
 
 it('displays saved panorama image type in readonly history and approved English copy',async()=>{
   await render({inputType:'images',projection:'equirectangular',historical:true});expect(container.textContent).toContain('本任务按全景图片处理');expect(container.querySelector('select')).toBeNull();
-  localStorage.setItem('ooo-splat-language','en');
+  localStorage.setItem('quartet-splat-language','en');
   await render({inputType:'images',projection:'equirectangular',detection});expect(container.textContent).toContain('Panorama images selected. These images will use panorama generation.');
 });

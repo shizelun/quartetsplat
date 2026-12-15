@@ -32,7 +32,7 @@ it.each([
   ['zh-CN', 'running'], ['zh-CN', 'completed'], ['en', 'running'], ['en', 'completed'],
 ])('omits the truncation notice for %s %s logs', async (locale, status) => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', locale);
+  localStorage.setItem('quartet-splat-language', locale);
   const container = document.createElement('div'), root = createRoot(container);
   try {
     await act(async () => root.render(<LanguageProvider><TaskProgress progress={50} status={status}
@@ -46,7 +46,7 @@ it.each([
 
 it('always displays a scoped monotonic percentage without remounting the monitor', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   const container = document.createElement('div');
   const root = createRoot(container);
   const render = (progress: number | null, progressKey = 'task-a:run-1', status = 'running') => act(async () => root.render(
@@ -73,7 +73,7 @@ it('always displays a scoped monotonic percentage without remounting the monitor
 
 it('retains fresh preparation-process resource monitoring without showing Brush training metrics', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'), root = createRoot(container);
   const snapshot: RuntimeSnapshot = { processId: 24, phase: 'running', updatedAt: new Date().toISOString(),
     lastOutputAgeMs: 0, training: null, device: null, backend: null, config: {}, resources: null };
@@ -89,7 +89,7 @@ it('retains fresh preparation-process resource monitoring without showing Brush 
 
 it('marks ordinary Bridge Mapper percentages as estimates, but not its exact feature counts or unknown progress', async () => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.setItem('ooo-splat-language', 'en');
+  localStorage.setItem('quartet-splat-language', 'en');
   const container = document.createElement('div'), root = createRoot(container);
   const render = async (unit: string, stageProgress: number | null) => act(async () => root.render(<LanguageProvider>
     <TaskProgress status="running" stage="validatingReconstruction" progress={50} stageProgress={stageProgress} progressUnit={unit} logs={[]} />

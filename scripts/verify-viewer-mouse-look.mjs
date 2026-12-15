@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
   } catch (error) { res.statusCode = 500; res.end(String(error)); }
 });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-const browser = spawn(process.env.OOOSPLAT_UI_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', [
+const browser = spawn(process.env.QUARTETSPLAT_UI_TEST_BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', [
   '--headless=new', '--no-first-run', '--disable-background-networking', '--disable-sync', '--disable-extensions',
   '--remote-debugging-port=0', `--user-data-dir=${path.join(out, 'profile')}`, 'about:blank',
 ], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });

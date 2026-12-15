@@ -8,7 +8,7 @@ fn env_path(s: &str) -> PathBuf {
 }
 
 fn fresh_fixture(original: &Path, name: &str) -> PathBuf {
-    let root = env_path("OOOSPLAT_SFM_OUT").canonicalize().unwrap();
+    let root = env_path("QUARTETSPLAT_SFM_OUT").canonicalize().unwrap();
     assert!(!root.starts_with(original.canonicalize().unwrap()));
     let output = root.join(name);
     fs::create_dir(&output).unwrap();
@@ -21,10 +21,10 @@ fn fresh_fixture(original: &Path, name: &str) -> PathBuf {
 #[ignore = "requires the real 86-frame ERP fixture, private output and bundled COLMAP"]
 async fn sfm_speed_native_panorama_policy() {
     use crate::engines::colmap::sfm_identity::file_hash;
-    let original = env_path("OOOSPLAT_SFM_PANORAMA");
+    let original = env_path("QUARTETSPLAT_SFM_PANORAMA");
     let output = fresh_fixture(&original, "erp-production-auto");
     let runner = PipelineRunner::new(
-        EnginePaths::from_root(env_path("OOOSPLAT_SFM_ENGINES")),
+        EnginePaths::from_root(env_path("QUARTETSPLAT_SFM_ENGINES")),
         |_| {},
     );
     let token = runner.process_manager.child_token();
@@ -136,9 +136,9 @@ async fn sfm_speed_native_panorama_policy() {
 #[ignore = "requires the 002cut real weak-link fixture and its verified pre-Bridge DB"]
 async fn sfm_speed_native_002cut() {
     use crate::engines::colmap::sfm_identity::file_hash;
-    let original = env_path("OOOSPLAT_SFM_002CUT");
+    let original = env_path("QUARTETSPLAT_SFM_002CUT");
     let output = fresh_fixture(&original, "ordinary-bridge-002cut");
-    let initial_db = env_path("OOOSPLAT_SFM_002CUT_INITIAL_DB");
+    let initial_db = env_path("QUARTETSPLAT_SFM_002CUT_INITIAL_DB");
     let full_db = original.join("work/colmap/database.db");
     let state_bytes = fs::read(original.join("state.json")).unwrap();
     let mut state: PipelineStateFile = serde_json::from_slice(&state_bytes).unwrap();
@@ -154,7 +154,7 @@ async fn sfm_speed_native_002cut() {
     plan.estimated_frames = plan.selected_frames.len() as u64;
     assert_eq!(plan.estimated_frames, 45);
     let runner = PipelineRunner::new(
-        EnginePaths::from_root(env_path("OOOSPLAT_SFM_ENGINES")),
+        EnginePaths::from_root(env_path("QUARTETSPLAT_SFM_ENGINES")),
         |_| {},
     );
     let token = runner.process_manager.child_token();
@@ -303,7 +303,7 @@ async fn sfm_speed_native_002cut() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[ignore = "requires historical 201-image fixture, private output, and its CUDA device"]
 async fn sfm_speed_native_201() {
-    let original = env_path("OOOSPLAT_SFM_201");
+    let original = env_path("QUARTETSPLAT_SFM_201");
     let output = fresh_fixture(
         &original,
         if cfg!(feature = "sfm-match-delta") {
@@ -345,7 +345,7 @@ async fn sfm_speed_native_201() {
             fs::copy(entry.path(), dest.join(entry.file_name())).unwrap();
         }
     }
-    let eng = env_path("OOOSPLAT_SFM_ENGINES");
+    let eng = env_path("QUARTETSPLAT_SFM_ENGINES");
     let runner = PipelineRunner::new(EnginePaths::from_root(eng), |_| {});
     let manager = ProjectManager::for_diagnostics(output.clone());
     let accel:crate::engines::ColmapAccelerationStatus=serde_json::from_value(serde_json::json!({
@@ -458,13 +458,13 @@ async fn sfm_speed_native_201() {
 #[ignore = "requires real features and images from the 349-image fixture"]
 async fn sfm_speed_native_rank31() {
     use crate::engines::colmap::sfm_identity::{check, file_hash};
-    let original = env_path("OOOSPLAT_SFM_349");
+    let original = env_path("QUARTETSPLAT_SFM_349");
     let output = fresh_fixture(&original, "rank31-positive");
     let paths = ProjectPaths::existing(uuid::Uuid::new_v4(), output.clone());
     fs::create_dir_all(&paths.colmap).unwrap();
     fs::create_dir_all(&paths.logs).unwrap();
     let runner = PipelineRunner::new(
-        EnginePaths::from_root(env_path("OOOSPLAT_SFM_ENGINES")),
+        EnginePaths::from_root(env_path("QUARTETSPLAT_SFM_ENGINES")),
         |_| {},
     );
     let token = runner.process_manager.child_token();

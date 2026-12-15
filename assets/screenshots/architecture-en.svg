@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei UI, Noto Sans CJK SC, sans-serif">
-  <title id="title">OOOSplat architecture overview</title>
+  <title id="title">QuartetSplat architecture overview</title>
   <desc id="desc">The desktop UI, local MCP, and CLI share a Rust task service. Recipe generation and reuse supply the execution recipe. Scheduling runs required stages of the shared generation pipeline: input preparation, COLMAP reconstruction, optional MoGe-2 assistance, and OOOBrush training, producing local projects and models.</desc>
   <style>
     @media (prefers-color-scheme: dark) {

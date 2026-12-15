@@ -10,7 +10,7 @@ import type { DeviceGeometryCapability, VideoInfo } from '../types/pipeline';
 let host: HTMLDivElement, root: Root;
 beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-  localStorage.setItem('ooo-splat-language', 'zh-CN');
+  localStorage.setItem('quartet-splat-language', 'zh-CN');
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
 });
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); localStorage.clear(); });

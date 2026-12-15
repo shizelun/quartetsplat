@@ -17,7 +17,7 @@ const load = (token?: string, maximumThreshold = 5) => {
 };
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.clear(); localStorage.setItem("ooo-splat-language", "en");
+  localStorage.clear(); localStorage.setItem("quartet-splat-language", "en");
   vi.resetAllMocks(); state().close(); load("one");
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });

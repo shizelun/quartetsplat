@@ -14,11 +14,11 @@ const engine = platform === "windows" ? manifest.engines.find(e => e.name === "C
 if (path.basename(archive) !== (engine.install?.archiveName ?? engine.archiveName)) throw new Error("Archive filename differs from locked release");
 const listing = spawnSync("tar", ["-tf", archive], { encoding: "utf8", windowsHide: true });
 if (listing.status !== 0 || listing.stdout.split(/\r?\n/).some(p => /(^[/\\]|(^|[/\\])\.\.([/\\]|$)|:)/.test(p))) throw new Error("Unsafe archive");
-const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-engine-review-"));
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-engine-review-"));
 try {
   const result = spawnSync("tar", ["-xf", archive, "-C", temporary], { stdio: "inherit", windowsHide: true });
   if (result.status !== 0) throw new Error("Extraction failed");
-  const root = path.join(temporary, platform === "macos" ? "ooosplat-engines-macos-arm64" : `ooosplat-colmap-${platform}-x64`);
+  const root = path.join(temporary, platform === "macos" ? "quartetsplat-engines-macos-arm64" : `ooosplat-colmap-${platform}-x64`);
   const pin = fileHash(path.join(root, "SHA256SUMS"));
   verifyColmap(root, platform, pin, { run: false });
   engine.archiveSha256 = fileHash(archive);

@@ -1,4 +1,4 @@
-//! Lightweight, model-independent protocol. Linking this library in OOOSplat
+//! Lightweight, model-independent protocol. Linking this library in QuartetSplat
 //! does not load ONNX Runtime or any accelerator library.
 use serde::{Deserialize, Serialize};
 

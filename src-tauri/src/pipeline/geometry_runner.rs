@@ -645,8 +645,8 @@ impl PipelineRunner {
                     .is_some_and(|p| p.uses_registered_training_resolution()),
             )
             .await?;
-        let version = ooo_splat_inference::geometry_schedule::record_version(prepared.view_policy);
-        let prep_identity = ooo_splat_inference::identity(&prepared)
+        let version = quartet_splat_inference::geometry_schedule::record_version(prepared.view_policy);
+        let prep_identity = quartet_splat_inference::identity(&prepared)
             .map_err(|e| SplatError::Process(e.to_string()))?;
         let result_dir = original.parent().unwrap();
         let receipt_path = result_dir.join("vote-receipt.json");
@@ -742,7 +742,7 @@ impl PipelineRunner {
         if receipt.skipped_failure.is_some() {
             // Receipt already binds the failure to the exact prepared data
             // and raw training output. Neither recipe nor candidate changes.
-            let marker = ooo_splat_inference::identity(&receipt)
+            let marker = quartet_splat_inference::identity(&receipt)
                 .map_err(|e| SplatError::Process(e.to_string()))?;
             return Ok((original, raw.output, None, Some(marker)));
         }
@@ -833,14 +833,14 @@ mod real_smoke {
         // It reuses the actual data preparer and training recipe, with the same
         // registered reconstruction and held-out views as the reference experiment.
         let failed_project =
-            std::env::var_os("OOOSPLAT_GEOMETRY_VALIDATION_PROJECT").map(PathBuf::from);
+            std::env::var_os("QUARTETSPLAT_GEOMETRY_VALIDATION_PROJECT").map(PathBuf::from);
         let reference = failed_project.is_none().then(|| {
             PathBuf::from(
-                std::env::var_os("OOOSPLAT_GEOMETRY_REFERENCE_ROOT").expect("reference experiment"),
+                std::env::var_os("QUARTETSPLAT_GEOMETRY_REFERENCE_ROOT").expect("reference experiment"),
             )
         });
         let root = PathBuf::from(
-            std::env::var_os("OOOSPLAT_GEOMETRY_VALIDATION_DIR")
+            std::env::var_os("QUARTETSPLAT_GEOMETRY_VALIDATION_DIR")
                 .expect("fresh validation directory"),
         );
         let lock_path = crate::project::catalog::app_data_root()

@@ -14,7 +14,7 @@ function elf(type = 3, endian = 1, bits = 2) {
 }
 
 function fixture(t) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ooosplat-linux-closure-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "quartetsplat-linux-closure-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const stage = path.join(root, "stage"), installed = path.join(root, "installed"), cuda = path.join(root, "cuda");
   const write = (relative, content) => {

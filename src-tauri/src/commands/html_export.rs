@@ -285,10 +285,10 @@ async fn run_export(
         let mask = catalog::effective_edit_mask(&root, editing)?;
         let model = session
             .root
-            .join(format!(".ooosplat-html-{}.ply.tmp", session.export_id));
+            .join(format!(".quartetsplat-html-{}.ply.tmp", session.export_id));
         let html = session
             .root
-            .join(format!(".ooosplat-html-{}.html.tmp", session.export_id));
+            .join(format!(".quartetsplat-html-{}.html.tmp", session.export_id));
         let mut last_progress = None;
         let mut progress = |phase: &'static str, p: f64| {
             let key = (phase, p.floor() as u32);
@@ -442,7 +442,7 @@ fn write_html(
         HtmlLocale::Chinese => "zh-CN",
         HtmlLocale::English => "en",
     };
-    write!(writer,"<!doctype html><html lang=\"{language}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>OOOSplat Preview</title><style>{}</style></head><body>",include_str!("../../../html-viewer/style.css"))?;
+    write!(writer,"<!doctype html><html lang=\"{language}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>QuartetSplat Preview</title><style>{}</style></head><body>",include_str!("../../../html-viewer/style.css"))?;
     writer.write_all(include_str!("../../../html-viewer/body.html").as_bytes())?;
     write!(
         writer,

@@ -12,7 +12,7 @@ use geo::{GeometryCheckpoint, GeometryIsolation, MogeFailure};
 use input_dataset::Dataset;
 use tokio_util::sync::CancellationToken;
 
-// The manifest embedded in ooo-splat.exe from the 0.9.0 Windows x64 GitHub
+// The manifest embedded in quartet-splat.exe from the 0.9.0 Windows x64 GitHub
 // release (installer SHA-256 ace5fce2ff390caaa753daacb21e64f65707a123b7271769de292e03b86c0eef).
 const WINDOWS_090: &str = "e91c7b7952ede67be7ecd9fd5c85e11d9163162fee7a3d6d6b807bf74243c981";
 const WINDOWS_090_BRUSH: &str = "799cafcfc6b5fa8181520194977326c6a71c3bba927625830b87be31b2a373e7";
@@ -114,7 +114,7 @@ pub(in crate::pipeline) struct WindowsUpgradeTarget {
     manifest: PathBuf,
     resource_sha256: String,
     brush_sha256: String,
-    resources: ooo_splat_inference::Resources,
+    resources: quartet_splat_inference::Resources,
 }
 
 /// Authenticate both endpoints. Even a byte-identical-looking manifest
@@ -200,7 +200,7 @@ fn verify_previous_adapter(
     index: u32,
     cancel: &CancellationToken,
 ) -> Result<()> {
-    use ooo_splat_inference as inference;
+    use quartet_splat_inference as inference;
     use std::io::{BufRead, BufReader};
     let log = geo::owned(&paths.project, Path::new("logs/geometry-adapter-probe.log"))?;
     for line in BufReader::new(std::fs::File::open(log)?).split(b'\n') {
@@ -270,7 +270,7 @@ async fn verify_original_windows_device(
     let wrong = || invalid("Cannot verify the original 0.9.0 geometry pack, device and recipe");
     let saved_hw = state.resolved_hardware.as_ref().ok_or_else(wrong)?;
     match g.device {
-        ooo_splat_inference::Device::WebGpu { index }
+        quartet_splat_inference::Device::WebGpu { index }
             if g.expected_adapter.as_ref() == Some(&saved_hw.device_name)
                 && index < geo::PROBE_ADAPTER_LIMIT
                 && g.reason.is_none()
@@ -283,7 +283,7 @@ async fn verify_original_windows_device(
                 .await?;
             Ok(Some((name, index)))
         }
-        ooo_splat_inference::Device::Cpu
+        quartet_splat_inference::Device::Cpu
             if g.expected_adapter.is_none()
                 && matches!(
                     g.reason.as_deref(),
@@ -309,7 +309,7 @@ fn verify_frozen_inference_views(
     state: &PipelineStateFile,
     cancel: &CancellationToken,
 ) -> Result<()> {
-    use ooo_splat_inference as inference;
+    use quartet_splat_inference as inference;
     let g = state
         .brush_training
         .geometry
@@ -488,7 +488,7 @@ pub(super) fn verify_hardware(
         (None, None)
             if state.gpu_selection.is_none()
                 && state.brush_training.geometry.as_deref().is_none_or(|g| {
-                    g.device == ooo_splat_inference::Device::Cpu
+                    g.device == quartet_splat_inference::Device::Cpu
                         && g.resource_sha256.as_deref() != Some(WINDOWS_090)
                 }) =>
         {
@@ -947,7 +947,7 @@ impl PipelineRunner {
                 verify_rebound_windows_identity(g, &self.engines.brush, &actual_brush).await?;
             }
             if let Some(name) = &g.expected_adapter {
-                if !matches!(g.device, ooo_splat_inference::Device::WebGpu { .. })
+                if !matches!(g.device, quartet_splat_inference::Device::WebGpu { .. })
                     || !state
                         .resolved_hardware
                         .as_ref()
@@ -1503,10 +1503,10 @@ impl PipelineRunner {
         if let Some(decision) = qualification {
             match decision {
                 geo::ProbeResult::Qualified(index) => {
-                    g.device = ooo_splat_inference::Device::WebGpu { index }
+                    g.device = quartet_splat_inference::Device::WebGpu { index }
                 }
                 geo::ProbeResult::Cpu(reason) => {
-                    g.device = ooo_splat_inference::Device::Cpu;
+                    g.device = quartet_splat_inference::Device::Cpu;
                     g.expected_adapter = None;
                     g.reason = Some(reason);
                 }

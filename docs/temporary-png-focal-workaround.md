@@ -1,10 +1,10 @@
 # Retired: temporary PNG/XMP focal-length workaround (#73)
 
-The packaged [COLMAP 4.2.1 runtime.2](https://github.com/ooolabdev/ooosplat-colmap/releases/tag/colmap-4.2.1-runtime.2) fixes this in OpenImageIO. On Windows, real CPU feature extraction read the unchanged original JPEG and PNG as **22,728.659803 px**, with a focal prior and no camera override. The same result was verified after OOOSplat's opaque RGB and Alpha-premultiplied RGB preparation. Normal extraction no longer parses XMP or probes the runtime for this workaround. The metadata copy and grayscale mask paths are unchanged.
+The packaged [COLMAP 4.2.1 runtime.2](https://github.com/ooolabdev/ooosplat-colmap/releases/tag/colmap-4.2.1-runtime.2) fixes this in OpenImageIO. On Windows, real CPU feature extraction read the unchanged original JPEG and PNG as **22,728.659803 px**, with a focal prior and no camera override. The same result was verified after QuartetSplat's opaque RGB and Alpha-premultiplied RGB preparation. Normal extraction no longer parses XMP or probes the runtime for this workaround. The metadata copy and grayscale mask paths are unchanged.
 
 Existing valid results are not invalidated by the runtime upgrade. The old optional checkpoint fields are historical evidence, not new calibration inputs. An interrupted archive finishes before reuse; a proven mismatch in an owned working database goes through the existing recoverable archive and feature-extraction path. The implementation notes below describe the **old** behavior.
 
-Implemented on `main`, 2026-10-19. This is an application-side compatibility workaround, not a new focal-length policy. No image rewriting, engine rebuild, setting, dialog or frontend state is added. Issue: https://github.com/ooolabdev/ooosplat/issues/73.
+Implemented on `main`, 2026-10-19. This is an application-side compatibility workaround, not a new focal-length policy. No image rewriting, engine rebuild, setting, dialog or frontend state is added. Issue: https://github.com/shizelun/quartetsplat/issues/73.
 
 ## Changes and applicability
 

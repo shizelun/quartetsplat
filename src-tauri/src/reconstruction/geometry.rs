@@ -6,7 +6,7 @@ use crate::{
 };
 #[cfg(test)]
 use image::{ImageBuffer, Luma};
-use ooo_splat_inference::{geometry_core as core, Pinhole};
+use quartet_splat_inference::{geometry_core as core, Pinhole};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, HashMap},
@@ -183,7 +183,7 @@ pub fn views(model: &Model) -> Result<Vec<View>> {
         if !camera.valid() {
             return Err(invalid("Invalid geometry camera"));
         }
-        let name = ooo_splat_inference::relative_name(&image.pose.name)
+        let name = quartet_splat_inference::relative_name(&image.pose.name)
             .map_err(|_| invalid("Invalid geometry view name"))?;
         if !names.insert(name.with_extension("png")) {
             return Err(invalid("Geometry output name collision"));
