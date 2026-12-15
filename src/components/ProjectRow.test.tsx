@@ -71,6 +71,18 @@ it('warns about a nearly empty reconstruction when registration itself looked he
   expect(container.querySelector('.project-quality-warning')?.textContent).toContain('91');
 });
 
+it('explains a sparse cloud instead of the registration rate when both are low', async () => {
+  await act(async () => root.render(<LanguageProvider><ProjectRow
+    project={{ ...project, status: 'completed', finalPly: 'E:\\Projects\\capture\\final.ply', registeredRatio: .62, registeredImages: 86, points3d: 1076 }}
+    selected={false} busy={false} previewing={false} previewDisabled deleting={false} revealing={false}
+    onSelect={() => undefined} onPreview={() => undefined} onReshoot={() => undefined}
+    onResume={() => undefined} onReveal={() => undefined} onDelete={() => undefined}
+  /></LanguageProvider>));
+  const warning = container.querySelector('.project-quality-warning')?.textContent ?? '';
+  expect(warning).toContain('1,076');
+  expect(warning).not.toContain('62.0%');
+});
+
 it('keeps a sparse point count quiet when the reconstruction is dense enough', async () => {
   await act(async () => root.render(<LanguageProvider><ProjectRow
     project={{ ...project, status: 'completed', finalPly: 'E:\\Projects\\capture\\final.ply', registeredRatio: 1, registeredImages: 71, points3d: 9570 }}

@@ -11,10 +11,9 @@ export interface SparseReconstruction {
   images: number;
 }
 
-/** A sparse cloud is only reported when registration itself looked healthy. */
+/** A cloud this thin leaves almost nothing to train, whatever the registration rate was. */
 export function sparseReconstruction(project: ProjectSummary, registeredImages?: number | null): SparseReconstruction | null {
   if (project.taskKind === 'import') return null;
-  if (project.registeredRatio == null || project.registeredRatio < GOOD_REGISTERED_RATIO) return null;
   const images = registeredImages ?? project.registeredImages ?? null;
   const points = project.points3d;
   if (images == null || images <= 0 || points == null) return null;
@@ -25,12 +24,14 @@ export function sparseReconstruction(project: ProjectSummary, registeredImages?:
 export function ProjectQualityWarning({ project, registeredImages }: { project: ProjectSummary; registeredImages?: number | null }) {
   const { t, formatNumber } = useI18n();
   if (project.taskKind === 'import') return null;
+  const sparse = sparseReconstruction(project, registeredImages);
+  if (sparse) {
+    return <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t('result.sparsePoints', {
+      points: formatNumber(sparse.points), images: formatNumber(sparse.images),
+    })}</p>;
+  }
   if (project.registeredRatio != null && project.registeredRatio < GOOD_REGISTERED_RATIO) {
     return <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t('result.lowRegistration', { value: (project.registeredRatio * 100).toFixed(1) })}</p>;
   }
-  const sparse = sparseReconstruction(project, registeredImages);
-  if (!sparse) return null;
-  return <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t('result.sparsePoints', {
-    points: formatNumber(sparse.points), images: formatNumber(sparse.images),
-  })}</p>;
+  return null;
 }
