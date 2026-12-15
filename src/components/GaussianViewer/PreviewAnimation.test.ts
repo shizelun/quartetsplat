@@ -63,6 +63,12 @@ describe("PreviewAnimation", () => {
     expect(bounds.halfExtents).toEqual([49, 98, 147]);
   });
 
+  it("reads the instance stream that the viewer registers for deleted splats", () => {
+    for (const source of [PREVIEW_ANIMATION_GLSL, PREVIEW_ANIMATION_WGSL]) {
+      expect(source).toContain("loadOoosplatDeleted()");
+    }
+  });
+
   it("keeps reveal opacity deterministic while particle centers drift", () => {
     const colorModifier = PREVIEW_ANIMATION_GLSL.split("void modifySplatColor")[1];
     expect(colorModifier).not.toContain("quartetsplatParticleHash(center");

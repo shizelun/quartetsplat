@@ -108,7 +108,7 @@ import {
 } from "./GaussianVideoExport";
 import { GroundGrid } from "./GroundGrid";
 import { CropOutline } from "./CropOutline";
-import { GaussianSelectionController, type RectangleSelectionMode, type SelectionRectangle } from "./GaussianSelectionController";
+import { GaussianSelectionController, SPLAT_EDIT_STREAMS, type RectangleSelectionMode, type SelectionRectangle } from "./GaussianSelectionController";
 import { OrbitAxisGuide } from "./OrbitAxisGuide";
 import {
   ORBIT_DEGREES_PER_SECOND,
@@ -340,11 +340,11 @@ const LoadedSplatScene = forwardRef<SplatSceneApi, SplatSceneProps>(function Loa
   const preparedAsset = useMemo(() => {
     if (!asset?.resource) return null;
     const resource = asset.resource as GSplatResource;
-    if (!resource.format.extraStreams.some((stream) => stream.name === "quartetsplatDeleted")) {
+    if (!resource.format.extraStreams.some((stream) => stream.name === SPLAT_EDIT_STREAMS.deleted)) {
       resource.format.addExtraStreams([
-        { name: "quartetsplatDeleted", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
-        { name: "quartetsplatSelected", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
-        { name: "quartetsplatScratch", format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: SPLAT_EDIT_STREAMS.deleted, format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: SPLAT_EDIT_STREAMS.selected, format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
+        { name: SPLAT_EDIT_STREAMS.scratch, format: PIXELFORMAT_R8, storage: GSPLAT_STREAM_INSTANCE },
       ]);
     }
     return asset;

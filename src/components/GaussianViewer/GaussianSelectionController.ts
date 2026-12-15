@@ -14,6 +14,16 @@ import { maskBit, packedMaskLength, setMaskBit } from "../../stores/gaussianTran
 export type RectangleSelectionMode = "replace" | "add" | "remove";
 export interface SelectionRectangle { minX: number; minY: number; maxX: number; maxY: number }
 
+/**
+ * PlayCanvas derives `load<Name>()` and `write<Name>()` shader accessors from the instance
+ * stream names, so these identifiers must also match the shader strings below.
+ */
+export const SPLAT_EDIT_STREAMS = {
+  deleted: "ooosplatDeleted",
+  selected: "ooosplatSelected",
+  scratch: "ooosplatScratch",
+} as const;
+
 export const PROCESS_SELECTION_GLSL = /* glsl */ `
 uniform mat4 uOoosplatViewProjection;
 uniform mat4 uOoosplatModelMatrix;
@@ -232,9 +242,9 @@ export class GaussianSelectionController {
     private readonly splatCount: number,
     private readonly requestRender: () => void,
   ) {
-    const selected = component.getInstanceTexture("quartetsplatSelected");
-    const deleted = component.getInstanceTexture("quartetsplatDeleted");
-    const scratch = component.getInstanceTexture("quartetsplatScratch");
+    const selected = component.getInstanceTexture(SPLAT_EDIT_STREAMS.selected);
+    const deleted = component.getInstanceTexture(SPLAT_EDIT_STREAMS.deleted);
+    const scratch = component.getInstanceTexture(SPLAT_EDIT_STREAMS.scratch);
     if (!selected || !deleted || !scratch) throw new Error(translate(getCurrentLocale(), "viewer.editTextures"));
     this.selectedTexture = selected;
     this.deletedTexture = deleted;
@@ -246,7 +256,7 @@ export class GaussianSelectionController {
     this.processor = new GSplatProcessor(
       device,
       { component },
-      { component, streams: ["quartetsplatScratch"] },
+      { component, streams: [SPLAT_EDIT_STREAMS.scratch] },
       { processGLSL: PROCESS_SELECTION_GLSL, processWGSL: PROCESS_SELECTION_WGSL },
     );
   }
