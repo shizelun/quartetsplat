@@ -18,6 +18,7 @@ import { TaskConfiguration } from './TaskConfiguration';
 import { TaskProgress } from './TaskProgress';
 import { ProjectResultStats } from './ProjectResultStats';
 import { InputAdoptionWarning } from './InputAdoptionWarning';
+import { ProjectQualityWarning } from './ProjectQualityWarning';
 import { MapperConnectionHint } from './MapperConnectionHint';
 
 interface Props {
@@ -79,7 +80,7 @@ export function SharedTaskDetail({ task, project: metadata, acceleration = null,
     </div>}
     {task.status === 'completed' && project && <ProjectResultStats project={project} detail={detail} inputImages={task.result?.inputImages} registeredImages={task.result?.registeredImages} />}
     <TaskConfiguration inputs={savedInputs} gpsAssistance={task.gps_assistance ?? detail?.inputs?.gpsAssistance} generationPolicy={savedPolicy} geometryAssistanceEffective={actualAssistance} automaticallyRetried={task.automatically_retried ?? detail?.automaticallyRetried} active={active} reshootRecipe={detail?.reshootRecipe} sourcePath={task.input_path} projectsRoot={task.projects_root} inputType={task.input_type ?? detail?.inputType ?? (/\.(mp4|mov)$/i.test(task.input_path) ? 'video' : 'images')} quality={task.quality} plannerEnabled={task.planner_enabled} completed={task.status === 'completed'} inheritedFrom={task.task_kind === 'reshoot' ? 'reshoot' : inheritedRun && ['continue', 'resume', 'retry'].includes(inheritedRun) ? 'resume' : null} acceleration={recordedAcceleration} resolvedHardware={task.resolved_hardware ?? detail?.resolvedHardware} geometryObservation={geometryObservation} geometryCapability={geometryCapability} onGeometryRefresh={onGeometryRefresh} hardwareSelector={hardwareSelector} selectionAcceleration={acceleration} videoProjection={detail?.videoProjection} inputProjection={detail?.inputProjection} video={detail?.video} imageSequence={detail?.imageSequence} estimatedFrames={detail?.estimatedFrames} />
-    {project?.taskKind !== "import" && project?.registeredRatio != null && project.registeredRatio < 0.8 && <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t('result.lowRegistration', { value: (project.registeredRatio * 100).toFixed(1) })}</p>}
+    {project && <ProjectQualityWarning project={project} registeredImages={task.result?.registeredImages} />}
     <InputAdoptionWarning inputs={detail?.inputs} warning={task.result?.warning} />
     {task.status === 'completed' && errorBanner}
     {task.status === 'created' && <button className="primary-action" type="button" disabled={busy || !canStart} onClick={() => { onBeforeStart?.(); void action(() => gpuSelection ? startGuiTask(task.task_id, undefined, gpuSelection) : startGuiTask(task.task_id)); }}>{busy ? <LoaderCircle className="spin" size={16} /> : <Play size={16} fill="currentColor" />}{t('generate.start')}</button>}

@@ -230,6 +230,7 @@ export interface ProjectSummary {
   reshootEligible?: boolean | null;
   reshootReason?: string | null;
   registeredRatio: number | null;
+  registeredImages?: number | null;
   points3d: number | null;
   failureMessage: string | null;
 }

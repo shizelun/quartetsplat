@@ -56,6 +56,7 @@ export function taskProjectSummary(task: SharedTask, project?: ProjectSummary | 
     durationMs: result?.durationMs ?? project?.durationMs ?? task.elapsed_ms,
     quality: task.quality, sourceName: taskBasename(task.input_path),
     registeredRatio: result?.registeredRatio ?? project?.registeredRatio ?? null,
+    registeredImages: result?.registeredImages ?? project?.registeredImages ?? null,
     points3d: result?.points3d ?? project?.points3d ?? null,
     failureMessage: task.error?.message ?? null,
   };

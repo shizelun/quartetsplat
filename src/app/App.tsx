@@ -3,6 +3,7 @@ import { NewTaskRow } from "../components/NewTaskRow";
 import { ProjectRow } from "../components/ProjectRow";
 import { ProjectResultStats } from "../components/ProjectResultStats";
 import { InputAdoptionWarning } from "../components/InputAdoptionWarning";
+import { ProjectQualityWarning } from "../components/ProjectQualityWarning";
 import { TaskConfiguration } from "../components/TaskConfiguration";
 import { GeometryAssistanceSwitch } from "../components/GeometryAssistanceSwitch";
 import { FrameSamplingControl } from '../components/FrameSamplingControl';
@@ -254,6 +255,7 @@ const completedProjectSummary = (result: PipelineResult, draft: TaskDraft): Proj
   quality: draft.quality,
   sourceName: basename(draft.inputPath ?? result.projectPath),
   registeredRatio: result.registeredRatio,
+  registeredImages: result.registeredImages,
   points3d: result.points3d,
   failureMessage: null,
 });
@@ -268,6 +270,7 @@ const resumedProjectSummary = (result: PipelineResult, project: ProjectSummary):
   completedAt: result.completedAt,
   durationMs: result.durationMs,
   registeredRatio: result.registeredRatio,
+  registeredImages: result.registeredImages,
   points3d: result.points3d,
   failureMessage: null,
 });
@@ -2751,7 +2754,7 @@ export function App({ initialAppearance = DEFAULT_APPEARANCE }: { initialAppeara
             <ProjectResultStats project={selectedProject} detail={projectDetail} />
             {projectConfigurationDetails}
             <InputAdoptionWarning inputs={projectDetail?.inputs} />
-            {selectedProject.taskKind !== "import" && selectedProject.registeredRatio != null && selectedProject.registeredRatio < 0.8 && <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t("result.lowRegistration", { value: (selectedProject.registeredRatio * 100).toFixed(1) })}</p>}
+            <ProjectQualityWarning project={selectedProject} registeredImages={projectDetail?.registeredImages} />
             {detailErrorBanner}
             {historicalTaskProgress}
           </> : projectDetail ? <div className="unfinished-task-detail">

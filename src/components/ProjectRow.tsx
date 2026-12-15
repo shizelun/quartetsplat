@@ -1,4 +1,4 @@
-import { CircleAlert, Eye, Film, LoaderCircle, MapPin, Play, Trash2 } from 'lucide-react';
+import { Eye, Film, LoaderCircle, MapPin, Play, Trash2 } from 'lucide-react';
 import { localizePipelineMessage, useI18n } from '../i18n';
 import { taskBasename, taskFormatBytes, taskStatusLabel } from '../app/taskPresentation';
 import { useTaskElapsed } from '../app/useTaskElapsed';
@@ -8,6 +8,7 @@ import type { ProjectSummary } from '../types/pipeline';
 import { taskCanContinue, taskIsActive, type SharedTask } from '../types/tasks';
 import { CompactError } from './CompactError';
 import { InputAdoptionWarning } from './InputAdoptionWarning';
+import { ProjectQualityWarning } from './ProjectQualityWarning';
 
 interface Props {
   project: ProjectSummary | null;
@@ -51,7 +52,7 @@ export function ProjectRow({ project, task, selected, busy, previewing, previewD
       <p className="project-path" title={visiblePath}>{visiblePath}</p>
       {task?.source === 'mcp' && <p className="task-origin">{locale === 'zh-CN' ? '由 AI Agent 创建' : 'Created by AI Agent'}</p>}
       {failure && <p className="project-failure"><CompactError message={failure} context={taskFailureContext(task?.error)} /></p>}
-      {project?.taskKind !== "import" && project?.registeredRatio != null && project.registeredRatio < 0.8 && <p className="project-quality-warning" role="status"><CircleAlert size={13} />{t('result.lowRegistration', { value: (project.registeredRatio * 100).toFixed(1) })}</p>}
+      {project && <ProjectQualityWarning project={project} registeredImages={task?.result?.registeredImages} />}
       <InputAdoptionWarning warning={task?.result?.warning} />
     </div>
     <dl className="project-stats">

@@ -215,6 +215,7 @@ pub struct ProjectSummary {
     pub reshoot_eligible: Option<bool>,
     pub reshoot_reason: Option<String>,
     pub registered_ratio: Option<f64>,
+    pub registered_images: Option<u64>,
     pub points_3d: Option<u64>,
     pub failure_message: Option<String>,
 }
@@ -855,6 +856,11 @@ pub(crate) async fn summarize_project_metadata(
             None
         } else {
             output.map(|value| value.registered_ratio)
+        },
+        registered_images: if imported_project {
+            None
+        } else {
+            output.map(|value| value.registered_images)
         },
         points_3d: output.map(|v| v.points_3d),
         failure_message: if completion_inconsistent {

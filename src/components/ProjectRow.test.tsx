@@ -60,6 +60,27 @@ it.each((['failed', 'cancelled', 'interrupted'] as const).flatMap(status =>
   expect(mocks.detail).not.toHaveBeenCalled();
 });
 
+it('warns about a nearly empty reconstruction when registration itself looked healthy', async () => {
+  await act(async () => root.render(<LanguageProvider><ProjectRow
+    project={{ ...project, status: 'completed', finalPly: 'E:\\Projects\\capture\\final.ply', registeredRatio: .94, registeredImages: 91, points3d: 5234 }}
+    selected={false} busy={false} previewing={false} previewDisabled deleting={false} revealing={false}
+    onSelect={() => undefined} onPreview={() => undefined} onReshoot={() => undefined}
+    onResume={() => undefined} onReveal={() => undefined} onDelete={() => undefined}
+  /></LanguageProvider>));
+  expect(container.querySelector('.project-quality-warning')?.textContent).toContain('5,234');
+  expect(container.querySelector('.project-quality-warning')?.textContent).toContain('91');
+});
+
+it('keeps a sparse point count quiet when the reconstruction is dense enough', async () => {
+  await act(async () => root.render(<LanguageProvider><ProjectRow
+    project={{ ...project, status: 'completed', finalPly: 'E:\\Projects\\capture\\final.ply', registeredRatio: 1, registeredImages: 71, points3d: 9570 }}
+    selected={false} busy={false} previewing={false} previewDisabled deleting={false} revealing={false}
+    onSelect={() => undefined} onPreview={() => undefined} onReshoot={() => undefined}
+    onResume={() => undefined} onReveal={() => undefined} onDelete={() => undefined}
+  /></LanguageProvider>));
+  expect(container.querySelector('.project-quality-warning')).toBeNull();
+});
+
 it('renders a persisted adoption warning from the completed task result', async () => {
   await act(async () => root.render(<LanguageProvider><ProjectRow
     project={{ ...project, status: 'completed', finalPly: 'E:\\Projects\\capture\\final.ply' }}
