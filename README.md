@@ -144,9 +144,26 @@ sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb
 
 ## 安装与使用
 
+1.0.0 目前只提供 Windows 安装包，见 [Release](https://github.com/shizelun/quartetsplat/releases/latest)；Apple Silicon macOS 与 Ubuntu 24.04 的安装包尚未提供。
+
 测试素材：[夸克网盘下载](https://pan.quark.cn/s/1dde892a1324)，可用于测试或体验生成流程。
 
-1. 1.0.0 安装包发布后：Windows 运行 `QuartetSplat-1.0.0-x64-windows.exe`；Apple Silicon Mac 打开 `QuartetSplat-1.0.0-arm64-macos.dmg` 并将 QuartetSplat 拖入“应用程序”；Ubuntu 24.04 使用 `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb`。
+### 下载与校验
+
+- 下载地址：
+  - GitHub 直链：[QuartetSplat-1.0.0-x64-windows.exe](https://github.com/shizelun/quartetsplat/releases/download/1.0.0/QuartetSplat-1.0.0-x64-windows.exe)
+  - 百度网盘（国内镜像，提取码 `0415`）：[QuartetSplat-1.0.0-x64-windows.exe](https://pan.baidu.com/s/1IK6e2RQVwYooUg7l8Nozuw?pwd=0415)
+- Windows 安装包文件名为 `QuartetSplat-1.0.0-x64-windows.exe`，大小为 675,200,135 字节（约 644 MiB）。安装包未做代码签名，首次运行时 Windows 可能提示“Windows 已保护你的电脑”，选择“更多信息 → 仍要运行”；安装需要管理员权限，安装后占用约 1 GB 磁盘空间。
+- 如果下载得到的文件名是一串类似 `77609e49-dc01-48e7-be0b-d8ffc37b9a31` 的字符且没有扩展名，说明下载工具没有采用服务器返回的文件名；把它重命名为 `QuartetSplat-1.0.0-x64-windows.exe` 即可，不需要重新下载。
+- GitHub 直链在部分网络下会长时间停在 0 速度或中途断开，可以改用 `curl.exe -L -C - -o QuartetSplat-1.0.0-x64-windows.exe <直链>` 重新下载，支持续传。
+- 安装前可校验完整性：
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\QuartetSplat-1.0.0-x64-windows.exe
+# 期望值 4B854A6A4FFCF256BF312E9D2C42514F913B0038E9F17E20960D72EC5B1C535D
+```
+
+1. Windows 运行下载得到的 `QuartetSplat-1.0.0-x64-windows.exe` 完成安装；macOS 与 Ubuntu 的安装包尚未提供。
 2. 启动 QuartetSplat，确认顶栏中的内置引擎状态正常；可使用右上角的 `EN / 中文` 按钮即时切换界面语言。
 3. 在右侧“任务列表 → 新任务”中选择草稿或点击“新增”，通过“添加文件”“添加文件夹”或拖放加入素材。等待逐项检测完成；无法确定时，在对应素材内选择普通或全景类型。 如需遮罩，选中素材后在详情中指定背景或前景遮罩。
 4. 选择项目根目录；程序会记住上次使用的位置。

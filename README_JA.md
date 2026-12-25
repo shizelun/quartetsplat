@@ -144,9 +144,26 @@ sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb
 
 ## インストールと使い方
 
+1.0.0 で提供しているのは Windows 用インストーラーだけです。[Releases](https://github.com/shizelun/quartetsplat/releases/latest) を参照してください。Apple Silicon 向け macOS と Ubuntu 24.04 のインストーラーはまだ提供していません。
+
 サンプル素材：生成のワークフローをテストしたり試したりするには、[Quark Drive からダウンロード](https://pan.quark.cn/s/1dde892a1324)してください。
 
-1. 1.0.0 のインストーラー公開後：Windows では `QuartetSplat-1.0.0-x64-windows.exe` を実行します。Apple Silicon の Mac では `QuartetSplat-1.0.0-arm64-macos.dmg` を開き、QuartetSplat を「アプリケーション」にドラッグします。Ubuntu 24.04 では `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb` を実行します。
+### ダウンロードと検証
+
+- ダウンロード：
+  - GitHub 直リンク：[QuartetSplat-1.0.0-x64-windows.exe](https://github.com/shizelun/quartetsplat/releases/download/1.0.0/QuartetSplat-1.0.0-x64-windows.exe)
+  - Baidu Netdisk（中国本土向けミラー、抽出コード `0415`）：[QuartetSplat-1.0.0-x64-windows.exe](https://pan.baidu.com/s/1IK6e2RQVwYooUg7l8Nozuw?pwd=0415)
+- Windows 用インストーラーのファイル名は `QuartetSplat-1.0.0-x64-windows.exe`、サイズは 675,200,135 バイト（約 644 MiB）です。コード署名がないため、初回起動時に Windows が「Windows によって PC が保護されました」と表示することがあります。「詳細情報 → 実行」を選んでください。インストールには管理者権限と約 1 GB の空き容量が必要です。
+- ダウンロードしたファイル名が `77609e49-dc01-48e7-be0b-d8ffc37b9a31` のような文字列で、拡張子がない場合、ダウンロードツールがサーバー指定のファイル名を使っていません。`QuartetSplat-1.0.0-x64-windows.exe` に名前を変更すれば、再ダウンロードは不要です。
+- ネットワークによっては GitHub のリンクが 0 速度のまま止まる、または途中で切れることがあります。`curl.exe -L -C - -o QuartetSplat-1.0.0-x64-windows.exe <直リンク>` で再開できます。
+- インストール前に整合性を確認できます。
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\QuartetSplat-1.0.0-x64-windows.exe
+# 期待値 4B854A6A4FFCF256BF312E9D2C42514F913B0038E9F17E20960D72EC5B1C535D
+```
+
+1. Windows では、ダウンロードした `QuartetSplat-1.0.0-x64-windows.exe` を実行してインストールします。macOS と Ubuntu のインストーラーはまだ提供していません。
 2. QuartetSplat を起動し、上部バーにある同梱エンジンの状態が正常であることを確認します。右上の `EN / 中文` を使うと、インターフェースの言語をすぐに切り替えられます。
 3. 「Task List → New Tasks」で下書きを選ぶか、Add を選び、Add files、Add folders、またはドラッグ＆ドロップで素材を追加します。素材ごとの判別が終わるのを待ち、種類がはっきりしない場合は、その素材の入力欄で通常かパノラマかの処理を選びます。 マスクを使う場合は、素材を選択して詳細欄で背景・前景マスクを指定します。
 4. プロジェクトのルートを選びます。QuartetSplat は最後に使った場所を記憶します。

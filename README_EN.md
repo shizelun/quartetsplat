@@ -144,9 +144,26 @@ The `.deb` installs only FFmpeg/FFprobe through Ubuntu's package manager; pinned
 
 ## Installation and Use
 
+1.0.0 currently ships a Windows installer only; see the [Releases](https://github.com/shizelun/quartetsplat/releases/latest). Apple Silicon macOS and Ubuntu 24.04 installers are not available yet.
+
 Sample media: [Download from Quark Drive](https://pan.quark.cn/s/1dde892a1324) to test or try the generation workflow.
 
-1. Once the 1.0.0 installers are released: On Windows, run `QuartetSplat-1.0.0-x64-windows.exe`. On an Apple Silicon Mac, open `QuartetSplat-1.0.0-arm64-macos.dmg` and drag QuartetSplat into Applications. On Ubuntu 24.04, run `sudo apt install ./QuartetSplat-1.0.0-x64-linux.deb`.
+### Download and verify
+
+- Download:
+  - GitHub direct link: [QuartetSplat-1.0.0-x64-windows.exe](https://github.com/shizelun/quartetsplat/releases/download/1.0.0/QuartetSplat-1.0.0-x64-windows.exe)
+  - Baidu Netdisk (mirror for mainland China, extraction code `0415`): [QuartetSplat-1.0.0-x64-windows.exe](https://pan.baidu.com/s/1IK6e2RQVwYooUg7l8Nozuw?pwd=0415)
+- The Windows installer is named `QuartetSplat-1.0.0-x64-windows.exe` and is 675,200,135 bytes (about 644 MiB). The installer is not code-signed, so Windows may show “Windows protected your PC”; choose “More info → Run anyway”. Installation requires administrator rights and about 1 GB of disk space.
+- If the downloaded file is named after a string such as `77609e49-dc01-48e7-be0b-d8ffc37b9a31` and has no extension, the download tool ignored the server-provided file name. Rename it to `QuartetSplat-1.0.0-x64-windows.exe`; no new download is required.
+- On some networks the GitHub link stalls at zero or disconnects mid-transfer. Retry with `curl.exe -L -C - -o QuartetSplat-1.0.0-x64-windows.exe <direct link>`, which resumes the transfer.
+- Verify the file before installing:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\QuartetSplat-1.0.0-x64-windows.exe
+# expected 4B854A6A4FFCF256BF312E9D2C42514F913B0038E9F17E20960D72EC5B1C535D
+```
+
+1. On Windows, run the downloaded `QuartetSplat-1.0.0-x64-windows.exe` to install. macOS and Ubuntu installers are not available yet.
 2. Start QuartetSplat and confirm that the bundled engine status in the top bar is healthy. Use the `EN / 中文` action in the upper-right corner to switch the interface language instantly.
 3. Select a draft under “Task List → New Tasks,” or choose Add, then use Add files, Add folders, or drag and drop. Wait for each source's detection; choose ordinary or panorama processing inside that source if the type is uncertain. To use masks, select an input and set its background or foreground mask in the details.
 4. Choose the projects root; QuartetSplat remembers the last location.
