@@ -44,11 +44,11 @@ See the [QuartetSplat Roadmap](ROADMAP_EN.md) for planned work.
 
 ### Reconstruction Results
 
-**Minecraft 3D reconstruction**
+#### Minecraft 3D reconstruction
 
 https://github.com/user-attachments/assets/1ab4b2ad-0922-46fe-aaca-82cc47d6b730
 
-**Honkai: Star Rail 3D reconstruction**
+#### Honkai: Star Rail 3D reconstruction
 
 https://github.com/user-attachments/assets/c6f7c338-06cc-479f-a91e-b4bb41b61821
 
