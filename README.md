@@ -42,6 +42,11 @@ Windows 和 Apple Silicon macOS Alpha 均随应用提供 FFmpeg、FFprobe、COLM
 
 ![QuartetSplat 高斯泼溅预览与 Transform 调整界面](assets/screenshots/gaussian-preview.png)
 
+### 重建效果
+
+- [我的世界三维重建](assets/videos/minecraft-3d-reconstruction.mp4)
+- [崩铁三维重建](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+
 ## 主要功能
 
 - **统一素材输入**：选择或拖入多段 MP4、MOV、多个图片文件夹或 JPG、JPEG、PNG 散图集，在同一输入框内逐项检测、确认类型和删除，联合重建同一场景；同一普通图片集可混合像素规格一致的横拍与竖拍图片，并按方向使用独立相机组。

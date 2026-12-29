@@ -42,6 +42,11 @@ See the [QuartetSplat Roadmap](ROADMAP_EN.md) for planned work.
 
 ![QuartetSplat Gaussian Splat preview and transform workspace](assets/screenshots/gaussian-preview.png)
 
+### Reconstruction Results
+
+- [Minecraft 3D reconstruction](assets/videos/minecraft-3d-reconstruction.mp4)
+- [Honkai: Star Rail 3D reconstruction](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+
 ## Key Features
 
 - **Unified inputs**: Select or drop multiple MP4/MOV videos, image folders, or loose JPG/JPEG/PNG image sets. Inspect, confirm types, and remove sources in one input box, then reconstruct one connected scene. One ordinary image set may mix landscape and portrait images with matching pixel dimensions; each orientation uses its own camera group.

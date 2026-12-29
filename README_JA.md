@@ -42,6 +42,11 @@ Windows と Apple Silicon 向けの macOS Alpha では、FFmpeg、FFprobe、COLM
 
 ![QuartetSplat の Gaussian Splat のプレビューと変形のワークスペース](assets/screenshots/gaussian-preview.png)
 
+### 再構成結果
+
+- [Minecraft の三次元再構成](assets/videos/minecraft-3d-reconstruction.mp4)
+- [崩壊：スターレイルの三次元再構成](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+
 ## 主な機能
 
 - **統一された素材入力**：複数の MP4/MOV の動画、画像フォルダー、JPG/JPEG/PNG の画像セットを、選択またはドラッグ＆ドロップで追加できます。1 つの入力欄で素材ごとに検出、種類の確認、削除を行い、つながりのある 1 つのシーンを再構成します。通常画像セットでは、ピクセル寸法が一致する横向き／縦向き画像を混在でき、向きごとに独立したカメラグループを使用します。
