@@ -44,8 +44,13 @@ Windows 和 Apple Silicon macOS Alpha 均随应用提供 FFmpeg、FFprobe、COLM
 
 ### 重建效果
 
-- [我的世界三维重建](assets/videos/minecraft-3d-reconstruction.mp4)
-- [崩铁三维重建](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+**我的世界三维重建**
+
+<video src="https://github.com/user-attachments/assets/20196d5a-bdc3-45db-bab1-c3e59c8e1dc7" controls></video>
+
+**崩铁三维重建**
+
+<video src="https://github.com/user-attachments/assets/0f95dc6d-421e-4094-a69b-c5d16a504da5" controls></video>
 
 ## 主要功能
 

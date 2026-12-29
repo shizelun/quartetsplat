@@ -44,8 +44,13 @@ See the [QuartetSplat Roadmap](ROADMAP_EN.md) for planned work.
 
 ### Reconstruction Results
 
-- [Minecraft 3D reconstruction](assets/videos/minecraft-3d-reconstruction.mp4)
-- [Honkai: Star Rail 3D reconstruction](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+**Minecraft 3D reconstruction**
+
+<video src="https://github.com/user-attachments/assets/20196d5a-bdc3-45db-bab1-c3e59c8e1dc7" controls></video>
+
+**Honkai: Star Rail 3D reconstruction**
+
+<video src="https://github.com/user-attachments/assets/0f95dc6d-421e-4094-a69b-c5d16a504da5" controls></video>
 
 ## Key Features
 

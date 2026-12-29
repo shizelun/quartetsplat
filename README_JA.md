@@ -44,8 +44,13 @@ Windows と Apple Silicon 向けの macOS Alpha では、FFmpeg、FFprobe、COLM
 
 ### 再構成結果
 
-- [Minecraft の三次元再構成](assets/videos/minecraft-3d-reconstruction.mp4)
-- [崩壊：スターレイルの三次元再構成](assets/videos/honkai-star-rail-3d-reconstruction.mp4)
+**Minecraft の三次元再構成**
+
+<video src="https://github.com/user-attachments/assets/20196d5a-bdc3-45db-bab1-c3e59c8e1dc7" controls></video>
+
+**崩壊：スターレイルの三次元再構成**
+
+<video src="https://github.com/user-attachments/assets/0f95dc6d-421e-4094-a69b-c5d16a504da5" controls></video>
 
 ## 主な機能
 
