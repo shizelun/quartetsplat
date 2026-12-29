@@ -46,11 +46,11 @@ Windows 和 Apple Silicon macOS Alpha 均随应用提供 FFmpeg、FFprobe、COLM
 
 **我的世界三维重建**
 
-<video src="https://github.com/user-attachments/assets/1ab4b2ad-0922-46fe-aaca-82cc47d6b730" controls></video>
+https://github.com/user-attachments/assets/1ab4b2ad-0922-46fe-aaca-82cc47d6b730
 
 **崩铁三维重建**
 
-<video src="https://github.com/user-attachments/assets/c6f7c338-06cc-479f-a91e-b4bb41b61821" controls></video>
+https://github.com/user-attachments/assets/c6f7c338-06cc-479f-a91e-b4bb41b61821
 
 ## 主要功能
 
